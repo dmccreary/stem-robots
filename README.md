@@ -7,6 +7,7 @@
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](docs/license.md)
 [![MkDocs](https://img.shields.io/badge/docs-MkDocs-blue)](https://www.mkdocs.org/)
 [![Material for MkDocs](https://img.shields.io/badge/theme-Material-blue)](https://squidfunk.github.io/mkdocs-material/)
+[![Zensical](https://img.shields.io/badge/Also%20builds%20with-Zensical-1a1a2e)](https://zensical.org)
 [![MicroPython](https://img.shields.io/badge/code-MicroPython-green)](https://micropython.org/)
 [![GitHub Pages](https://img.shields.io/badge/deployment-GitHub%20Pages-brightgreen)](https://pages.github.com/)
 [![Raspberry Pi Pico](https://img.shields.io/badge/hardware-Raspberry%20Pi%20Pico-red)](https://www.raspberrypi.org/products/raspberry-pi-pico/)
@@ -55,12 +56,14 @@ We believe that every student deserves access to high-quality STEM education reg
 
 2. **Install MkDocs:**
    ```bash
-   pip install mkdocs mkdocs-material
+   pip install mkdocs mkdocs-material   # the established builder
+   pip install zensical                 # the new one
    ```
 
 3. **Serve the documentation locally:**
    ```bash
    mkdocs serve
+   # or: zensical serve
    ```
 
 4. **View the site:**
@@ -68,9 +71,9 @@ We believe that every student deserves access to high-quality STEM education reg
 
 ### Deploy to GitHub Pages
 
-```bash
-mkdocs gh-deploy
-```
+Every push to `main` builds and deploys automatically via
+[`.github/workflows/docs.yml`](.github/workflows/docs.yml) (GitHub Actions →
+GitHub Pages). There is no manual deploy step.
 
 ## 📚 Curriculum Structure
 
@@ -195,6 +198,7 @@ This project builds upon the excellent work of many open-source projects, educat
 - **[MicroPython](https://micropython.org/)** - Python implementation for microcontrollers, enabling accessible programming
 - **[MkDocs](https://www.mkdocs.org/)** - Static site generator for beautiful documentation
 - **[Material for MkDocs](https://squidfunk.github.io/mkdocs-material/)** - Modern, responsive documentation theme
+- **[Zensical](https://zensical.org)** - the Rust-based successor to MkDocs, built by the Material for MkDocs team, which this project also builds with
 - **[Python](https://www.python.org/)** - The base programming language that MicroPython is built around
 
 ### Hardware Platforms and Partners
