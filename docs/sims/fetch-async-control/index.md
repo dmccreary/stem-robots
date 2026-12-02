@@ -1,7 +1,7 @@
 ---
 title: "Fetch vs. Form Page Reload"
 description: "Two robot controller pages side by side, one with form buttons that reload the page and one with fetch(), so students can compare missed clicks, blank-page time, and robot response."
-image: /sims/fetch-async-control/fetch-async-control.png
+image: sims/fetch-async-control/fetch-async-control.png
 og:image: /sims/fetch-async-control/fetch-async-control.png
 twitter:image: /sims/fetch-async-control/fetch-async-control.png
 social:

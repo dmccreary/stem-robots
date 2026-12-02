@@ -1,7 +1,7 @@
 ---
 title: "Dance Beat Sequencer"
 description: "An 8-beat timeline where students convert BPM into seconds per beat, arrange timed robot moves, preview the dance, and see the matching dance() code."
-image: /sims/dance-beat-sequencer/dance-beat-sequencer.png
+image: sims/dance-beat-sequencer/dance-beat-sequencer.png
 og:image: /sims/dance-beat-sequencer/dance-beat-sequencer.png
 twitter:image: /sims/dance-beat-sequencer/dance-beat-sequencer.png
 social:

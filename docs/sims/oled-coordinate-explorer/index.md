@@ -1,7 +1,7 @@
 ---
 title: "OLED Coordinate System Explorer"
 description: "Hover over a magnified 128 by 64 OLED screen to read pixel coordinates, then draw text, lines, circles, and boxes and see the matching ssd1306 code."
-image: /sims/oled-coordinate-explorer/oled-coordinate-explorer.png
+image: sims/oled-coordinate-explorer/oled-coordinate-explorer.png
 og:image: /sims/oled-coordinate-explorer/oled-coordinate-explorer.png
 twitter:image: /sims/oled-coordinate-explorer/oled-coordinate-explorer.png
 social:

@@ -1,7 +1,7 @@
 ---
 title: "Cytron Robo Pico Board Explorer"
 description: "Hover over any part of the Cytron Robo Pico robotics board to learn what it does, then take a quiz that asks you to find each part by its job."
-image: /sims/cytron-robo-pico-overlay/cytron-robo-pico-overlay.png
+image: sims/cytron-robo-pico-overlay/cytron-robo-pico-overlay.png
 og:image: /sims/cytron-robo-pico-overlay/cytron-robo-pico-overlay.png
 twitter:image: /sims/cytron-robo-pico-overlay/cytron-robo-pico-overlay.png
 social:

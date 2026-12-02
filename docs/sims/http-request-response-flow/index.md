@@ -1,7 +1,7 @@
 ---
 title: "Web Server Request-Response Flow"
 description: "Step through the messages a web browser and a Pico W robot send over WiFi, from loading the control page to clicking the Forward button."
-image: /sims/http-request-response-flow/http-request-response-flow.png
+image: sims/http-request-response-flow/http-request-response-flow.png
 og:image: /sims/http-request-response-flow/http-request-response-flow.png
 twitter:image: /sims/http-request-response-flow/http-request-response-flow.png
 social:

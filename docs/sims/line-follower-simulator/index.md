@@ -1,7 +1,7 @@
 ---
 title: "Line Follower Simulator"
 description: "A two-sensor line-following robot that runs the Chapter 10 adjust_motors() rules on oval, figure-8, and zigzag tracks, with sliders for fast speed, slow speed, and update rate."
-image: /sims/line-follower-simulator/line-follower-simulator.png
+image: sims/line-follower-simulator/line-follower-simulator.png
 og:image: /sims/line-follower-simulator/line-follower-simulator.png
 twitter:image: /sims/line-follower-simulator/line-follower-simulator.png
 social:

@@ -1,7 +1,7 @@
 ---
 title: "WiFi vs BLE Communication Topology"
 description: "Compare a WiFi network that talks through a router with a direct Bluetooth Low Energy link between two robots. Hover over each part to learn its role."
-image: /sims/wifi-vs-ble-topology/wifi-vs-ble-topology.png
+image: sims/wifi-vs-ble-topology/wifi-vs-ble-topology.png
 og:image: /sims/wifi-vs-ble-topology/wifi-vs-ble-topology.png
 twitter:image: /sims/wifi-vs-ble-topology/wifi-vs-ble-topology.png
 social:

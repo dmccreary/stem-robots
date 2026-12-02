@@ -1,7 +1,7 @@
 ---
 title: "Variable Assignment Interactive Explorer"
 description: "Type a name and a value, press Assign, and watch the value get stored in a labeled memory box. Assignment stores a value; it does not mean equal."
-image: /sims/variable-assignment-explorer/variable-assignment-explorer.png
+image: sims/variable-assignment-explorer/variable-assignment-explorer.png
 og:image: /sims/variable-assignment-explorer/variable-assignment-explorer.png
 twitter:image: /sims/variable-assignment-explorer/variable-assignment-explorer.png
 social:

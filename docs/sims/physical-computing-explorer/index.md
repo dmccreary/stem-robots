@@ -1,7 +1,7 @@
 ---
 title: "Physical Computing Explorer"
 description: "Press Play Loop to watch information flow from a robot's sensors, through its processor, and out to its motors in the sense, decide, act loop."
-image: /sims/physical-computing-explorer/physical-computing-explorer.png
+image: sims/physical-computing-explorer/physical-computing-explorer.png
 og:image: /sims/physical-computing-explorer/physical-computing-explorer.png
 twitter:image: /sims/physical-computing-explorer/physical-computing-explorer.png
 social:

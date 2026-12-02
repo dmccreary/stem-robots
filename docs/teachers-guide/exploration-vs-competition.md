@@ -14,8 +14,8 @@ tags:
   - coopertition
 og:title: "Competition or Exploration? Research-Based Strategies for Inclusive Robotics Education"
 og:description: Should your robotics program emphasize competition or exploration? Research shows these choices significantly impact participation by girls, minorities, and disadvantaged youth. Learn what works.
-image: instructors-guide/exploration-vs-competition-social.png
-og:image: instructors-guide/exploration-vs-competition-social.png
+image: teachers-guide/exploration-vs-competition.png
+og:image: teachers-guide/exploration-vs-competition.png
 ---
 
 # Exploration vs. Competition in Robotics Education

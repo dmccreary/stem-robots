@@ -1,7 +1,7 @@
 ---
 title: Motor Control Methods Compared
 description: An interactive comparison of H-bridge circuits, motor driver ICs, and single transistors for controlling DC motors — direction, speed, complexity, and cost — with a built-in quiz.
-image: /posters/motor-control-methods/motor-control-methods-infographic.png
+image: posters/motor-control-methods/motor-control-infographic.png
 og:image: /posters/motor-control-methods/motor-control-methods-infographic.png
 twitter:image: /posters/motor-control-methods/motor-control-methods-infographic.png
 social:

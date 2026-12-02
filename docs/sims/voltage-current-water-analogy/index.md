@@ -1,7 +1,7 @@
 ---
 title: "Voltage and Current Water Analogy"
 description: "A water loop and a robot circuit side by side show that voltage works like water pressure and current works like water flow, using the rule current = voltage / resistance."
-image: /sims/voltage-current-water-analogy/voltage-current-water-analogy.png
+image: sims/voltage-current-water-analogy/voltage-current-water-analogy.png
 og:image: /sims/voltage-current-water-analogy/voltage-current-water-analogy.png
 twitter:image: /sims/voltage-current-water-analogy/voltage-current-water-analogy.png
 social:

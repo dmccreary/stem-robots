@@ -1,7 +1,7 @@
 ---
 title: "Piezo Tone Frequency Explorer"
 description: "Play a PWM tone and see how the frequency passed to buzzer.freq() sets the pitch, the period of the wave, and the piano note, and why 50% duty is the loudest."
-image: /sims/piezo-tone-frequency-explorer/piezo-tone-frequency-explorer.png
+image: sims/piezo-tone-frequency-explorer/piezo-tone-frequency-explorer.png
 og:image: /sims/piezo-tone-frequency-explorer/piezo-tone-frequency-explorer.png
 twitter:image: /sims/piezo-tone-frequency-explorer/piezo-tone-frequency-explorer.png
 social:

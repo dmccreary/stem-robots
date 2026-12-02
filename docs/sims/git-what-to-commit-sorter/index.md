@@ -1,7 +1,7 @@
 ---
 title: "What Goes in Git Sorting Activity"
 description: 'Drag ten robot project files into "Commit to Git" or "Put in .gitignore", watch the repository preview and the generated .gitignore update, and check which files keep your WiFi password safe.'
-image: /sims/git-what-to-commit-sorter/git-what-to-commit-sorter.png
+image: sims/git-what-to-commit-sorter/git-what-to-commit-sorter.png
 og:image: /sims/git-what-to-commit-sorter/git-what-to-commit-sorter.png
 twitter:image: /sims/git-what-to-commit-sorter/git-what-to-commit-sorter.png
 social:

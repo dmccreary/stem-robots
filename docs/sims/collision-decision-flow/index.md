@@ -1,7 +1,7 @@
 ---
 title: "Collision Avoidance Decision Flow"
 description: "Follow the robot's decision steps as it reads its distance sensor and chooses to stop, slow down, or drive full speed. Hover over any step to see what it does."
-image: /sims/collision-decision-flow/collision-decision-flow.png
+image: sims/collision-decision-flow/collision-decision-flow.png
 og:image: /sims/collision-decision-flow/collision-decision-flow.png
 twitter:image: /sims/collision-decision-flow/collision-decision-flow.png
 social:

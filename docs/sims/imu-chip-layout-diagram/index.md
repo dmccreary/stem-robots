@@ -1,7 +1,7 @@
 ---
 title: "9-DOF IMU Chip Layout"
 description: "Interactive diagram showing that the 9-DOF IMU module is really two sensor chips, the L3GD20 gyroscope at 0x6B and the LSM303DLHC accelerometer (0x19) and magnetometer (0x1E), sharing one bus on Pico W GPIO16/17."
-image: /sims/imu-chip-layout-diagram/imu-chip-layout-diagram.png
+image: sims/imu-chip-layout-diagram/imu-chip-layout-diagram.png
 og:image: /sims/imu-chip-layout-diagram/imu-chip-layout-diagram.png
 twitter:image: /sims/imu-chip-layout-diagram/imu-chip-layout-diagram.png
 social:

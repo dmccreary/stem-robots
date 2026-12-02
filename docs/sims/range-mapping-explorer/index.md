@@ -1,7 +1,7 @@
 ---
 title: "Range Mapping Explorer"
 description: "Pick an input range and an output range, move the input, and see the linear mapping formula fill in with real numbers, including clamping and int() rounding."
-image: /sims/range-mapping-explorer/range-mapping-explorer.png
+image: sims/range-mapping-explorer/range-mapping-explorer.png
 og:image: /sims/range-mapping-explorer/range-mapping-explorer.png
 twitter:image: /sims/range-mapping-explorer/range-mapping-explorer.png
 social:

@@ -1,7 +1,7 @@
 ---
 title: "Heading Broadcast Network Topology"
 description: "Interactive network diagram that compares the heading swarm's one-to-many UDP broadcast with one-to-one BLE pairing and router-hosted WiFi, and shows what the sender must change to add a follower."
-image: /sims/heading-broadcast-topology/heading-broadcast-topology.png
+image: sims/heading-broadcast-topology/heading-broadcast-topology.png
 og:image: /sims/heading-broadcast-topology/heading-broadcast-topology.png
 twitter:image: /sims/heading-broadcast-topology/heading-broadcast-topology.png
 social:

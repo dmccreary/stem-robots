@@ -1,7 +1,7 @@
 ---
 title: "Arithmetic Operator Playground"
 description: "Enter two numbers and see all seven MicroPython arithmetic operators side by side, with a block picture that shows what integer division and remainder really mean."
-image: /sims/arithmetic-operator-playground/arithmetic-operator-playground.png
+image: sims/arithmetic-operator-playground/arithmetic-operator-playground.png
 og:image: /sims/arithmetic-operator-playground/arithmetic-operator-playground.png
 twitter:image: /sims/arithmetic-operator-playground/arithmetic-operator-playground.png
 social:

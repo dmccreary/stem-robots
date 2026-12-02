@@ -1,7 +1,7 @@
 ---
 title: Robot Control Modes Compared
 description: An interactive comparison of open-loop, closed-loop, and teleoperated robot control — sensor use, reliability, code complexity, and when to choose each — with a built-in quiz.
-image: /posters/robot-control-modes/robot-control-modes-infographic.png
+image: posters/robot-control-modes/robot-control-modes-infographic.png
 og:image: /posters/robot-control-modes/robot-control-modes-infographic.png
 twitter:image: /posters/robot-control-modes/robot-control-modes-infographic.png
 social:

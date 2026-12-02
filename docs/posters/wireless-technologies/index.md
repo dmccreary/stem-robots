@@ -1,7 +1,7 @@
 ---
 title: Wireless Technologies Compared
 description: An interactive comparison of WiFi, Bluetooth LE, and Classic Bluetooth — range, power, connection model, and robot use cases — with a built-in quiz.
-image: /posters/wireless-technologies/wireless-technologies-infographic.png
+image: posters/wireless-technologies/wireless-technologies-infographic.png
 og:image: /posters/wireless-technologies/wireless-technologies-infographic.png
 twitter:image: /posters/wireless-technologies/wireless-technologies-infographic.png
 social:

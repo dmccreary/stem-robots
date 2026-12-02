@@ -1,7 +1,7 @@
 ---
 title: STEM Robot Kits Compared
 description: An interactive comparison of the Base Bot, WiFi Bot, and Display Bot kits — cost, components, capabilities, and which chapters each supports — with a built-in quiz.
-image: /posters/robot-kits/robot-kits-infographic.png
+image: posters/robot-kits/robot-kits-infographic.png
 og:image: /posters/robot-kits/robot-kits-infographic.png
 twitter:image: /posters/robot-kits/robot-kits-infographic.png
 social:

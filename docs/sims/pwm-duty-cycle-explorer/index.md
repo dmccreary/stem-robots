@@ -1,7 +1,7 @@
 ---
 title: "PWM Duty Cycle Explorer"
 description: "Drag the duty cycle slider to reshape a PWM square wave and see how it changes the average voltage and the speed of a spinning motor."
-image: /sims/pwm-duty-cycle-explorer/pwm-duty-cycle-explorer.png
+image: sims/pwm-duty-cycle-explorer/pwm-duty-cycle-explorer.png
 og:image: /sims/pwm-duty-cycle-explorer/pwm-duty-cycle-explorer.png
 twitter:image: /sims/pwm-duty-cycle-explorer/pwm-duty-cycle-explorer.png
 social:

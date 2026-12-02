@@ -1,7 +1,7 @@
 ---
 title: "Complementary Filter Heading Tuner"
 description: "Compare gyro-only, magnetometer-only, and complementary-filter heading estimates against the true heading on one compass dial, and use the alpha slider to see which sensor the fused estimate trusts."
-image: /sims/complementary-filter-heading-tuner/complementary-filter-heading-tuner.png
+image: sims/complementary-filter-heading-tuner/complementary-filter-heading-tuner.png
 og:image: /sims/complementary-filter-heading-tuner/complementary-filter-heading-tuner.png
 twitter:image: /sims/complementary-filter-heading-tuner/complementary-filter-heading-tuner.png
 social:

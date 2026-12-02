@@ -1,7 +1,7 @@
 ---
 title: "H-Bridge Switch States"
 description: "Press Forward, Reverse, or Stop to flip the four switches of an H-bridge and watch the current flow change which way the motor spins."
-image: /sims/h-bridge-simulator/h-bridge-simulator.png
+image: sims/h-bridge-simulator/h-bridge-simulator.png
 og:image: /sims/h-bridge-simulator/h-bridge-simulator.png
 twitter:image: /sims/h-bridge-simulator/h-bridge-simulator.png
 social:

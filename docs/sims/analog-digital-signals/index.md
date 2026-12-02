@@ -1,7 +1,7 @@
 ---
 title: "Analog vs Digital Signal Comparison"
 description: "Move your mouse across a smooth analog wave and a sharp digital square wave to see how a signal that can be any voltage differs from one that is only HIGH or LOW."
-image: /sims/analog-digital-signals/analog-digital-signals.png
+image: sims/analog-digital-signals/analog-digital-signals.png
 og:image: /sims/analog-digital-signals/analog-digital-signals.png
 twitter:image: /sims/analog-digital-signals/analog-digital-signals.png
 social:

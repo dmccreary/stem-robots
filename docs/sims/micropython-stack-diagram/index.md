@@ -1,7 +1,7 @@
 ---
 title: "MicroPython in the Stack"
 description: "See how your code, the MicroPython interpreter, the firmware, and the RP2040 hardware stack up to run your robot. Hover over each layer to learn its job."
-image: /sims/micropython-stack-diagram/micropython-stack-diagram.png
+image: sims/micropython-stack-diagram/micropython-stack-diagram.png
 og:image: /sims/micropython-stack-diagram/micropython-stack-diagram.png
 twitter:image: /sims/micropython-stack-diagram/micropython-stack-diagram.png
 social:

@@ -1,3 +1,7 @@
+---
+image: img/cover.png
+---
+
 # STEM Robots
 
 ![](./img/display-robot.png)

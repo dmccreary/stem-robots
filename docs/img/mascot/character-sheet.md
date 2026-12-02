@@ -100,9 +100,9 @@ Sparky speaks **with** students, not **at** them. Always "we" and "let's," never
 | Encouraging | `encouraging.png` | Warm confident smile | Single thumbs-up | Difficult sections, struggle moments |
 | Celebration | `celebration.png` | Eyes wide with joy | Double thumbs-up; confetti all around | End-of-chapter, achievements |
 
-See [`image-prompts.md`](image-prompts.md) for the full text of each pose
-prompt. The base description embedded in every pose prompt must match this
-character sheet exactly.
+See `image-prompts.md` (author-only scratch file, excluded from the
+published site) for the full text of each pose prompt. The base description
+embedded in every pose prompt must match this character sheet exactly.
 
 ---
 

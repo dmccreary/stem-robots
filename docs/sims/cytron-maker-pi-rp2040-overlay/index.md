@@ -1,7 +1,7 @@
 ---
 title: "Cytron Maker Pi RP2040 Board Explorer"
 description: "Hover over any part of the Cytron Maker Pi RP2040 robotics board to learn what it does, then take a quiz that asks you to find each part by its job."
-image: /sims/cytron-maker-pi-rp2040-overlay/cytron-maker-pi-rp2040-overlay.png
+image: sims/cytron-maker-pi-rp2040-overlay/cytron-maker-pi-rp2040-overlay.png
 og:image: /sims/cytron-maker-pi-rp2040-overlay/cytron-maker-pi-rp2040-overlay.png
 twitter:image: /sims/cytron-maker-pi-rp2040-overlay/cytron-maker-pi-rp2040-overlay.png
 social:

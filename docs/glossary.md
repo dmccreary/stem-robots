@@ -33,7 +33,7 @@ The process of specifying a finite, ordered sequence of unambiguous instructions
 #### Analog to Digital Converter
 A component that takes an analogue signal and changes it to a digital one.
 
-Every ADC has two parameters, its [resolution](#resolution), measured in digital bits, and its [channels](#channels), or how many analogue signals it can accept and convert at once.
+Every ADC has two parameters, its [resolution](#resolution), measured in digital bits, and its channels, or how many analogue signals it can accept and convert at once.
 
 * Also know as: ADC
 
@@ -277,7 +277,7 @@ Computational thinking encompasses skills such as algorithmic thinking, pattern 
 
 The lesson plans on this site put a strong focus on increasing computational thinking skills.  Many lessons start with a difficult problem and then proceed to divide the problem into smaller components.
 
-[Computational Thinking Page](./instructors-guide/computational-thinking.md)
+[Computational Thinking Page](./teachers-guide/computational-thinking.md)
 
 #### Config File Pattern
 
@@ -636,7 +636,7 @@ A communications protocol common in microcontroller-based systems, particularly 
 I2C is similar to SPI, it's a synchronous protocol because it uses a clock line.
 
 * Also Known as: Inter-integrated Circuit
-* See also: [SPI](#spi)
+* See also: [SPI](#serial-peripheral-interface)
 
 #### I2C Bus
 
@@ -972,7 +972,7 @@ We use these displays throughout our labs.  The small displays are around 1" (di
 
 Typical chips that control the OLED include the SSD1306 driver chips.
 
-* See: [Graph Displays](../displays/graph/01-intro.md)
+* See: [Graph Displays](kits/display-bot/display-distance.md)
 
 #### Open-Loop Motor Control
 

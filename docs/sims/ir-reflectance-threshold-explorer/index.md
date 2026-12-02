@@ -1,7 +1,7 @@
 ---
 title: "IR Reflectance Threshold Explorer"
 description: "See how surface color, distance, and the trimmer threshold decide whether an active-LOW IR sensor reads 0 (surface detected) or 1 (nothing detected)."
-image: /sims/ir-reflectance-threshold-explorer/ir-reflectance-threshold-explorer.png
+image: sims/ir-reflectance-threshold-explorer/ir-reflectance-threshold-explorer.png
 og:image: /sims/ir-reflectance-threshold-explorer/ir-reflectance-threshold-explorer.png
 twitter:image: /sims/ir-reflectance-threshold-explorer/ir-reflectance-threshold-explorer.png
 social:

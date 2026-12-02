@@ -1,7 +1,7 @@
 ---
 title: "Magnetometer Calibration Explorer"
 description: "Rotate a simulated magnetometer through a full turn, watch the raw X/Y readings trace an off-center circle, then compute the hard-iron offset from min and max values and see the corrected circle and heading snap back into place."
-image: /sims/magnetometer-calibration-explorer/magnetometer-calibration-explorer.png
+image: sims/magnetometer-calibration-explorer/magnetometer-calibration-explorer.png
 og:image: /sims/magnetometer-calibration-explorer/magnetometer-calibration-explorer.png
 twitter:image: /sims/magnetometer-calibration-explorer/magnetometer-calibration-explorer.png
 social:

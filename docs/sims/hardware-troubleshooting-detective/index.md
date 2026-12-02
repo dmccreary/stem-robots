@@ -1,7 +1,7 @@
 ---
 title: "Hardware Troubleshooting Detective"
 description: "Solve broken-robot cases by choosing which of the six hardware checks to run, reading the clues, and naming the hidden fault with as few checks as possible."
-image: /sims/hardware-troubleshooting-detective/hardware-troubleshooting-detective.png
+image: sims/hardware-troubleshooting-detective/hardware-troubleshooting-detective.png
 og:image: /sims/hardware-troubleshooting-detective/hardware-troubleshooting-detective.png
 twitter:image: /sims/hardware-troubleshooting-detective/hardware-troubleshooting-detective.png
 social:

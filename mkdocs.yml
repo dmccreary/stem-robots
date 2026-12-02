@@ -2,7 +2,7 @@ site_name: STEM Robots
 site_description: 'Resources for teaching computational thinking using low-cost robots. Content licensed Creative Commons ShareAlike Attribution Noncommercial'
 site_author: 'Dan McCreary'
 repo_name: 'GitHub Repo'
-site_url: 'https://dmccreary.github.io/stem-robots'
+site_url: 'https://dmccreary.github.io/stem-robots/'
 repo_url: 'https://github.com/dmccreary/stem-robots'
 
 nav:
@@ -81,14 +81,6 @@ nav:
     - Collision Avoidance: lessons/65-collision-avoidance.md
     - Using Perf Boards: lessons/70-using-perf-boards.md
   
-  - Teacher's Guide:
-    - Introduction: teachers-guide/index.md
-    - Computational Thinking: teachers-guide/computational-thinking.md
-    - Great Ways To Teach: great-ways-to-teach.md
-    - Exploration vs Competition: teachers-guide/exploration-vs-competition.md
-    - Two Hour Hands On: teachers-guide/two-hour-hands-on.md
-    - 14 Week Course: teachers-guide/14-week-course.md
-
   - MicroSims:
     - List of MicroSims: sims/index.md
     - 9-DOF IMU Chip Layout: sims/imu-chip-layout-diagram/index.md
@@ -274,9 +266,8 @@ nav:
     - 14 Week Course: teachers-guide/14-week-course.md
     - Sample Prompts:
       - List of Prompts: teachers-guide/prompts/index.md
-      - Generate MicroSim TODO List: teachers-guide/prompts/generate-microsims.md
       - Robot Description: teachers-guide/prompts/robot-description.md
-  
+
   - Learning Graph:
     - Introduction: learning-graph/index.md
     - Course Description Assessment: learning-graph/course-description-assessment.md
@@ -290,6 +281,13 @@ nav:
     - Quiz Generation Report: learning-graph/quiz-generation-report.md
     - Topics: learning-graph/topics.md
     - Personas: learning-graph/personas.md
+    - Book Metrics: learning-graph/book-metrics.md
+    - Chapter Metrics: learning-graph/chapter-metrics.md
+    - Diagram and MicroSim Details: learning-graph/diagram-details.md
+    - Diagram and MicroSim Table: learning-graph/diagram-table.md
+
+  - Appendices:
+    - Swarm Robotics Design Report: appendices/swarm-robots/index.md
 
   - FAQ: faq.md
   - Glossary: glossary.md
@@ -302,6 +300,8 @@ nav:
 edit_uri: 'blob/main/docs'
 theme:
   name: material
+  variant: classic
+  custom_dir: overrides
   logo: img/mascot/neutral.png
   favicon: img/favicon.ico
   palette:
@@ -321,6 +321,19 @@ theme:
 plugins:
   - search
 #  - social
+hooks:
+  - hooks/mkdocs_serve_warning.py
+exclude_docs: |
+  **/TODO.md
+  **/TODO.txt
+  **/*image-prompt*.md
+  **/*cover-prompt*.md
+  course-descriptions/**
+  learning-graphs/**
+  learning-graph/logs/**
+  sims/TODO/**
+  teachers-guide/chrome-local.md
+  teachers-guide/prompts/generate-microsims-todo.md
 markdown_extensions:
   - admonition
   - md_in_html

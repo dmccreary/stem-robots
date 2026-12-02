@@ -1,7 +1,7 @@
 ---
 title: "Open-Loop vs. Closed-Loop Control"
 description: "Compare open-loop and closed-loop control side by side. Hover over each part to see how a sensor and an error value let the robot correct itself."
-image: /sims/open-closed-loop-comparison/open-closed-loop-comparison.png
+image: sims/open-closed-loop-comparison/open-closed-loop-comparison.png
 og:image: /sims/open-closed-loop-comparison/open-closed-loop-comparison.png
 twitter:image: /sims/open-closed-loop-comparison/open-closed-loop-comparison.png
 social:

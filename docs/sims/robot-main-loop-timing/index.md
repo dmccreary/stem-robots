@@ -1,7 +1,7 @@
 ---
 title: "Robot Main Loop with Timing"
 description: "Watch a timeline of the robot's main loop as it reads the sensor, decides, moves the motors, and sleeps. See where each pass through the loop spends its time."
-image: /sims/robot-main-loop-timing/robot-main-loop-timing.png
+image: sims/robot-main-loop-timing/robot-main-loop-timing.png
 og:image: /sims/robot-main-loop-timing/robot-main-loop-timing.png
 twitter:image: /sims/robot-main-loop-timing/robot-main-loop-timing.png
 social:
