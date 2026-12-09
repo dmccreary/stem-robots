@@ -1,10 +1,11 @@
 # Hardware configuration for the RPM Lab kit.
 #
 # A bare Raspberry Pi Pico on a breadboard drives one geared hobby motor
-# through an L293D H-bridge chip. An IR sensor on GP0 watches the wheel
-# and its signal turns on and off as the wheel turns. The pot on ADC0 sets
-# the speed. Every lesson imports this file instead of
-# repeating pin numbers, so the whole kit's wiring lives in one place.
+# through an L293D H-bridge chip (PWM on GP16). A slotted IR sensor on GP0
+# counts the 20 slots of the encoder disc, the pot on ADC0 (GP26) sets the
+# speed, and a round GC9A01 display on GP2-GP6 shows the RPM. Every lesson
+# imports this file instead of repeating pin numbers, so the whole kit's
+# wiring lives in one place.
 #
 # These are the kit's default wiring choices. If your breadboard uses
 # different GPIO pins, change them here and every lesson follows along.
@@ -12,12 +13,12 @@
 # ---------------------------------------------------------------------------
 # Motor driver (L293D, channel 1)
 # ---------------------------------------------------------------------------
-# L293D pin 2 (IN1) and pin 7 (IN2) take 3.3V logic from the Pico.
-# L293D pin 1 (EN1,2) is tied HIGH to 5V so the channel is always enabled;
-# we control speed by sending PWM to IN1 (forward) or IN2 (reverse), the
-# same forward/reverse PWM pattern the robot kits in this repo use.
-MOTOR_FORWARD_PIN = 14   # -> L293D pin 2 (IN1)
-MOTOR_REVERSE_PIN = 15   # -> L293D pin 7 (IN2)
+# The motor only spins one direction, so the Pico drives just ONE L293D
+# input. GP16 (Pico pin 21, the lower-right corner with USB at the top)
+# sends PWM to L293D pin 2 (IN1). The other input, pin 7 (IN2), is tied to
+# GND, and pin 1 (EN1,2) is tied HIGH to 5V so the channel is always on.
+# More duty cycle on IN1 = more power to the motor.
+MOTOR_PIN = 16           # -> L293D pin 2 (IN1)
 
 # The robot kits use 50 Hz. A single geared motor on an L293D runs much more
 # smoothly at 1 kHz, which gives steadier RPM readings, so this kit uses 1 kHz.
@@ -73,7 +74,7 @@ CONTROL_GAIN = 40        # duty_u16 change per RPM of error, each control step
 # ---------------------------------------------------------------------------
 # Same wiring as the other GC9A01 kits in this repo (max98357a-amp,
 # smartwatch-compass-hmc5883l), so none of it collides with this kit's
-# sensor (GP0), motor (GP14/15), or pot (GP26):
+# sensor (GP0), motor (GP16), or pot (GP26):
 #   SCL/CLK -> GP2, SDA/MOSI -> GP3, DC -> GP4, CS -> GP5, RST -> GP6,
 #   VCC -> 3V3, GND -> GND
 DISPLAY_SPI_ID = 0

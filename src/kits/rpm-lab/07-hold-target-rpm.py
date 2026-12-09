@@ -16,8 +16,7 @@ import machine
 import time
 import config
 
-forward = PWM(Pin(config.MOTOR_FORWARD_PIN), freq=config.MOTOR_PWM_FREQUENCY)
-reverse = PWM(Pin(config.MOTOR_REVERSE_PIN), freq=config.MOTOR_PWM_FREQUENCY)
+motor = PWM(Pin(config.MOTOR_PIN), freq=config.MOTOR_PWM_FREQUENCY)
 pot = ADC(Pin(config.POT_PIN))
 sensor = Pin(config.SPEED_SENSOR_PIN, Pin.IN)
 
@@ -53,7 +52,6 @@ def clamp(value, low, high):
 
 
 def main():
-    reverse.duty_u16(0)
     sensor.irq(trigger=Pin.IRQ_RISING, handler=on_pulse)
     duty = 0
     take_pulses()
@@ -70,7 +68,7 @@ def main():
                 error = target - actual        # positive = too slow
                 duty = clamp(int(duty + config.CONTROL_GAIN * error),
                              0, config.MAX_POWER_LEVEL)
-            forward.duty_u16(duty)
+            motor.duty_u16(duty)
 
             print("target:", target, "rpm:", round(actual),
                   "power:", duty * 100 // config.MAX_POWER_LEVEL)
@@ -78,8 +76,7 @@ def main():
         pass
     finally:
         sensor.irq(handler=None)
-        forward.duty_u16(0)
-        reverse.duty_u16(0)
+        motor.duty_u16(0)
         print("stopped")
 
 

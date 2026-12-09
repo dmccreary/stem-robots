@@ -12,8 +12,7 @@ import machine
 import time
 import config
 
-forward = PWM(Pin(config.MOTOR_FORWARD_PIN), freq=config.MOTOR_PWM_FREQUENCY)
-reverse = PWM(Pin(config.MOTOR_REVERSE_PIN), freq=config.MOTOR_PWM_FREQUENCY)
+motor = PWM(Pin(config.MOTOR_PIN), freq=config.MOTOR_PWM_FREQUENCY)
 pot = ADC(Pin(config.POT_PIN))
 sensor = Pin(config.SPEED_SENSOR_PIN, Pin.IN)
 
@@ -52,13 +51,12 @@ def pot_to_duty(reading):
 
 
 def main():
-    reverse.duty_u16(0)
     sensor.irq(trigger=Pin.IRQ_RISING, handler=on_pulse)
     take_pulses()   # start the first sample from zero
     try:
         while True:
             duty = pot_to_duty(pot.read_u16())
-            forward.duty_u16(duty)
+            motor.duty_u16(duty)
             time.sleep_ms(config.SAMPLE_PERIOD_MS)
             rpm = pulses_to_rpm(take_pulses())
             print("power:", duty * 100 // config.MAX_POWER_LEVEL, "rpm:", round(rpm))
@@ -66,8 +64,7 @@ def main():
         pass
     finally:
         sensor.irq(handler=None)
-        forward.duty_u16(0)
-        reverse.duty_u16(0)
+        motor.duty_u16(0)
         print("stopped")
 
 

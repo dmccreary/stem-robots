@@ -16,8 +16,7 @@ import config
 import vga1_8x16 as FONT
 import vga1_bold_16x32 as BIG_FONT
 
-forward = PWM(Pin(config.MOTOR_FORWARD_PIN), freq=config.MOTOR_PWM_FREQUENCY)
-reverse = PWM(Pin(config.MOTOR_REVERSE_PIN), freq=config.MOTOR_PWM_FREQUENCY)
+motor = PWM(Pin(config.MOTOR_PIN), freq=config.MOTOR_PWM_FREQUENCY)
 pot = ADC(Pin(config.POT_PIN))
 sensor = Pin(config.SPEED_SENSOR_PIN, Pin.IN)
 display = config.init_display()
@@ -113,7 +112,6 @@ def setup_screen():
 # Main loop: measure, correct the power, update the gauge
 # ---------------------------------------------------------------------------
 def main():
-    reverse.duty_u16(0)
     setup_screen()
     sensor.irq(trigger=Pin.IRQ_RISING, handler=on_pulse)
     duty = 0
@@ -131,7 +129,7 @@ def main():
                 error = target - actual
                 duty = clamp(int(duty + config.CONTROL_GAIN * error),
                              0, config.MAX_POWER_LEVEL)
-            forward.duty_u16(duty)
+            motor.duty_u16(duty)
 
             draw_arc(actual)
             draw_numbers(round(actual), target)
@@ -141,8 +139,7 @@ def main():
         pass
     finally:
         sensor.irq(handler=None)
-        forward.duty_u16(0)
-        reverse.duty_u16(0)
+        motor.duty_u16(0)
         display.fill(config.BLACK)
         print("stopped")
 

@@ -9,8 +9,7 @@ from machine import Pin, PWM, ADC
 import time
 import config
 
-forward = PWM(Pin(config.MOTOR_FORWARD_PIN), freq=config.MOTOR_PWM_FREQUENCY)
-reverse = PWM(Pin(config.MOTOR_REVERSE_PIN), freq=config.MOTOR_PWM_FREQUENCY)
+motor = PWM(Pin(config.MOTOR_PIN), freq=config.MOTOR_PWM_FREQUENCY)
 pot = ADC(Pin(config.POT_PIN))
 
 
@@ -22,18 +21,16 @@ def pot_to_duty(reading):
 
 
 def main():
-    reverse.duty_u16(0)
     try:
         while True:
             duty = pot_to_duty(pot.read_u16())
-            forward.duty_u16(duty)
+            motor.duty_u16(duty)
             print("power %:", duty * 100 // config.MAX_POWER_LEVEL)
             time.sleep(0.2)
     except KeyboardInterrupt:
         pass
     finally:
-        forward.duty_u16(0)
-        reverse.duty_u16(0)
+        motor.duty_u16(0)
         print("stopped")
 
 

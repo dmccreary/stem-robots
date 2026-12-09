@@ -13,9 +13,8 @@ sensor = Pin(config.SPEED_SENSOR_PIN, Pin.IN)
 pot = ADC(Pin(config.POT_PIN))
 led = Pin(config.LED_PIN, Pin.OUT)
 
-# Make sure the motor is OFF while we probe -- both L293D inputs LOW.
-Pin(config.MOTOR_FORWARD_PIN, Pin.OUT, value=0)
-Pin(config.MOTOR_REVERSE_PIN, Pin.OUT, value=0)
+# Make sure the motor is OFF while we probe -- L293D input LOW.
+Pin(config.MOTOR_PIN, Pin.OUT, value=0)
 
 
 def main():

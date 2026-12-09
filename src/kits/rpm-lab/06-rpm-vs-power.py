@@ -13,8 +13,7 @@ import machine
 import time
 import config
 
-forward = PWM(Pin(config.MOTOR_FORWARD_PIN), freq=config.MOTOR_PWM_FREQUENCY)
-reverse = PWM(Pin(config.MOTOR_REVERSE_PIN), freq=config.MOTOR_PWM_FREQUENCY)
+motor = PWM(Pin(config.MOTOR_PIN), freq=config.MOTOR_PWM_FREQUENCY)
 sensor = Pin(config.SPEED_SENSOR_PIN, Pin.IN)
 
 SETTLE_MS = 1500   # give the motor time to reach its new speed
@@ -49,20 +48,18 @@ def measure_rpm():
 
 
 def main():
-    reverse.duty_u16(0)
     sensor.irq(trigger=Pin.IRQ_RISING, handler=on_pulse)
     print("power,rpm")
     try:
         for percent in range(0, 101, STEP_PERCENT):
-            forward.duty_u16(config.MAX_POWER_LEVEL * percent // 100)
+            motor.duty_u16(config.MAX_POWER_LEVEL * percent // 100)
             time.sleep_ms(SETTLE_MS)
             print("%d,%d" % (percent, round(measure_rpm())))
     except KeyboardInterrupt:
         pass
     finally:
         sensor.irq(handler=None)
-        forward.duty_u16(0)
-        reverse.duty_u16(0)
+        motor.duty_u16(0)
         print("done")
 
 

@@ -63,11 +63,11 @@ it there, and every lesson follows along.
 | Part | Part pin | Pico pin |
 |---|---|---|
 | L293D | 1 (EN1,2) | VBUS 5V (pin 40) |
-| L293D | 2 (IN1) | GP14 (pin 19) |
+| L293D | 2 (IN1) | GP16 (pin 21, lower-right corner) |
 | L293D | 3 (OUT1) | Motor wire A |
 | L293D | 4, 5 (GND) | GND |
 | L293D | 6 (OUT2) | Motor wire B |
-| L293D | 7 (IN2) | GP15 (pin 20) |
+| L293D | 7 (IN2) | GND |
 | L293D | 8 (motor power) | VBUS 5V (pin 40) |
 | L293D | 16 (logic power) | VBUS 5V (pin 40) |
 | IR sensor | VCC | 3V3 OUT (pin 36) |
@@ -117,19 +117,20 @@ near 65535.
 
 ## Step 2: Spin the Motor
 
-Run `02-motor-test.py`. The motor spins forward, stops, then spins in reverse.
-The L293D is an H-bridge, a chip that can send current through the motor in
-either direction.
+Run `02-motor-test.py`. The motor runs at half power, then full power, then
+stops. The L293D is a motor driver chip. The Pico's pin can only supply a tiny
+current, so the L293D uses that signal to switch the much bigger current the
+motor needs. Our motor only spins one way, so we use just one of its inputs.
 
 ```python
-reverse.duty_u16(0)          # never drive both inputs at once
-forward.duty_u16(HALF_POWER)
+motor = PWM(Pin(config.MOTOR_PIN), freq=config.MOTOR_PWM_FREQUENCY)
+motor.duty_u16(HALF_POWER)   # on for half of every PWM cycle
 time.sleep(2)
 ```
 
-We turn the reverse input off first, then send half power to the forward
-input for two seconds. If the motor only spins one way, check the wires on
-GP14 and GP15.
+We set up PWM on GP16 and send half power to the motor for two seconds. If
+the motor doesn't move, check the wire from GP16 to L293D pin 2 and make sure
+pin 7 is on GND.
 
 ## Step 3: Control Speed with a Knob
 
@@ -203,7 +204,7 @@ the RPM. It prints one row of data per step.
 
 ```python
 for percent in range(0, 101, STEP_PERCENT):
-    forward.duty_u16(config.MAX_POWER_LEVEL * percent // 100)
+    motor.duty_u16(config.MAX_POWER_LEVEL * percent // 100)
     time.sleep_ms(SETTLE_MS)
     print("%d,%d" % (percent, round(measure_rpm())))
 ```
@@ -224,7 +225,7 @@ times a second, the program measures the real speed and fixes the power.
 error = target - actual          # positive means too slow
 duty = clamp(int(duty + config.CONTROL_GAIN * error),
              0, config.MAX_POWER_LEVEL)
-forward.duty_u16(duty)
+motor.duty_u16(duty)
 ```
 
 If the wheel is too slow, the error is positive and power goes up. If it is

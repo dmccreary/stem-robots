@@ -25,15 +25,17 @@ follows.
 | L293D pin | Connects to | Notes |
 |---|---|---|
 | 1 (EN1,2) | 5V (Pico VBUS, pin 40) | Tied HIGH so channel 1 is always enabled |
-| 2 (IN1) | GP14 (pin 19) | `MOTOR_FORWARD_PIN` -- PWM here = forward |
+| 2 (IN1) | GP16 (pin 21) | `MOTOR_PIN` -- PWM here sets the motor power |
 | 3 (OUT1) | Motor lead A | |
 | 4, 5 (GND) | GND | Also the chip's heat sink -- use them |
 | 6 (OUT2) | Motor lead B | |
-| 7 (IN2) | GP15 (pin 20) | `MOTOR_REVERSE_PIN` -- PWM here = reverse |
+| 7 (IN2) | GND | One direction only, so this input stays LOW |
 | 8 (VCC2, motor supply) | 5V (VBUS) or a 4xAA pack | See the power note below |
 | 16 (VCC1, logic supply) | 5V (Pico VBUS, pin 40) | Must be 4.5V or more -- not 3.3V |
 
-The L293D accepts the Pico's 3.3V signals on IN1/IN2 directly; no level
+The motor only spins one way, so the Pico drives a single L293D input. GP16
+is pin 21, in the lower-right corner of the Pico with the USB port at the
+top. The L293D accepts the Pico's 3.3V signal on IN1 directly; no level
 shifter is needed. Channel 2 (pins 9-15) is unused.
 
 **Power note:** the L293D drops roughly 1.5-2.5V across its output
@@ -85,7 +87,7 @@ ribbon of jumpers goes straight down one side of the Pico.
 | File | Purpose |
 |---|---|
 | `01-probe.py` | Wiring check with the motor held off. Prints every sensor 0/1 change as you turn the wheel by hand (the onboard LED follows it) and the pot reading every half second. One full turn should show about 2 x `PULSES_PER_REVOLUTION` changes. |
-| `02-motor-test.py` | Drives the motor forward, stop, reverse through the L293D at half power. |
+| `02-motor-test.py` | Drives the motor through the L293D at half power, then full power, then stops. |
 | `03-pot-speed.py` | Maps the pot (0-65535) onto PWM duty so the dial controls motor speed. |
 | `04-count-pulses.py` | Introduces a GPIO interrupt (`Pin.irq`) with debounce to count pulses. Turn the wheel by hand; one turn = `PULSES_PER_REVOLUTION` pulses. |
 | `05-measure-rpm.py` | Pot sets power; the program counts pulses for one second and converts to RPM. Prints `power` and `rpm` for Thonny's Plotter. |
@@ -149,7 +151,8 @@ That trade-off between speed and resolution is a good discussion point.
   `01-probe.py` and turn the wheel by hand; the module's onboard LED and the
   Pico's LED should blink with each pulse.
 - **Common failure -- motor won't turn at all:** L293D pin 16 (logic supply)
-  is on 3.3V instead of 5V, or EN1 (pin 1) is floating. Run
+  is on 3.3V instead of 5V, EN1 (pin 1) is floating, or IN2 (pin 7) isn't
+  on GND. Run
   `02-motor-test.py`.
 - **Common failure -- `07` overshoots and wobbles:** `CONTROL_GAIN` is too
   high for that motor. Halve it. If it's slow to reach the target, double it.
