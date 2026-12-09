@@ -56,6 +56,9 @@ Steps 5–9).
 | Slotted IR speed sensor module | 12 (+2 spares) | Digital output (DO) pin required |
 | 10K potentiometer | 12 | |
 | 1.28" GC9A01 round display (240x240) | 12 | SPI; same module as the smartwatch compass kit |
+| Motor battery pack (6V-12V, matched to the motor) | 12 (+ spare cells) | Motor power only; USB 5V browns out the Pico when the motor starts. Use the motor's rated voltage plus about 2V. |
+| 100-470 µF electrolytic capacitor, 16V+ | 12 | From L293D pin 8 to GND, stripe to GND |
+| 0.1 µF ceramic capacitor | 12 | Across the motor terminals |
 | Jumper wires | about 180 | About 15 per station |
 | Computers with Thonny | 12 | Plotter view is used in Steps 5 and 7 |
 
@@ -71,13 +74,17 @@ Steps 5–9).
 5. Run `06-rpm-vs-power.py` on the reference station and note the full-power
    RPM. If it is below 150, lower `MAX_TARGET_RPM` in `config.py` on every
    Pico so the final lesson never asks for an unreachable speed.
+6. Check each station's motor battery. The pack should be about 2V above the
+   motor's rated voltage, because the L293D loses about 2V. `config.py` caps
+   `MAX_POWER_LEVEL` at 50% so a small motor on 12V does not overheat; raise
+   it only if you use a lower-voltage pack.
 
 ## Delivery Guide
 
 | Segment | Time | Facilitation notes |
 |---|---|---|
 | Wiring and probe (Step 1) | 20 min | Check every L293D orientation (notch) and that the sensor is on 3.3V before students power up. |
-| Motor and pot (Steps 2–3) | 15 min | Ask students to find the power level at which the motor first moves. Record it for Step 6. |
+| Motor and pot (Steps 2–3) | 15 min | Ask students to find the power level at which the motor first moves. Record it for Step 6. If a Pico freezes when the motor starts, the motor is on USB power instead of its own battery. |
 | Interrupts (Step 4) | 15 min | Contrast with the polling loop in Step 1. Ask why printing inside a handler is unsafe. |
 | RPM and experiment (Steps 5–6) | 20 min | Have pairs graph their data and compare curves across stations. |
 | Closed loop (Step 7) | 20 min | Have students pinch the wheel under both `05` and `07` and describe the difference. |

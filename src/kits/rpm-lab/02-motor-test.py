@@ -2,8 +2,8 @@
 #
 # One new idea: drive the motor through the L293D. The motor runs at half
 # power for 2 seconds, then full power for 2 seconds, then stops. If it
-# doesn't turn at all, check GP16 -> L293D pin 2, that pin 7 is on GND,
-# that pin 1 (EN) is on 5V, and the L293D's two power pins (8 and 16).
+# doesn't turn at all, check GP16 -> L293D pin 15, that pin 10 is on GND,
+# that pin 9 (EN) is on 5V, and the L293D's two power pins (8 and 16).
 
 from machine import Pin, PWM
 import time

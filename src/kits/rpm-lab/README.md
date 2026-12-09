@@ -20,28 +20,36 @@ All pin numbers below are the defaults in [`config.py`](config.py). If your
 breadboard uses different GPIO pins, change `config.py` and every lesson
 follows.
 
-### L293D motor driver (channel 1)
+### L293D motor driver (channel 2, right side of the chip)
 
 | L293D pin | Connects to | Notes |
 |---|---|---|
-| 1 (EN1,2) | 5V (Pico VBUS, pin 40) | Tied HIGH so channel 1 is always enabled |
-| 2 (IN1) | GP16 (pin 21) | `MOTOR_PIN` -- PWM here sets the motor power |
-| 3 (OUT1) | Motor lead A | |
-| 4, 5 (GND) | GND | Also the chip's heat sink -- use them |
-| 6 (OUT2) | Motor lead B | |
-| 7 (IN2) | GND | One direction only, so this input stays LOW |
-| 8 (VCC2, motor supply) | 5V (VBUS) or a 4xAA pack | See the power note below |
 | 16 (VCC1, logic supply) | 5V (Pico VBUS, pin 40) | Must be 4.5V or more -- not 3.3V |
+| 15 (IN4) | GP16 (pin 21) | `MOTOR_PIN` -- PWM here sets the motor power |
+| 14 (OUT4) | Motor lead A | |
+| 13, 12 (GND) | GND | Also the chip's heat sink -- use them |
+| 11 (OUT3) | Motor lead B | |
+| 10 (IN3) | GND | One direction only, so this input stays LOW |
+| 9 (EN3,4) | 5V (Pico VBUS, pin 40) | Tied HIGH so channel 2 is always enabled |
+| 8 (VCC2, motor supply) | Motor battery pack + only (6V-12V) | On the left side, but it powers both channels -- see the power note below |
 
 The motor only spins one way, so the Pico drives a single L293D input. GP16
 is pin 21, in the lower-right corner of the Pico with the USB port at the
-top. The L293D accepts the Pico's 3.3V signal on IN1 directly; no level
-shifter is needed. Channel 2 (pins 9-15) is unused.
+top. The L293D accepts the Pico's 3.3V signal on IN4 directly; no level
+shifter is needed. Channel 1 (pins 1-7) is unused, except that pin 8 (VCC2)
+must still get motor power.
 
-**Power note:** the L293D drops roughly 1.5-2.5V across its output
-transistors, so a hobby gear motor fed from 5V USB power only sees about 3V
-and runs slowly. That's fine for this lab. For a faster motor, feed pin 8
-from a 4xAA pack (6V) and connect the pack's ground to the Pico ground.
+**Power note:** power the motor from its own battery pack, not the Pico's USB
+5V. Pick a pack about 2V above the motor's rated voltage: 4xAA (6V) for a
+3-6V TT gear motor, 12V for a 12V motor. Battery + goes to pin 8 only; battery - goes to the GND rail shared with
+the Pico. Put a 100-470 µF electrolytic capacitor from pin 8 to GND (stripe
+to GND, rated 16V or more) and a 0.1 µF ceramic capacitor across the motor terminals. In bench
+testing, a motor on USB 5V stalled at half power and froze the Pico within
+half a second at full power, because the motor's starting current pulled the
+USB supply down. The L293D also drops roughly 1.5-2.5V across its output
+transistors, so on 5V the motor only sees about 3V. In bench testing one
+motor only buzzed on a 6V pack through the L293D but ran well on 12V.
+See `docs/kits/rpm-lab/l293d-single-motor-schematic.svg`.
 
 ### IR wheel sensor
 
@@ -87,7 +95,7 @@ ribbon of jumpers goes straight down one side of the Pico.
 | File | Purpose |
 |---|---|
 | `01-probe.py` | Wiring check with the motor held off. Prints every sensor 0/1 change as you turn the wheel by hand (the onboard LED follows it) and the pot reading every half second. One full turn should show about 2 x `PULSES_PER_REVOLUTION` changes. |
-| `02-motor-test.py` | Drives the motor through the L293D at half power, then full power, then stops. |
+| `02-motor-test.py` | Drives the motor through the L293D at half of `MAX_POWER_LEVEL`, then at `MAX_POWER_LEVEL`, then stops. |
 | `03-pot-speed.py` | Maps the pot (0-65535) onto PWM duty so the dial controls motor speed. |
 | `04-count-pulses.py` | Introduces a GPIO interrupt (`Pin.irq`) with debounce to count pulses. Turn the wheel by hand; one turn = `PULSES_PER_REVOLUTION` pulses. |
 | `05-measure-rpm.py` | Pot sets power; the program counts pulses for one second and converts to RPM. Prints `power` and `rpm` for Thonny's Plotter. |
@@ -110,15 +118,15 @@ mpremote fs cp 09-rpm-gauge.py :main.py
 ## Uploading
 
 ```bash
-./upload-code.sh                       # default port /dev/cu.usbmodem101
-PORT=/dev/ttyACM0 ./upload-code.sh     # Linux
+./upload-code.sh                              # finds the Pico automatically
+PORT=/dev/cu.usbmodem1101 ./upload-code.sh    # or name the port yourself
 ```
 
 After that, any script can be run directly from Thonny (open the file,
 press F5), or headlessly:
 
 ```bash
-mpremote connect /dev/cu.usbmodem101 run 01-probe.py
+mpremote connect auto run 01-probe.py
 ```
 
 ## How RPM is calculated
@@ -150,12 +158,28 @@ That trade-off between speed and resolution is a good discussion point.
   passing through the sensor slot, or the sensor's sensitivity is off. Run
   `01-probe.py` and turn the wheel by hand; the module's onboard LED and the
   Pico's LED should blink with each pulse.
+- **Common failure -- the Pico freezes or disconnects when the motor
+  starts:** the motor is sharing the Pico's USB 5V and its starting current
+  browns out the Pico. Give pin 8 its own battery pack, with its ground tied
+  to the Pico ground, and add the 100-470 µF capacitor.
+- **Common failure -- the motor buzzes but doesn't turn:** the motor supply is
+  too low. The L293D drops about 2V, so a 6V pack can leave a motor with too
+  little to start. Use a pack about 2V above the motor's rating (12V worked in
+  testing), and keep `MAX_POWER_LEVEL` at 50% so the motor doesn't overheat.
+- **Common failure -- the motor works in 01-07 but not in 08 or 09:** the
+  display's SPI bus has claimed GP16 as its MISO pin. `config.py` must pass
+  `miso=Pin(DISPLAY_MISO_PIN)` (GP20) when it creates the SPI bus.
+- **Common failure -- `upload-code.sh` says the port "may be in use":** close
+  Thonny, which holds the port while it is open, or check that `PORT` names a
+  port that exists (`mpremote connect list`).
 - **Common failure -- motor won't turn at all:** L293D pin 16 (logic supply)
-  is on 3.3V instead of 5V, EN1 (pin 1) is floating, or IN2 (pin 7) isn't
-  on GND. Run
+  is on 3.3V instead of 5V, pin 8 (motor supply) has no power, EN3,4
+  (pin 9) is floating, or IN3 (pin 10) isn't on GND. Run
   `02-motor-test.py`.
 - **Common failure -- `07` overshoots and wobbles:** `CONTROL_GAIN` is too
-  high for that motor. Halve it. If it's slow to reach the target, double it.
+  high for that motor. Halve it. (The kit ships with 15, tuned for the 50%
+  power cap.) A motor that needs about 30% power just to start will always
+  lurch a little at low target speeds. If it's slow to reach the target, double it.
   Letting students tune this is the point of the lesson.
 - **Common failure -- display stays black:** run `08-display-test.py`. Check
   that `lib/` was uploaded (an `ImportError: gc9a01` means it wasn't) and that

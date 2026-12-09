@@ -53,6 +53,9 @@ This lab builds on concepts from:
 | 20-slot encoder disc | 1 | The black slotted disc that comes with 2WD smart car kits |
 | 10K potentiometer | 1 | Sets the motor speed |
 | 1.28" round GC9A01 display | 1 | 240x240 color "smartwatch" screen, SPI |
+| Motor battery pack, 6V to 12V | 1 | Powers the motor only; pick the motor's rated voltage plus about 2V |
+| Electrolytic capacitor, 100-470 µF, 16V or more | 1 | Smooths the motor supply (C1) |
+| Ceramic capacitor, 0.1 µF | 1 | Across the motor's two terminals to cut noise (C2) |
 | Jumper wires | about 15 | Male-to-male for the breadboard |
 
 ## Wiring
@@ -60,16 +63,29 @@ This lab builds on concepts from:
 Every pin number lives in `config.py`. If you wire to a different pin, change
 it there, and every lesson follows along.
 
+This schematic shows the fewest wires the L293D needs to drive the one motor.
+The motor gets its own battery pack: the motor's starting current is too
+much for the Pico's USB power and can freeze the Pico. The L293D loses about
+2V inside the chip, so choose a pack about 2V above the motor's rated
+voltage. A 4xAA pack (6V) is a good start for a 3-6V yellow "TT" gear motor;
+a 12V pack suits a 12V motor. Don't put 12V on a 3-6V motor at full power,
+because it will run hot and wear out quickly.
+
+![L293D wiring for one motor on the right-side channel: GP16 to IN4, EN3,4 and VCC1 to the Pico 5V, a separate motor battery pack on VCC2 with its minus on the shared GND rail, IN3 and pins 12 and 13 to GND, motor across OUT3 and OUT4](l293d-single-motor-schematic.svg)
+
 | Part | Part pin | Pico pin |
 |---|---|---|
-| L293D | 1 (EN1,2) | VBUS 5V (pin 40) |
-| L293D | 2 (IN1) | GP16 (pin 21, lower-right corner) |
-| L293D | 3 (OUT1) | Motor wire A |
-| L293D | 4, 5 (GND) | GND |
-| L293D | 6 (OUT2) | Motor wire B |
-| L293D | 7 (IN2) | GND |
-| L293D | 8 (motor power) | VBUS 5V (pin 40) |
 | L293D | 16 (logic power) | VBUS 5V (pin 40) |
+| L293D | 15 (IN4) | GP16 (pin 21, lower-right corner) |
+| L293D | 14 (OUT4) | Motor wire A |
+| L293D | 13, 12 (GND) | GND |
+| L293D | 11 (OUT3) | Motor wire B |
+| L293D | 10 (IN3) | GND |
+| L293D | 9 (EN3,4) | VBUS 5V (pin 40) |
+| L293D | 8 (motor power) | Motor battery pack + only, plus C1's + leg |
+| Battery pack | − (minus) | GND rail, shared with the Pico GND |
+| C1 (100-470 µF) | + leg / stripe leg | L293D pin 8 / GND |
+| C2 (0.1 µF) | both legs | Across the motor's two terminals |
 | IR sensor | VCC | 3V3 OUT (pin 36) |
 | IR sensor | GND | GND |
 | IR sensor | DO / OUT | GP0 (pin 1) |
@@ -117,8 +133,8 @@ near 65535.
 
 ## Step 2: Spin the Motor
 
-Run `02-motor-test.py`. The motor runs at half power, then full power, then
-stops. The L293D is a motor driver chip. The Pico's pin can only supply a tiny
+Run `02-motor-test.py`. The motor runs at half speed setting, then its top
+setting, then stops. The L293D is a motor driver chip. The Pico's pin can only supply a tiny
 current, so the L293D uses that signal to switch the much bigger current the
 motor needs. Our motor only spins one way, so we use just one of its inputs.
 
@@ -129,8 +145,16 @@ time.sleep(2)
 ```
 
 We set up PWM on GP16 and send half power to the motor for two seconds. If
-the motor doesn't move, check the wire from GP16 to L293D pin 2 and make sure
-pin 7 is on GND.
+the motor doesn't move, check the wire from GP16 to L293D pin 15 and make sure
+pin 10 is on GND.
+
+"Top setting" is `MAX_POWER_LEVEL` in `config.py`. Every lesson treats it as
+100% and never goes higher. Our kit sets it to half of true full power,
+because a small gear motor on a 12V battery pack gets hot above that.
+
+!!! mascot-warning "If the Pico freezes when the motor starts"
+    ![Sparky with a warning](../../img/mascot/warning.png){ class="mascot-admonition-img" }
+    A motor pulls a big burst of current when it starts. If the motor shares the Pico's USB power, that burst can drop the voltage and freeze the Pico. That's why the motor gets its own battery pack. If the motor only buzzes, its battery is too weak: the L293D loses about 2V, so pick a pack about 2V above the motor's rated voltage.
 
 ## Step 3: Control Speed with a Knob
 
@@ -164,14 +188,17 @@ def on_pulse(pin):
     now = time.ticks_us()
     if time.ticks_diff(now, last_pulse_us) > config.DEBOUNCE_US:
         pulse_count += 1         # count one pulse
-        last_pulse_us = now
+    last_pulse_us = now          # always remember this edge
 
 sensor.irq(trigger=Pin.IRQ_RISING, handler=on_pulse)
 ```
 
 The last line tells the Pico to call `on_pulse` every time GP0 goes from 0 to
 1. The time check is debouncing: it ignores a second edge that comes too soon,
-so one pulse never counts twice.
+so one pulse never counts twice. `last_pulse_us` is updated on every edge
+because the Pico's microsecond clock wraps back to zero about every 18
+minutes. A time saved long ago can make `ticks_diff()` come out negative, and
+then no pulse would ever count.
 
 Run `04-count-pulses.py`. Turn the wheel exactly one full turn by hand and
 read the count. You should see 20, one for each slot in the disc. That number
@@ -241,6 +268,11 @@ again and watch the power climb to hold the speed.
 Our display is a 1.28-inch round color screen, 240 pixels wide and 240
 pixels tall. It talks to the Pico over SPI, a fast way to send data one bit
 at a time on a clock signal. Run `08-display-test.py` to check its wiring.
+
+The display never sends data back, but the Pico's SPI hardware still saves a
+pin for incoming data, called MISO. If we don't pick one, MicroPython picks
+GP16, which is our motor pin, and the motor stops responding. So `config.py`
+sets `DISPLAY_MISO_PIN = 20`, a pin nothing else uses.
 
 ```python
 display = config.init_display()

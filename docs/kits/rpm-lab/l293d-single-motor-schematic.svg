@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 740" width="960" height="740" font-family="Helvetica, Arial, sans-serif">
+  <title>L293D wiring for one motor on the right-side channel with a separate motor battery pack (RPM Lab)</title>
+  <desc>Minimal wiring using channel 2 on the right side of the L293D: Raspberry Pi Pico GP16 drives IN4 (pin 15). EN3,4 (pin 9) and VCC1 (pin 16) go to the Pico 5V. A separate motor battery pack (6V to 12V, matched to the motor) feeds VCC2 (pin 8): plus to pin 8, minus to the shared GND rail, with a 100 to 470 uF capacitor from pin 8 to GND and a 0.1 uF capacitor across the motor. IN3 (pin 10) and GND pins 12 and 13 go to ground. The motor connects across OUT4 (pin 14) and OUT3 (pin 11).</desc>
+  <rect x="0" y="0" width="960" height="740" fill="#ffffff"/>
+
+  <text x="480" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#222">L293D Driving One Motor: Right-Side Channel, Separate Motor Battery</text>
+
+  <!-- Power rails -->
+  <line x1="300" y1="80" x2="740" y2="80" stroke="#d32f2f" stroke-width="5"/>
+  <text x="292" y="85" text-anchor="end" font-size="14" font-weight="bold" fill="#d32f2f">+5V rail</text>
+  <line x1="180" y1="560" x2="740" y2="560" stroke="#222" stroke-width="5"/>
+  <text x="172" y="565" text-anchor="end" font-size="14" font-weight="bold" fill="#222">GND rail</text>
+
+  <!-- Pico -->
+  <rect x="770" y="120" width="160" height="370" rx="10" fill="#2e7d32" stroke="#1b5e20" stroke-width="2"/>
+  <text x="850" y="300" text-anchor="middle" font-size="18" font-weight="bold" fill="#fff">Raspberry</text>
+  <text x="850" y="322" text-anchor="middle" font-size="18" font-weight="bold" fill="#fff">Pi Pico</text>
+  <text x="778" y="155" font-size="13" fill="#fff">VBUS (pin 40)</text>
+  <text x="778" y="205" font-size="13" fill="#fff">GP16 (pin 21)</text>
+  <text x="778" y="455" font-size="13" fill="#fff">GND (pin 38)</text>
+
+  <!-- Pico VBUS to 5V rail -->
+  <polyline points="770,150 720,150 720,80" fill="none" stroke="#d32f2f" stroke-width="3"/>
+  <circle cx="720" cy="80" r="5" fill="#d32f2f"/>
+  <!-- Pico GND to GND rail -->
+  <polyline points="770,450 720,450 720,560" fill="none" stroke="#222" stroke-width="3"/>
+  <circle cx="720" cy="560" r="5" fill="#222"/>
+  <!-- GP16 PWM to IN4 (pin 15) -->
+  <line x1="770" y1="200" x2="540" y2="200" stroke="#ef6c00" stroke-width="3"/>
+  <text x="710" y="192" text-anchor="end" font-size="12" fill="#ef6c00">PWM speed signal</text>
+
+  <!-- L293D chip body -->
+  <text x="480" y="122" text-anchor="middle" font-size="18" font-weight="bold" fill="#222">L293D</text>
+  <rect x="420" y="135" width="120" height="330" rx="4" fill="#333" stroke="#000" stroke-width="2"/>
+  <path d="M 465 135 A 15 15 0 0 0 495 135" fill="#fff" stroke="#000" stroke-width="2"/>
+  <text x="480" y="485" text-anchor="middle" font-size="12" fill="#555">(top view, notch up)</text>
+
+  <!-- Left pins 1-8 -->
+  <g font-size="12" fill="#fff">
+    <text x="426" y="164">1</text>
+    <text x="426" y="204">2</text>
+    <text x="426" y="244">3</text>
+    <text x="426" y="284">4 GND</text>
+    <text x="426" y="324">5 GND</text>
+    <text x="426" y="364">6</text>
+    <text x="426" y="404">7</text>
+    <text x="426" y="444">8 VCC2</text>
+  </g>
+  <!-- Right pins 16-9 -->
+  <g font-size="12" fill="#fff" text-anchor="end">
+    <text x="534" y="164">VCC1 16</text>
+    <text x="534" y="204">IN4 15</text>
+    <text x="534" y="244">OUT4 14</text>
+    <text x="534" y="284">GND 13</text>
+    <text x="534" y="324">GND 12</text>
+    <text x="534" y="364">OUT3 11</text>
+    <text x="534" y="404">IN3 10</text>
+    <text x="534" y="444">EN3,4 9</text>
+  </g>
+
+  <!-- Pin 16 VCC1 to 5V -->
+  <polyline points="540,160 570,160 570,80" fill="none" stroke="#d32f2f" stroke-width="3"/>
+  <circle cx="570" cy="80" r="5" fill="#d32f2f"/>
+  <!-- Pin 8 VCC2 (left side) to battery +, hopping over the EN3,4 wire -->
+  <path d="M 420 440 L 348 440 A 8 8 0 0 0 332 440 L 220 440 L 220 470" fill="none" stroke="#7b1fa2" stroke-width="3"/>
+  <text x="228" y="432" font-size="12" fill="#7b1fa2">+ motor power</text>
+  <!-- Battery pack: plus on top -->
+  <line x1="196" y1="470" x2="244" y2="470" stroke="#7b1fa2" stroke-width="4"/>
+  <line x1="208" y1="480" x2="232" y2="480" stroke="#7b1fa2" stroke-width="4"/>
+  <line x1="196" y1="492" x2="244" y2="492" stroke="#7b1fa2" stroke-width="4"/>
+  <line x1="208" y1="502" x2="232" y2="502" stroke="#7b1fa2" stroke-width="4"/>
+  <line x1="220" y1="502" x2="220" y2="560" stroke="#222" stroke-width="3"/>
+  <circle cx="220" cy="560" r="5" fill="#222"/>
+  <text x="252" y="468" font-size="16" font-weight="bold" fill="#7b1fa2">+</text>
+  <text x="252" y="512" font-size="16" font-weight="bold" fill="#222">&#8722;</text>
+  <text x="186" y="476" text-anchor="end" font-size="13" font-weight="bold" fill="#7b1fa2">Motor battery pack</text>
+  <text x="186" y="492" text-anchor="end" font-size="12" fill="#7b1fa2">6V to 12V, see note</text>
+  <text x="186" y="508" text-anchor="end" font-size="12" fill="#7b1fa2">+ to pin 8 only</text>
+  <text x="186" y="524" text-anchor="end" font-size="12" fill="#222">&#8722; to GND rail</text>
+  <!-- C1 bulk capacitor from pin 8 to GND -->
+  <circle cx="290" cy="440" r="5" fill="#7b1fa2"/>
+  <line x1="290" y1="440" x2="290" y2="486" stroke="#7b1fa2" stroke-width="3"/>
+  <line x1="276" y1="486" x2="304" y2="486" stroke="#7b1fa2" stroke-width="3"/>
+  <path d="M 276 500 Q 290 490 304 500" fill="none" stroke="#222" stroke-width="3"/>
+  <line x1="290" y1="495" x2="290" y2="560" stroke="#222" stroke-width="3"/>
+  <circle cx="290" cy="560" r="5" fill="#222"/>
+  <text x="300" y="480" font-size="11" fill="#7b1fa2">+</text>
+  <text x="300" y="528" font-size="11" fill="#333">C1</text>
+  <text x="300" y="542" font-size="11" fill="#333">100-470 &#181;F</text>
+  <!-- Pin 9 EN3,4 to 5V, routed under the chip -->
+  <polyline points="540,440 565,440 565,510 340,510 340,80" fill="none" stroke="#d32f2f" stroke-width="3"/>
+  <circle cx="340" cy="80" r="5" fill="#d32f2f"/>
+  <text x="460" y="528" text-anchor="middle" font-size="12" fill="#d32f2f">enable (EN3,4) always on</text>
+
+  <!-- GND bus for pins 13, 12, 10 -->
+  <line x1="540" y1="280" x2="595" y2="280" stroke="#222" stroke-width="3"/>
+  <line x1="540" y1="320" x2="595" y2="320" stroke="#222" stroke-width="3"/>
+  <line x1="540" y1="400" x2="595" y2="400" stroke="#222" stroke-width="3"/>
+  <!-- vertical with a hop over the OUT3 wire at y=360 -->
+  <path d="M 595 280 L 595 352 A 8 8 0 0 1 595 368 L 595 560" fill="none" stroke="#222" stroke-width="3"/>
+  <circle cx="595" cy="320" r="5" fill="#222"/>
+  <circle cx="595" cy="400" r="5" fill="#222"/>
+  <circle cx="595" cy="560" r="5" fill="#222"/>
+
+  <!-- Motor wires -->
+  <polyline points="540,240 660,240 660,268" fill="none" stroke="#1565c0" stroke-width="3"/>
+  <polyline points="540,360 660,360 660,332" fill="none" stroke="#1565c0" stroke-width="3"/>
+  <!-- C2 0.1 uF across the motor -->
+  <circle cx="620" cy="240" r="4" fill="#1565c0"/>
+  <circle cx="620" cy="360" r="4" fill="#1565c0"/>
+  <line x1="620" y1="240" x2="620" y2="295" stroke="#1565c0" stroke-width="2.5"/>
+  <line x1="608" y1="295" x2="632" y2="295" stroke="#1565c0" stroke-width="3"/>
+  <line x1="608" y1="305" x2="632" y2="305" stroke="#1565c0" stroke-width="3"/>
+  <line x1="620" y1="305" x2="620" y2="360" stroke="#1565c0" stroke-width="2.5"/>
+  <text x="640" y="385" font-size="11" fill="#1565c0">C2 0.1 &#181;F across motor</text>
+  <circle cx="660" cy="300" r="32" fill="#fff" stroke="#1565c0" stroke-width="3"/>
+  <text x="660" y="307" text-anchor="middle" font-size="20" font-weight="bold" fill="#1565c0">M</text>
+  <text x="702" y="292" font-size="12" fill="#1565c0">hobby</text>
+  <text x="702" y="307" font-size="12" fill="#1565c0">motor</text>
+
+  <!-- Notes -->
+  <g font-size="13" fill="#333">
+    <text x="30" y="595">• Pin 10 (IN3) tied to GND means the motor spins one way only. Swap the two motor wires to reverse it.</text>
+    <text x="30" y="615">• Pins 4 and 5 are also GND. They are joined to 12 and 13 inside the chip, so they can stay empty here.</text>
+    <text x="30" y="635">• Pins 1, 2, 3, 6 and 7 are the unused left-side channel. Leave them unconnected.</text>
+    <text x="30" y="655">• Pin 8 (VCC2) is the motor supply. Only the battery + goes there; it must NOT also connect to the Pico's 5V.</text>
+    <text x="30" y="675">• Battery &#8722; must join the shared GND rail, or the Pico's signal has no return path and the motor will not run.</text>
+    <text x="30" y="695">• Pin 16 (VCC1) stays on the Pico's 5V. C1's stripe (&#8722;) side goes to GND; rate C1 for 16V or more.</text>
+    <text x="30" y="715">• Battery voltage = motor's rated voltage + about 2V (lost in the L293D). Too much voltage overheats a small motor.</text>
+  </g>
+</svg>

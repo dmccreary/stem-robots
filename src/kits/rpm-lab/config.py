@@ -11,19 +11,23 @@
 # different GPIO pins, change them here and every lesson follows along.
 
 # ---------------------------------------------------------------------------
-# Motor driver (L293D, channel 1)
+# Motor driver (L293D, channel 2: the right-hand side of the chip)
 # ---------------------------------------------------------------------------
 # The motor only spins one direction, so the Pico drives just ONE L293D
 # input. GP16 (Pico pin 21, the lower-right corner with USB at the top)
-# sends PWM to L293D pin 2 (IN1). The other input, pin 7 (IN2), is tied to
-# GND, and pin 1 (EN1,2) is tied HIGH to 5V so the channel is always on.
-# More duty cycle on IN1 = more power to the motor.
-MOTOR_PIN = 16           # -> L293D pin 2 (IN1)
+# sends PWM to L293D pin 15 (IN4). The other input, pin 10 (IN3), is tied
+# to GND, and pin 9 (EN3,4) is tied HIGH to 5V so the channel is always on.
+# More duty cycle on IN4 = more power to the motor.
+MOTOR_PIN = 16           # -> L293D pin 15 (IN4)
 
 # The robot kits use 50 Hz. A single geared motor on an L293D runs much more
 # smoothly at 1 kHz, which gives steadier RPM readings, so this kit uses 1 kHz.
 MOTOR_PWM_FREQUENCY = 1000
-MAX_POWER_LEVEL = 65025  # full-power duty_u16 value used across this repo
+# Every lesson treats MAX_POWER_LEVEL as "100%" and never goes above it.
+# 65025 is true full power. This kit caps it at 50% (65025 // 2) because a
+# small gear motor on a 12V battery pack runs too hot above half power. On a
+# 6V pack you can raise it back toward 65025.
+MAX_POWER_LEVEL = 65025 // 2   # 32512 = 50% of full power
 
 # ---------------------------------------------------------------------------
 # IR wheel sensor (digital output)
@@ -67,7 +71,8 @@ SAMPLE_PERIOD_MS = 1000  # how long we count pulses for each RPM reading
 CONTROL_PERIOD_MS = 250  # how often 07-hold-target-rpm.py adjusts power
 MAX_TARGET_RPM = 150     # pot at full = this target; set just below your
                          # motor's full-power RPM from 06-rpm-vs-power.py
-CONTROL_GAIN = 40        # duty_u16 change per RPM of error, each control step
+CONTROL_GAIN = 15        # duty_u16 change per RPM of error, each control step
+                         # (lower = calmer; raise it if the motor is slow to react)
 
 # ---------------------------------------------------------------------------
 # GC9A01 round display (1.28", 240x240, SPI0) -- lessons 08 and 09
@@ -83,6 +88,11 @@ DISPLAY_MOSI_PIN = 3
 DISPLAY_DC_PIN = 4
 DISPLAY_CS_PIN = 5
 DISPLAY_RES_PIN = 6
+# The display never sends data back, but MicroPython's SPI0 still claims a
+# MISO pin. If we don't name one it picks GP16 -- the motor pin -- and the
+# motor silently stops responding. GP20 is unused in this kit, so park MISO
+# there.
+DISPLAY_MISO_PIN = 20
 DISPLAY_BAUDRATE = 60_000_000
 DISPLAY_WIDTH = 240
 DISPLAY_HEIGHT = 240
@@ -105,7 +115,8 @@ def init_display():
     from machine import Pin, SPI
     import gc9a01
     spi = SPI(DISPLAY_SPI_ID, baudrate=DISPLAY_BAUDRATE,
-              sck=Pin(DISPLAY_SCK_PIN), mosi=Pin(DISPLAY_MOSI_PIN))
+              sck=Pin(DISPLAY_SCK_PIN), mosi=Pin(DISPLAY_MOSI_PIN),
+              miso=Pin(DISPLAY_MISO_PIN))
     return gc9a01.GC9A01(
         spi,
         dc=Pin(DISPLAY_DC_PIN, Pin.OUT),

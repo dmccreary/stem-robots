@@ -17,7 +17,7 @@ pot = ADC(Pin(config.POT_PIN))
 sensor = Pin(config.SPEED_SENSOR_PIN, Pin.IN)
 
 pulse_count = 0
-last_pulse_us = 0
+last_pulse_us = time.ticks_us()   # start from "now", not 0 (see on_pulse)
 
 
 def on_pulse(pin):
@@ -25,7 +25,10 @@ def on_pulse(pin):
     now = time.ticks_us()
     if time.ticks_diff(now, last_pulse_us) > config.DEBOUNCE_US:
         pulse_count += 1
-        last_pulse_us = now
+    # Always remember this edge. ticks_us() wraps around about every 18
+    # minutes, so a time saved long ago can make ticks_diff() go negative
+    # and block counting; updating it on every edge keeps it fresh.
+    last_pulse_us = now
 
 
 def take_pulses():

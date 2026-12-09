@@ -8,7 +8,8 @@
 # starts it on purpose.
 set -e
 
-PORT=${PORT:-/dev/cu.usbmodem101}
+# "auto" finds the first connected Pico. Set PORT=/dev/cu.usbmodemXXXX to pick one.
+PORT=${PORT:-auto}
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 echo "Uploading to $PORT ..."
