@@ -67,3 +67,47 @@ CONTROL_PERIOD_MS = 250  # how often 07-hold-target-rpm.py adjusts power
 MAX_TARGET_RPM = 150     # pot at full = this target; set just below your
                          # motor's full-power RPM from 06-rpm-vs-power.py
 CONTROL_GAIN = 40        # duty_u16 change per RPM of error, each control step
+
+# ---------------------------------------------------------------------------
+# GC9A01 round display (1.28", 240x240, SPI0) -- lessons 08 and 09
+# ---------------------------------------------------------------------------
+# Same wiring as the other GC9A01 kits in this repo (max98357a-amp,
+# smartwatch-compass-hmc5883l), so none of it collides with this kit's
+# sensor (GP0), motor (GP14/15), or pot (GP26):
+#   SCL/CLK -> GP2, SDA/MOSI -> GP3, DC -> GP4, CS -> GP5, RST -> GP6,
+#   VCC -> 3V3, GND -> GND
+DISPLAY_SPI_ID = 0
+DISPLAY_SCK_PIN = 2
+DISPLAY_MOSI_PIN = 3
+DISPLAY_DC_PIN = 4
+DISPLAY_CS_PIN = 5
+DISPLAY_RES_PIN = 6
+DISPLAY_BAUDRATE = 60_000_000
+DISPLAY_WIDTH = 240
+DISPLAY_HEIGHT = 240
+
+# RGB565 colors: five bits of red, six of green, five of blue.
+BLACK = 0x0000
+WHITE = 0xFFFF
+GREEN = 0x07E0
+YELLOW = 0xFFE0
+DARK_GRAY = 0x2104
+
+
+def init_display():
+    """Start the SPI bus and the GC9A01 and return the display object.
+
+    The driver is imported here, not at the top of this file, so lessons
+    01-07 still run on a Pico that doesn't have lib/gc9a01.py on it.
+    There is no frame buffer: every drawing call goes straight to the
+    glass, and there is no show() to call afterwards."""
+    from machine import Pin, SPI
+    import gc9a01
+    spi = SPI(DISPLAY_SPI_ID, baudrate=DISPLAY_BAUDRATE,
+              sck=Pin(DISPLAY_SCK_PIN), mosi=Pin(DISPLAY_MOSI_PIN))
+    return gc9a01.GC9A01(
+        spi,
+        dc=Pin(DISPLAY_DC_PIN, Pin.OUT),
+        cs=Pin(DISPLAY_CS_PIN, Pin.OUT),
+        reset=Pin(DISPLAY_RES_PIN, Pin.OUT),
+        rotation=0)

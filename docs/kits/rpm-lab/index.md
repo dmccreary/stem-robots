@@ -15,7 +15,8 @@ Pico drives one geared hobby motor through an L293D motor driver chip, and a
 knob called a potentiometer sets the speed. An IR sensor watches a disc
 with 20 slots and blinks on and off as each slot passes. We count those blinks to calculate RPM,
 which means revolutions per minute. By the end, the knob sets a target speed,
-and our program adjusts the motor power by itself to hit that target.
+our program adjusts the motor power by itself to hit that target, and a round
+display shows the speed like a speedometer.
 
 ## Concepts Covered
 
@@ -29,6 +30,7 @@ This lab covers the following concepts from the learning graph:
 6. Feedback Loop
 7. Closed-Loop Feedback
 8. KeyboardInterrupt Handling
+9. SPI Display Mode
 
 ## Prerequisites
 
@@ -37,6 +39,7 @@ This lab builds on concepts from:
 - [Chapter 4: Control Flow, Functions, and Exception Handling](../../chapters/04-control-flow-functions/index.md) — loops, functions, and `try`/`finally`
 - [Chapter 7: PWM, Motor Speed Control, and Actuators](../../chapters/07-pwm-motor-speed-actuators/index.md) — PWM, duty cycle, and H-bridges
 - [Chapter 8: Sensors and Data Input](../../chapters/08-sensors-data-input/index.md) — digital and analog inputs
+- [Chapter 9: Display Systems and Output](../../chapters/09-display-systems-output/index.md) — drawing text and shapes on a display
 
 ## Parts List
 
@@ -49,6 +52,7 @@ This lab builds on concepts from:
 | Slotted IR speed sensor module | 1 | U-shaped sensor with a digital output |
 | 20-slot encoder disc | 1 | The black slotted disc that comes with 2WD smart car kits |
 | 10K potentiometer | 1 | Sets the motor speed |
+| 1.28" round GC9A01 display | 1 | 240x240 color "smartwatch" screen, SPI |
 | Jumper wires | about 15 | Male-to-male for the breadboard |
 
 ## Wiring
@@ -72,6 +76,13 @@ it there, and every lesson follows along.
 | Potentiometer | outer leg | 3V3 OUT (pin 36) |
 | Potentiometer | middle leg | GP26 / ADC0 (pin 31) |
 | Potentiometer | other outer leg | GND |
+| Display | VCC | 3V3 OUT (pin 36) |
+| Display | GND | GND |
+| Display | SCL / CLK | GP2 (pin 4) |
+| Display | SDA / MOSI | GP3 (pin 5) |
+| Display | DC | GP4 (pin 6) |
+| Display | CS | GP5 (pin 7) |
+| Display | RST | GP6 (pin 9) |
 
 !!! mascot-warning "Power the sensor from 3.3V"
     ![Sparky with a warning](../../img/mascot/warning.png){ class="mascot-admonition-img" }
@@ -81,8 +92,8 @@ it there, and every lesson follows along.
 
 All the code for this lab is in the
 [`src/kits/rpm-lab`](https://github.com/dmccreary/stem-robots/tree/main/src/kits/rpm-lab)
-folder. Run `./upload-code.sh` from that folder to copy `config.py` and every
-lesson onto your Pico in one step. Then open any lesson in Thonny and press
+folder. Run `./upload-code.sh` from that folder to copy the display driver,
+`config.py`, and every lesson onto your Pico in one step. Then open any lesson in Thonny and press
 F5 to run it.
 
 ## Step 1: Check Your Wiring
@@ -224,6 +235,45 @@ again and watch the power climb to hold the speed.
     ![Sparky cheering you on](../../img/mascot/encouraging.png){ class="mascot-admonition-img" }
     If the speed wobbles up and down, make `CONTROL_GAIN` in `config.py` smaller. If it creeps toward the target too slowly, make it bigger. Every real engineer tunes this by trying, watching, and trying again.
 
+## Step 8: Test the Round Display
+
+Our display is a 1.28-inch round color screen, 240 pixels wide and 240
+pixels tall. It talks to the Pico over SPI, a fast way to send data one bit
+at a time on a clock signal. Run `08-display-test.py` to check its wiring.
+
+```python
+display = config.init_display()
+display.fill(config.BLACK)
+display.text(BIG_FONT, "RPM LAB", CENTER - 56, CENTER - 32,
+             config.GREEN, config.BLACK)
+```
+
+This code starts the display, paints it black, and writes "RPM LAB" in big
+green letters. Each big letter is 16 pixels wide, so seven letters take 112
+pixels. Starting 56 pixels left of center puts the word in the middle.
+
+## Step 9: Build a Speedometer
+
+Run `09-rpm-gauge.py`. It uses the same feedback loop as Step 7, and it also
+draws the speed on the screen. A green arc grows around the edge as the
+wheel speeds up, and big numbers show the RPM.
+
+```python
+target_steps = int(clamp(rpm / full_scale, 0, 1) * TOTAL_STEPS)
+if target_steps > lit_steps:
+    for x, y, w, h in SEGMENTS[lit_steps:target_steps]:
+        display.fill_rect(x, y, w, h, config.GREEN)
+```
+
+The arc has 180 small segments. This code works out how many should be green
+and only paints the new ones. Redrawing just the changes keeps the screen fast
+enough to update four times a second. Pinch the wheel and watch the arc dip,
+then grow back as the program adds power.
+
+!!! mascot-tip "Only redraw what changed"
+    ![Sparky with a tip](../../img/mascot/tip.png){ class="mascot-admonition-img" }
+    Clearing the whole screen every time makes it flicker. We draw the gray track once at the start, then paint only the segments that change.
+
 ## Key Takeaways
 
 - An IR sensor turns a spinning wheel into on/off pulses we can count.
@@ -231,10 +281,11 @@ again and watch the power climb to hold the speed.
 - RPM = pulses ÷ pulses per revolution × 60, for a one-second sample.
 - Setting power is open-loop control; the speed changes when the load changes.
 - Measuring speed and fixing the power is closed-loop feedback, which holds a target.
+- Redrawing only what changed keeps a display fast and flicker-free.
 
 !!! mascot-celebration "You built a speed controller!"
     ![Sparky celebrating](../../img/mascot/celebration.png){ class="mascot-admonition-img" }
-    You measured real motor speed and wrote a feedback loop that holds it steady, even when you push back on the wheel. That's the same idea robots use to drive straight lines. Awesome work, engineers!
+    You measured real motor speed, wrote a feedback loop that holds it steady, and built your own speedometer to watch it work. That's the same idea robots use to drive straight lines. Awesome work, engineers!
 
 ## References
 

@@ -118,7 +118,8 @@ This bench lab drives one geared hobby motor from a bare Pico through an
 L293D motor driver, with a knob to set the speed. A slotted IR sensor counts
 the 20 slots of the encoder disc that comes with the smart car chassis kit,
 so students can measure real RPM and then write a feedback loop that holds a
-target speed even when they slow the wheel down by hand.
+target speed even when they slow the wheel down by hand. A round GC9A01
+display turns the final program into a live speedometer.
 
 [RPM Lab](./rpm-lab/index.md)
 

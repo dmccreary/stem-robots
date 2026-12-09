@@ -7,7 +7,8 @@ sensor on GP0 straddles the 20-slot encoder disc on the motor shaft, and its
 signal turns on and off as each slot passes. Students go from reading raw sensor pulses, to
 counting them with an interrupt, to calculating RPM (revolutions per minute),
 to a closed-loop program that holds a target speed even when the wheel is
-loaded.
+loaded. A 1.28" round GC9A01 display (240x240) turns the final program into a
+live speedometer.
 
 This is not a driveable robot (no chassis), so the directory has no `-bot`
 suffix. The encoder disc is the black 20-slot disc that ships with 2WD
@@ -61,6 +62,24 @@ touching either side.
 | Wiper (middle) | GP26 / ADC0 (pin 31) |
 | Other outer leg | GND |
 
+### GC9A01 round display (SPI0)
+
+Same wiring as the other GC9A01 kits in this repo (`max98357a-amp`,
+`smartwatch-compass-hmc5883l`), and none of it overlaps the sensor, motor, or
+pot pins. The display's signal wires land on five neighboring Pico pins:
+physical pins 4-7 are GP2-GP5, pin 8 is a GND, and pin 9 is GP6, so a
+ribbon of jumpers goes straight down one side of the Pico.
+
+| Display pin | Pico pin |
+|---|---|
+| VCC | 3V3 OUT (pin 36) |
+| GND | GND |
+| SCL / CLK | GP2 (pin 4) |
+| SDA / MOSI | GP3 (pin 5) |
+| DC | GP4 (pin 6) |
+| CS | GP5 (pin 7) |
+| RST | GP6 (pin 9) |
+
 ## Files
 
 | File | Purpose |
@@ -71,16 +90,19 @@ touching either side.
 | `04-count-pulses.py` | Introduces a GPIO interrupt (`Pin.irq`) with debounce to count pulses. Turn the wheel by hand; one turn = `PULSES_PER_REVOLUTION` pulses. |
 | `05-measure-rpm.py` | Pot sets power; the program counts pulses for one second and converts to RPM. Prints `power` and `rpm` for Thonny's Plotter. |
 | `06-rpm-vs-power.py` | Automatic experiment: sweeps power 0-100% in 10% steps and prints a `power,rpm` CSV table to graph in a spreadsheet. Finds the stall point. |
-| `07-hold-target-rpm.py` | The combined final program. The pot now sets a *target* RPM and a feedback loop adjusts power to hold it, even when you pinch the wheel. |
+| `07-hold-target-rpm.py` | Closed loop. The pot now sets a *target* RPM and a feedback loop adjusts power to hold it, even when you pinch the wheel. |
+| `08-display-test.py` | Confirms the round display's wiring: a dotted ring, "RPM LAB", and "display OK". |
+| `09-rpm-gauge.py` | The combined final program: `07`'s feedback loop plus a live speedometer -- a green arc that grows with RPM, big RPM digits, and the target underneath. |
+| `lib/gc9a01.py`, `lib/vga1_8x16.py`, `lib/vga1_bold_16x32.py` | GC9A01 driver (Russ Hughes, MIT) and two bitmap fonts, copied unchanged from `smartwatch-compass-hmc5883l/lib/`. Only lessons 08-09 need them. |
 | `config.py` | Every pin and constant the kit uses, including `PULSES_PER_REVOLUTION`, `DEBOUNCE_US`, `MAX_TARGET_RPM` and `CONTROL_GAIN`. |
-| `upload-code.sh` | Uploads `config.py` and every numbered lesson in one pass. |
+| `upload-code.sh` | Uploads `lib/`, `config.py`, and every numbered lesson in one pass. |
 
-The kit intentionally has no `main.py`. `07-hold-target-rpm.py` is the
+The kit intentionally has no `main.py`. `09-rpm-gauge.py` is the
 mastery program, and it spins a motor, so it should only run when a student
 starts it. To make it run on power-up anyway:
 
 ```bash
-mpremote fs cp 07-hold-target-rpm.py :main.py
+mpremote fs cp 09-rpm-gauge.py :main.py
 ```
 
 ## Uploading
@@ -108,13 +130,13 @@ RPM = (pulses / PULSES_PER_REVOLUTION) * (60000 / SAMPLE_PERIOD_MS)
 
 With 20 pulses per turn and a 1-second sample, each pulse is worth 3 RPM, so
 readings move in steps of 3. `07-hold-target-rpm.py` samples every 250 ms to
-react faster, so its readings move in steps of 12 RPM and look jumpier.
+react faster (and `09-rpm-gauge.py` does the same), so its readings move in steps of 12 RPM and look jumpier.
 That trade-off between speed and resolution is a good discussion point.
 
 ## For Instructors, Mentors, and Volunteers
 
-- **Estimated time:** about 90 minutes for lessons 01-07, or two 50-minute
-  sessions (01-04 wiring and counting, then 05-07 RPM and control).
+- **Estimated time:** about 110 minutes for lessons 01-09, or two 55-minute
+  sessions (01-04 wiring and counting, then 05-09 RPM, control, and display).
 - **Before class:** flash MicroPython onto each Pico, run `upload-code.sh`,
   and press each encoder disc firmly onto its motor shaft and center it in the
   sensor slot. Confirm
@@ -132,5 +154,8 @@ That trade-off between speed and resolution is a good discussion point.
 - **Common failure -- `07` overshoots and wobbles:** `CONTROL_GAIN` is too
   high for that motor. Halve it. If it's slow to reach the target, double it.
   Letting students tune this is the point of the lesson.
+- **Common failure -- display stays black:** run `08-display-test.py`. Check
+  that `lib/` was uploaded (an `ImportError: gc9a01` means it wasn't) and that
+  DC and CS aren't swapped on GP4/GP5.
 - **If a student gets stuck:** run `01-probe.py` first and read its output
   before debugging anything else.

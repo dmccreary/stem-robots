@@ -42,8 +42,8 @@ is a natural extension for students ready for derivative and integral terms.
 
 ## Time and Materials
 
-**Time:** about 90 minutes, or two 50-minute sessions (Steps 1–4, then
-Steps 5–7).
+**Time:** about 110 minutes, or two 55-minute sessions (Steps 1–4, then
+Steps 5–9).
 
 **Materials for a class of 24 students working in pairs (12 stations):**
 
@@ -55,6 +55,7 @@ Steps 5–7).
 | Geared hobby motor with 20-slot encoder disc | 12 | From 2WD smart car chassis kits |
 | Slotted IR speed sensor module | 12 (+2 spares) | Digital output (DO) pin required |
 | 10K potentiometer | 12 | |
+| 1.28" GC9A01 round display (240x240) | 12 | SPI; same module as the smartwatch compass kit |
 | Jumper wires | about 180 | About 15 per station |
 | Computers with Thonny | 12 | Plotter view is used in Steps 5 and 7 |
 
@@ -62,7 +63,7 @@ Steps 5–7).
 
 1. Flash MicroPython onto every Pico.
 2. Run `src/kits/rpm-lab/upload-code.sh` against each Pico so `config.py` and
-   all seven lessons are on the device.
+   all nine lessons and the `lib/` display driver are on the device.
 3. Press each encoder disc firmly onto its motor shaft and mount the motor so
    the disc passes through the center of the sensor slot without rubbing.
 4. Build one reference station and run `01-probe.py` and `04-count-pulses.py`
@@ -80,6 +81,7 @@ Steps 5–7).
 | Interrupts (Step 4) | 15 min | Contrast with the polling loop in Step 1. Ask why printing inside a handler is unsafe. |
 | RPM and experiment (Steps 5–6) | 20 min | Have pairs graph their data and compare curves across stations. |
 | Closed loop (Step 7) | 20 min | Have students pinch the wheel under both `05` and `07` and describe the difference. |
+| Display and speedometer (Steps 8–9) | 20 min | Discuss why `09` redraws only changed arc segments. A black screen is almost always a missing `lib/` upload or swapped DC/CS wires. |
 
 **Common student questions:**
 
@@ -100,7 +102,8 @@ Steps 5–7).
 
 - **Supporting students:** provide a pre-wired L293D station so the pair can
   focus on code, and pair Step 4 with a hand-turn demonstration on a projector.
-- **Extending students:** have them modify `07-hold-target-rpm.py` to log
+- **Extending students:** have them add a yellow tick mark on the `09` gauge
+  at the target RPM, or modify `07-hold-target-rpm.py` to log
   target and actual RPM to a CSV file, add a derivative term, or measure the
   time between pulses (period measurement) instead of counting pulses, and
   compare the resolution of the two methods at low speed.
