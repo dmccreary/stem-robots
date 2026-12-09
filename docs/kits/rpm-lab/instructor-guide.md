@@ -42,7 +42,7 @@ is a natural extension for students ready for derivative and integral terms.
 
 ## Time and Materials
 
-**Time:** about 110 minutes, or two 55-minute sessions (Steps 1–4, then
+**Time:** about 115 minutes, or two 55-minute sessions (Steps 1–4, then
 Steps 5–9).
 
 **Materials for a class of 24 students working in pairs (12 stations):**
@@ -65,8 +65,12 @@ Steps 5–9).
 ## Preparation Steps
 
 1. Flash MicroPython onto every Pico.
-2. Run `src/kits/rpm-lab/upload-code.sh` against each Pico so `config.py` and
-   all nine lessons and the `lib/` display driver are on the device.
+2. Quit Thonny (Cmd+Q on a Mac; closing the window is not enough), then run
+   `src/kits/rpm-lab/upload-code.sh` against each Pico so `config.py`, all
+   ten lessons, the `lib/` display driver, and `main.py` are on the device.
+   `main.py` puts the kit in demo mode: at power-up it runs
+   `10-pot-speed-display.py`. Turn each pot to zero before handing out kits,
+   and show students that pressing Stop in Thonny ends the demo.
 3. Press each encoder disc firmly onto its motor shaft and mount the motor so
    the disc passes through the center of the sensor slot without rubbing.
 4. Build one reference station and run `01-probe.py` and `04-count-pulses.py`
@@ -88,7 +92,7 @@ Steps 5–9).
 | Interrupts (Step 4) | 15 min | Contrast with the polling loop in Step 1. Ask why printing inside a handler is unsafe. |
 | RPM and experiment (Steps 5–6) | 20 min | Have pairs graph their data and compare curves across stations. |
 | Closed loop (Step 7) | 20 min | Have students pinch the wheel under both `05` and `07` and describe the difference. |
-| Display and speedometer (Steps 8–9) | 20 min | Discuss why `09` redraws only changed arc segments. A black screen is almost always a missing `lib/` upload or swapped DC/CS wires. |
+| Display and speedometer (Steps 8–10) | 25 min | Discuss why `09` redraws only changed arc segments. A black screen is almost always a missing `lib/` upload or swapped DC/CS wires. |
 
 **Common student questions:**
 

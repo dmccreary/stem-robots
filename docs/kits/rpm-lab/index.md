@@ -112,6 +112,12 @@ folder. Run `./upload-code.sh` from that folder to copy the display driver,
 `config.py`, and every lesson onto your Pico in one step. Then open any lesson in Thonny and press
 F5 to run it.
 
+The script also copies a `main.py` file. That puts the kit in **demo mode**:
+every time the Pico gets power, it runs the Step 10 program. Turn the pot and
+the motor speeds up, while the display shows the power and the RPM. To run
+your own lesson, press Stop in Thonny first. The demo stops the motor and
+clears the screen, and then the Pico is ready for you.
+
 ## Step 1: Check Your Wiring
 
 The first program checks every part before the motor ever spins. Run
@@ -306,6 +312,23 @@ then grow back as the program adds power.
 !!! mascot-tip "Only redraw what changed"
     ![Sparky with a tip](../../img/mascot/tip.png){ class="mascot-admonition-img" }
     Clearing the whole screen every time makes it flicker. We draw the gray track once at the start, then paint only the segments that change.
+
+## Step 10: Power and Speed on the Display
+
+Run `10-pot-speed-display.py`. This time the pot sets the motor's power
+directly, just like Step 5, with no feedback loop. The display shows both
+numbers at once: a yellow arc for power, and big digits for the RPM.
+
+```python
+duty = pot_to_duty(pot.read_u16())
+motor.duty_u16(duty)
+percent = duty * 100 // config.MAX_POWER_LEVEL   # 0-100% of the top setting
+```
+
+This code reads the pot, sends that much power to the motor, and turns the
+power into a percent for the screen. Turn the dial slowly and watch the RPM
+follow the arc. Now pinch the wheel. The power stays the same, so the RPM
+just drops. Compare that with Step 9, where the program fought back.
 
 ## Key Takeaways
 

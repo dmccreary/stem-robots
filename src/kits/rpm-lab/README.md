@@ -103,16 +103,20 @@ ribbon of jumpers goes straight down one side of the Pico.
 | `07-hold-target-rpm.py` | Closed loop. The pot now sets a *target* RPM and a feedback loop adjusts power to hold it, even when you pinch the wheel. |
 | `08-display-test.py` | Confirms the round display's wiring: a dotted ring, "RPM LAB", and "display OK". |
 | `09-rpm-gauge.py` | The combined final program: `07`'s feedback loop plus a live speedometer -- a green arc that grows with RPM, big RPM digits, and the target underneath. |
+| `10-pot-speed-display.py` | Open-loop dashboard: the pot sets the motor power directly (like `05`), and the display shows a yellow power arc, big RPM digits, and the power percent. Pinch the wheel and the RPM drops because nothing corrects it. |
 | `lib/gc9a01.py`, `lib/vga1_8x16.py`, `lib/vga1_bold_16x32.py` | GC9A01 driver (Russ Hughes, MIT) and two bitmap fonts, copied unchanged from `smartwatch-compass-hmc5883l/lib/`. Only lessons 08-09 need them. |
 | `config.py` | Every pin and constant the kit uses, including `PULSES_PER_REVOLUTION`, `DEBOUNCE_US`, `MAX_TARGET_RPM` and `CONTROL_GAIN`. |
-| `upload-code.sh` | Uploads `lib/`, `config.py`, and every numbered lesson in one pass. |
+| `main.py` | Demo mode at power-up: runs `10-pot-speed-display.py`, so the kit works as soon as it gets power. |
+| `upload-code.sh` | Uploads `lib/`, `config.py`, every numbered lesson, and `main.py` in one pass. |
 
-The kit intentionally has no `main.py`. `09-rpm-gauge.py` is the
-mastery program, and it spins a motor, so it should only run when a student
-starts it. To make it run on power-up anyway:
+The kit powers up in **demo mode**. `main.py` runs `10-pot-speed-display.py`,
+so the pot sets the motor speed and the display shows power and RPM. Turn the
+pot to zero before plugging in if you don't want the wheel to move right
+away. To run a lesson instead, press Stop (or Ctrl+C) in Thonny: the demo
+stops the motor and clears the display. To turn demo mode off for good:
 
 ```bash
-mpremote fs cp 09-rpm-gauge.py :main.py
+mpremote fs rm :main.py
 ```
 
 ## Uploading
@@ -145,8 +149,8 @@ That trade-off between speed and resolution is a good discussion point.
 
 ## For Instructors, Mentors, and Volunteers
 
-- **Estimated time:** about 110 minutes for lessons 01-09, or two 55-minute
-  sessions (01-04 wiring and counting, then 05-09 RPM, control, and display).
+- **Estimated time:** about 115 minutes for lessons 01-10, or two 55-minute
+  sessions (01-04 wiring and counting, then 05-10 RPM, control, and display).
 - **Before class:** flash MicroPython onto each Pico, run `upload-code.sh`,
   and press each encoder disc firmly onto its motor shaft and center it in the
   sensor slot. Confirm
@@ -169,9 +173,12 @@ That trade-off between speed and resolution is a good discussion point.
 - **Common failure -- the motor works in 01-07 but not in 08 or 09:** the
   display's SPI bus has claimed GP16 as its MISO pin. `config.py` must pass
   `miso=Pin(DISPLAY_MISO_PIN)` (GP20) when it creates the SPI bus.
-- **Common failure -- `upload-code.sh` says the port "may be in use":** close
-  Thonny, which holds the port while it is open, or check that `PORT` names a
-  port that exists (`mpremote connect list`).
+- **Common failure -- `upload-code.sh` stops with "Thonny is holding the
+  Pico's port", or mpremote says "no device found" or "may be in use":** quit
+  Thonny completely (Cmd+Q on a Mac; closing the window leaves it running and
+  holding the port). The script checks for Thonny before uploading. If Thonny
+  is closed, check that `PORT` names a port that exists (`mpremote connect
+  list`).
 - **Common failure -- motor won't turn at all:** L293D pin 16 (logic supply)
   is on 3.3V instead of 5V, pin 8 (motor supply) has no power, EN3,4
   (pin 9) is floating, or IN3 (pin 10) isn't on GND. Run
