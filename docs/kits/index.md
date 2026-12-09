@@ -112,6 +112,16 @@ future swarm of robots.
 
 [9-DOF IMU Kit](./9-dof-imu/index.md)
 
+## RPM Lab
+
+This bench lab drives one geared hobby motor from a bare Pico through an
+L293D motor driver, with a knob to set the speed. A slotted IR sensor counts
+the 20 slots of the encoder disc that comes with the smart car chassis kit,
+so students can measure real RPM and then write a feedback loop that holds a
+target speed even when they slow the wheel down by hand.
+
+[RPM Lab](./rpm-lab/index.md)
+
 ## Rainbow Bot
 
 We add a colorful 8x8 NeoPixel matrix to the base robot for
