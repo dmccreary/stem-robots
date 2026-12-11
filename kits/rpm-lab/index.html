@@ -1,0 +1,3120 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Resources for teaching computational thinking using low-cost robots. Content licensed Creative Commons ShareAlike Attribution Noncommercial">
+      
+      
+        <meta name="author" content="Dan McCreary">
+      
+      
+        <link rel="canonical" href="https://dmccreary.github.io/stem-robots/kits/rpm-lab/">
+      
+      
+        <link rel="prev" href="../9-dof-imu/">
+      
+      
+        <link rel="next" href="instructor-guide/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../img/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Introduction - STEM Robots</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra.css">
+    
+      <link rel="stylesheet" href="../../css/mascot.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-6SSB9XBXM9"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-6SSB9XBXM9",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-6SSB9XBXM9",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+  
+  
+
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#rpm-lab" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="STEM Robots" class="md-header__button md-logo" aria-label="STEM Robots" data-md-component="logo">
+      
+  <img src="../../img/mascot/neutral.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            STEM Robots
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Introduction
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/dmccreary/stem-robots" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub Repo
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="STEM Robots" class="md-nav__button md-logo" aria-label="STEM Robots" data-md-component="logo">
+      
+  <img src="../../img/mascot/neutral.png" alt="logo">
+
+    </a>
+    STEM Robots
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/dmccreary/stem-robots" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub Repo
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About This Website
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../course-description/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Course Description
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../journey-map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Journey Map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../chapters/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapters
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../setup/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../lessons/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lessons
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../sims/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MicroSims
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../posters/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Posters
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Robot Kits
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Robot Kits
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../base-bot/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Base Robot
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../display-bot/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Display Robot
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rainbow-bot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rainbow Bot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bump-switch-bot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bump Switch Bot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../line-follower-bot/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Line Follower Bot
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adjusta-bot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adjusta Bot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ultrasonic-bot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ultrasonic Bot
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../wifi-bot/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WiFi Bot
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../wifi-display-bot/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WiFi Display Bot
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compass-hmc5883l/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compass Kit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../imu-mpu6050/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IMU/MPU6050 Kit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../9-dof-imu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9-DOF IMU Kit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_14" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="./" class="md-nav__link md-nav__link--active">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RPM Lab
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link md-nav__link--active" for="__nav_10_14" id="__nav_10_14_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_14_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_10_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    RPM Lab
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="instructor-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Instructor Guide
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../smartwatch-compass-hmc5883l/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Smartwatch Compass Kit
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../max98357a-amp/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MAX98357A Amp Kit
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../synth-sounds/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Synth Sounds Kit
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../swarm-bot/plan/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Swarm Bot
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../teachers-guide/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Teacher's Guide
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../learning-graph/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning Graph
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    <a href="../../appendices/swarm-robots/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendices
+  
+
+    
+  </span>
+  
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Glossary
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gallery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Photo Gallery
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../license/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    License
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contact/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contact
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#concepts-covered" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Concepts Covered
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#prerequisites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prerequisites
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parts-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parts List
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wiring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wiring
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#getting-the-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Getting the Code
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-1-check-your-wiring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 1: Check Your Wiring
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-2-spin-the-motor" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 2: Spin the Motor
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-3-control-speed-with-a-knob" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 3: Control Speed with a Knob
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-4-count-pulses-with-an-interrupt" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 4: Count Pulses with an Interrupt
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-5-calculate-rpm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 5: Calculate RPM
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-6-run-an-experiment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 6: Run an Experiment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-7-hold-a-target-speed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 7: Hold a Target Speed
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-8-test-the-round-display" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 8: Test the Round Display
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-9-build-a-speedometer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 9: Build a Speedometer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-10-power-and-speed-on-the-display" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step 10: Power and Speed on the Display
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#key-takeaways" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Key Takeaways
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="Navigation" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href="../.." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Robot Kits
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="./" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    RPM Lab
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="rpm-lab">RPM Lab</h1>
+<p>How fast is your motor really spinning? In this lab, you measure motor speed
+with a real sensor and then write a program that holds a speed steady on its
+own.</p>
+<div class="admonition mascot-welcome">
+<p class="admonition-title">Welcome, engineers!</p>
+<p><img alt="Sparky waving" class="mascot-admonition-img" src="../../img/mascot/welcome.png" />
+Today we turn a spinning wheel into numbers. We'll count pulses from an IR sensor, turn them into RPM, and then build a feedback loop that fights back when you slow the wheel down. Computational thinking is YOUR superpower — let's activate it!</p>
+</div>
+<h2 id="summary">Summary</h2>
+<p>In this lab, we build a motor speed tester on a breadboard. A Raspberry Pi
+Pico drives one geared hobby motor through an L293D motor driver chip, and a
+knob called a potentiometer sets the speed. An IR sensor watches a disc
+with 20 slots and blinks on and off as each slot passes. We count those blinks to calculate RPM,
+which means revolutions per minute. By the end, the knob sets a target speed,
+our program adjusts the motor power by itself to hit that target, and a round
+display shows the speed like a speedometer.</p>
+<h2 id="concepts-covered">Concepts Covered</h2>
+<p>This lab covers the following concepts from the learning graph:</p>
+<ol>
+<li>PWM Duty Cycle</li>
+<li>Motor Speed Control</li>
+<li>GPIO Interrupt Setup</li>
+<li>Button Debouncing</li>
+<li>Encoder Motor Feedback</li>
+<li>Feedback Loop</li>
+<li>Closed-Loop Feedback</li>
+<li>KeyboardInterrupt Handling</li>
+<li>SPI Display Mode</li>
+</ol>
+<h2 id="prerequisites">Prerequisites</h2>
+<p>This lab builds on concepts from:</p>
+<ul>
+<li><a href="../../chapters/04-control-flow-functions/">Chapter 4: Control Flow, Functions, and Exception Handling</a> — loops, functions, and <code>try</code>/<code>finally</code></li>
+<li><a href="../../chapters/07-pwm-motor-speed-actuators/">Chapter 7: PWM, Motor Speed Control, and Actuators</a> — PWM, duty cycle, and H-bridges</li>
+<li><a href="../../chapters/08-sensors-data-input/">Chapter 8: Sensors and Data Input</a> — digital and analog inputs</li>
+<li><a href="../../chapters/09-display-systems-output/">Chapter 9: Display Systems and Output</a> — drawing text and shapes on a display</li>
+</ul>
+<h2 id="parts-list">Parts List</h2>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Qty</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raspberry Pi Pico (or Pico W)</td>
+<td>1</td>
+<td>With MicroPython installed</td>
+</tr>
+<tr>
+<td>Solderless breadboard</td>
+<td>1</td>
+<td>Half-size or larger</td>
+</tr>
+<tr>
+<td>L293D motor driver chip</td>
+<td>1</td>
+<td>16-pin chip; the "D" version has built-in protection diodes</td>
+</tr>
+<tr>
+<td>Geared hobby motor with wheel</td>
+<td>1</td>
+<td>Reused from a 2WD smart car chassis kit</td>
+</tr>
+<tr>
+<td>Slotted IR speed sensor module</td>
+<td>1</td>
+<td>U-shaped sensor with a digital output</td>
+</tr>
+<tr>
+<td>20-slot encoder disc</td>
+<td>1</td>
+<td>The black slotted disc that comes with 2WD smart car kits</td>
+</tr>
+<tr>
+<td>10K potentiometer</td>
+<td>1</td>
+<td>Sets the motor speed</td>
+</tr>
+<tr>
+<td>1.28" round GC9A01 display</td>
+<td>1</td>
+<td>240x240 color "smartwatch" screen, SPI</td>
+</tr>
+<tr>
+<td>Motor battery pack, 6V to 12V</td>
+<td>1</td>
+<td>Powers the motor only; pick the motor's rated voltage plus about 2V</td>
+</tr>
+<tr>
+<td>Electrolytic capacitor, 100-470 µF, 16V or more</td>
+<td>1</td>
+<td>Smooths the motor supply (C1)</td>
+</tr>
+<tr>
+<td>Ceramic capacitor, 0.1 µF</td>
+<td>1</td>
+<td>Across the motor's two terminals to cut noise (C2)</td>
+</tr>
+<tr>
+<td>Jumper wires</td>
+<td>about 15</td>
+<td>Male-to-male for the breadboard</td>
+</tr>
+</tbody>
+</table>
+<h2 id="wiring">Wiring</h2>
+<p>Every pin number lives in <code>config.py</code>. If you wire to a different pin, change
+it there, and every lesson follows along.</p>
+<p>This schematic shows the fewest wires the L293D needs to drive the one motor.
+The motor gets its own battery pack: the motor's starting current is too
+much for the Pico's USB power and can freeze the Pico. The L293D loses about
+2V inside the chip, so choose a pack about 2V above the motor's rated
+voltage. A 4xAA pack (6V) is a good start for a 3-6V yellow "TT" gear motor;
+a 12V pack suits a 12V motor. Don't put 12V on a 3-6V motor at full power,
+because it will run hot and wear out quickly.</p>
+<p><img alt="L293D wiring for one motor on the right-side channel: GP16 to IN4, EN3,4 and VCC1 to the Pico 5V, a separate motor battery pack on VCC2 with its minus on the shared GND rail, IN3 and pins 12 and 13 to GND, motor across OUT3 and OUT4" src="l293d-single-motor-schematic.svg" /></p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Part pin</th>
+<th>Pico pin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L293D</td>
+<td>16 (logic power)</td>
+<td>VBUS 5V (pin 40)</td>
+</tr>
+<tr>
+<td>L293D</td>
+<td>15 (IN4)</td>
+<td>GP16 (pin 21, lower-right corner)</td>
+</tr>
+<tr>
+<td>L293D</td>
+<td>14 (OUT4)</td>
+<td>Motor wire A</td>
+</tr>
+<tr>
+<td>L293D</td>
+<td>13, 12 (GND)</td>
+<td>GND</td>
+</tr>
+<tr>
+<td>L293D</td>
+<td>11 (OUT3)</td>
+<td>Motor wire B</td>
+</tr>
+<tr>
+<td>L293D</td>
+<td>10 (IN3)</td>
+<td>GND</td>
+</tr>
+<tr>
+<td>L293D</td>
+<td>9 (EN3,4)</td>
+<td>VBUS 5V (pin 40)</td>
+</tr>
+<tr>
+<td>L293D</td>
+<td>8 (motor power)</td>
+<td>Motor battery pack + only, plus C1's + leg</td>
+</tr>
+<tr>
+<td>Battery pack</td>
+<td>− (minus)</td>
+<td>GND rail, shared with the Pico GND</td>
+</tr>
+<tr>
+<td>C1 (100-470 µF)</td>
+<td>+ leg / stripe leg</td>
+<td>L293D pin 8 / GND</td>
+</tr>
+<tr>
+<td>C2 (0.1 µF)</td>
+<td>both legs</td>
+<td>Across the motor's two terminals</td>
+</tr>
+<tr>
+<td>IR sensor</td>
+<td>VCC</td>
+<td>3V3 OUT (pin 36)</td>
+</tr>
+<tr>
+<td>IR sensor</td>
+<td>GND</td>
+<td>GND</td>
+</tr>
+<tr>
+<td>IR sensor</td>
+<td>DO / OUT</td>
+<td>GP0 (pin 1)</td>
+</tr>
+<tr>
+<td>Potentiometer</td>
+<td>outer leg</td>
+<td>3V3 OUT (pin 36)</td>
+</tr>
+<tr>
+<td>Potentiometer</td>
+<td>middle leg</td>
+<td>GP26 / ADC0 (pin 31)</td>
+</tr>
+<tr>
+<td>Potentiometer</td>
+<td>other outer leg</td>
+<td>GND</td>
+</tr>
+<tr>
+<td>Display</td>
+<td>VCC</td>
+<td>3V3 OUT (pin 36)</td>
+</tr>
+<tr>
+<td>Display</td>
+<td>GND</td>
+<td>GND</td>
+</tr>
+<tr>
+<td>Display</td>
+<td>SCL / CLK</td>
+<td>GP2 (pin 4)</td>
+</tr>
+<tr>
+<td>Display</td>
+<td>SDA / MOSI</td>
+<td>GP3 (pin 5)</td>
+</tr>
+<tr>
+<td>Display</td>
+<td>DC</td>
+<td>GP4 (pin 6)</td>
+</tr>
+<tr>
+<td>Display</td>
+<td>CS</td>
+<td>GP5 (pin 7)</td>
+</tr>
+<tr>
+<td>Display</td>
+<td>RST</td>
+<td>GP6 (pin 9)</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition mascot-warning">
+<p class="admonition-title">Power the sensor from 3.3V</p>
+<p><img alt="Sparky with a warning" class="mascot-admonition-img" src="../../img/mascot/warning.png" />
+The L293D needs 5V, but the IR sensor must use 3.3V. If the sensor runs on 5V, its signal can push 5V into GP0 and damage the Pico.</p>
+</div>
+<h2 id="getting-the-code">Getting the Code</h2>
+<p>All the code for this lab is in the
+<a href="https://github.com/dmccreary/stem-robots/tree/main/src/kits/rpm-lab"><code>src/kits/rpm-lab</code></a>
+folder. Run <code>./upload-code.sh</code> from that folder to copy the display driver,
+<code>config.py</code>, and every lesson onto your Pico in one step. Then open any lesson in Thonny and press
+F5 to run it.</p>
+<p>The script also copies a <code>main.py</code> file. That puts the kit in <strong>demo mode</strong>:
+every time the Pico gets power, it runs the Step 10 program. Turn the pot and
+the motor speeds up, while the display shows the power and the RPM. To run
+your own lesson, press Stop in Thonny first. The demo stops the motor and
+clears the screen, and then the Pico is ready for you.</p>
+<h2 id="step-1-check-your-wiring">Step 1: Check Your Wiring</h2>
+<p>The first program checks every part before the motor ever spins. Run
+<code>01-probe.py</code> and turn the wheel slowly by hand. Each time the sensor changes,
+the Pico prints a line and its onboard LED blinks.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">state</span> <span class="o">=</span> <span class="n">sensor</span><span class="o">.</span><span class="n">value</span><span class="p">()</span>
+<span class="k">if</span> <span class="n">state</span> <span class="o">!=</span> <span class="n">last_state</span><span class="p">:</span>          <span class="c1"># the sensor flipped 0 &lt;-&gt; 1</span>
+    <span class="n">changes</span> <span class="o">+=</span> <span class="mi">1</span>
+    <span class="n">led</span><span class="o">.</span><span class="n">value</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>             <span class="c1"># LED follows the sensor</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"sensor ="</span><span class="p">,</span> <span class="n">state</span><span class="p">,</span> <span class="s2">" changes ="</span><span class="p">,</span> <span class="n">changes</span><span class="p">)</span>
+    <span class="n">last_state</span> <span class="o">=</span> <span class="n">state</span>
+</code></pre></div></td></tr></table></div>
+<p>This code compares the sensor's value to its last value and only prints when
+they differ. Now twist the pot and watch its reading change from near 0 to
+near 65535.</p>
+<h2 id="step-2-spin-the-motor">Step 2: Spin the Motor</h2>
+<p>Run <code>02-motor-test.py</code>. The motor runs at half speed setting, then its top
+setting, then stops. The L293D is a motor driver chip. The Pico's pin can only supply a tiny
+current, so the L293D uses that signal to switch the much bigger current the
+motor needs. Our motor only spins one way, so we use just one of its inputs.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">motor</span> <span class="o">=</span> <span class="n">PWM</span><span class="p">(</span><span class="n">Pin</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">MOTOR_PIN</span><span class="p">),</span> <span class="n">freq</span><span class="o">=</span><span class="n">config</span><span class="o">.</span><span class="n">MOTOR_PWM_FREQUENCY</span><span class="p">)</span>
+<span class="n">motor</span><span class="o">.</span><span class="n">duty_u16</span><span class="p">(</span><span class="n">HALF_POWER</span><span class="p">)</span>   <span class="c1"># on for half of every PWM cycle</span>
+<span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>We set up PWM on GP16 and send half power to the motor for two seconds. If
+the motor doesn't move, check the wire from GP16 to L293D pin 15 and make sure
+pin 10 is on GND.</p>
+<p>"Top setting" is <code>MAX_POWER_LEVEL</code> in <code>config.py</code>. Every lesson treats it as
+100% and never goes higher. Our kit sets it to half of true full power,
+because a small gear motor on a 12V battery pack gets hot above that.</p>
+<div class="admonition mascot-warning">
+<p class="admonition-title">If the Pico freezes when the motor starts</p>
+<p><img alt="Sparky with a warning" class="mascot-admonition-img" src="../../img/mascot/warning.png" />
+A motor pulls a big burst of current when it starts. If the motor shares the Pico's USB power, that burst can drop the voltage and freeze the Pico. That's why the motor gets its own battery pack. If the motor only buzzes, its battery is too weak: the L293D loses about 2V, so pick a pack about 2V above the motor's rated voltage.</p>
+</div>
+<h2 id="step-3-control-speed-with-a-knob">Step 3: Control Speed with a Knob</h2>
+<p>Run <code>03-pot-speed.py</code> and turn the knob. The pot gives a number from 0 to
+65535, and we scale it to a PWM duty cycle, which is how much of each moment
+the motor gets power.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">pot_to_duty</span><span class="p">(</span><span class="n">reading</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">reading</span> <span class="o">&lt;</span> <span class="n">config</span><span class="o">.</span><span class="n">POT_DEAD_ZONE</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">0</span>                 <span class="c1"># bottom of the dial means "off"</span>
+    <span class="k">return</span> <span class="n">reading</span> <span class="o">*</span> <span class="n">config</span><span class="o">.</span><span class="n">MAX_POWER_LEVEL</span> <span class="o">//</span> <span class="mi">65535</span>
+</code></pre></div></td></tr></table></div>
+<p>This function turns a knob position into a motor power level. The dead zone
+makes sure the motor really stops when the knob is all the way down.</p>
+<div class="admonition mascot-thinking">
+<p class="admonition-title">Why won't it start at low power?</p>
+<p><img alt="Sparky thinking" class="mascot-admonition-img" src="../../img/mascot/thinking.png" />
+Turn the knob up slowly from zero. The motor stays still for a while, then suddenly starts. A motor needs a minimum push to beat friction in its gears. What does that tell you about using power to set speed?</p>
+</div>
+<h2 id="step-4-count-pulses-with-an-interrupt">Step 4: Count Pulses with an Interrupt</h2>
+<p>Checking a pin over and over in a loop is called polling. It can miss fast
+pulses. An interrupt asks the Pico to run a small function the instant the
+pin changes, no matter what else the program is doing.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span>
+<span class="normal">8</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">on_pulse</span><span class="p">(</span><span class="n">pin</span><span class="p">):</span>
+    <span class="k">global</span> <span class="n">pulse_count</span><span class="p">,</span> <span class="n">last_pulse_us</span>
+    <span class="n">now</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">ticks_us</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">time</span><span class="o">.</span><span class="n">ticks_diff</span><span class="p">(</span><span class="n">now</span><span class="p">,</span> <span class="n">last_pulse_us</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">config</span><span class="o">.</span><span class="n">DEBOUNCE_US</span><span class="p">:</span>
+        <span class="n">pulse_count</span> <span class="o">+=</span> <span class="mi">1</span>         <span class="c1"># count one pulse</span>
+    <span class="n">last_pulse_us</span> <span class="o">=</span> <span class="n">now</span>          <span class="c1"># always remember this edge</span>
+
+<span class="n">sensor</span><span class="o">.</span><span class="n">irq</span><span class="p">(</span><span class="n">trigger</span><span class="o">=</span><span class="n">Pin</span><span class="o">.</span><span class="n">IRQ_RISING</span><span class="p">,</span> <span class="n">handler</span><span class="o">=</span><span class="n">on_pulse</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>The last line tells the Pico to call <code>on_pulse</code> every time GP0 goes from 0 to
+1. The time check is debouncing: it ignores a second edge that comes too soon,
+so one pulse never counts twice. <code>last_pulse_us</code> is updated on every edge
+because the Pico's microsecond clock wraps back to zero about every 18
+minutes. A time saved long ago can make <code>ticks_diff()</code> come out negative, and
+then no pulse would ever count.</p>
+<p>Run <code>04-count-pulses.py</code>. Turn the wheel exactly one full turn by hand and
+read the count. You should see 20, one for each slot in the disc. That number
+is <code>PULSES_PER_REVOLUTION</code> in <code>config.py</code>.</p>
+<div class="admonition mascot-tip">
+<p class="admonition-title">Keep interrupt handlers tiny</p>
+<p><img alt="Sparky with a tip" class="mascot-admonition-img" src="../../img/mascot/tip.png" />
+An interrupt handler should do one small job and finish fast. Never print or sleep inside one. Count the pulse, then let the main loop do the math.</p>
+</div>
+<h2 id="step-5-calculate-rpm">Step 5: Calculate RPM</h2>
+<p>Now we turn pulses into speed. Count pulses for one second, divide by pulses
+per revolution to get turns, then multiply by 60 to get turns per minute.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">pulses_to_rpm</span><span class="p">(</span><span class="n">pulses</span><span class="p">):</span>
+    <span class="n">revolutions</span> <span class="o">=</span> <span class="n">pulses</span> <span class="o">/</span> <span class="n">config</span><span class="o">.</span><span class="n">PULSES_PER_REVOLUTION</span>
+    <span class="k">return</span> <span class="n">revolutions</span> <span class="o">*</span> <span class="mi">60000</span> <span class="o">/</span> <span class="n">config</span><span class="o">.</span><span class="n">SAMPLE_PERIOD_MS</span>
+</code></pre></div></td></tr></table></div>
+<p>With a one-second sample, <code>60000 / 1000</code> is 60, so we multiply turns by 60.
+Run <code>05-measure-rpm.py</code>, open <strong>View &gt; Plotter</strong> in Thonny, and turn the knob.
+You'll see the power line and the RPM line move together.</p>
+<h2 id="step-6-run-an-experiment">Step 6: Run an Experiment</h2>
+<p>Run <code>06-rpm-vs-power.py</code>. The program sets the power to 0%, 10%, 20%, and so
+on up to 100%. At each step, it waits for the motor to settle and measures
+the RPM. It prints one row of data per step.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">for</span> <span class="n">percent</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">101</span><span class="p">,</span> <span class="n">STEP_PERCENT</span><span class="p">):</span>
+    <span class="n">motor</span><span class="o">.</span><span class="n">duty_u16</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">MAX_POWER_LEVEL</span> <span class="o">*</span> <span class="n">percent</span> <span class="o">//</span> <span class="mi">100</span><span class="p">)</span>
+    <span class="n">time</span><span class="o">.</span><span class="n">sleep_ms</span><span class="p">(</span><span class="n">SETTLE_MS</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"</span><span class="si">%d</span><span class="s2">,</span><span class="si">%d</span><span class="s2">"</span> <span class="o">%</span> <span class="p">(</span><span class="n">percent</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">measure_rpm</span><span class="p">())))</span>
+</code></pre></div></td></tr></table></div>
+<p>Copy the rows into a spreadsheet and make a line chart. Find the lowest power
+that turns the wheel. Is the line straight, or does it bend near the top?</p>
+<h2 id="step-7-hold-a-target-speed">Step 7: Hold a Target Speed</h2>
+<p>So far, the knob set the power. Pinch the wheel gently while running
+<code>05-measure-rpm.py</code>, and the RPM drops. That is open-loop control: the program
+never checks whether the speed is right.</p>
+<p>Now run <code>07-hold-target-rpm.py</code>. The knob sets a target RPM instead. Four
+times a second, the program measures the real speed and fixes the power.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">error</span> <span class="o">=</span> <span class="n">target</span> <span class="o">-</span> <span class="n">actual</span>          <span class="c1"># positive means too slow</span>
+<span class="n">duty</span> <span class="o">=</span> <span class="n">clamp</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">duty</span> <span class="o">+</span> <span class="n">config</span><span class="o">.</span><span class="n">CONTROL_GAIN</span> <span class="o">*</span> <span class="n">error</span><span class="p">),</span>
+             <span class="mi">0</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">MAX_POWER_LEVEL</span><span class="p">)</span>
+<span class="n">motor</span><span class="o">.</span><span class="n">duty_u16</span><span class="p">(</span><span class="n">duty</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>If the wheel is too slow, the error is positive and power goes up. If it is
+too fast, power goes down. This is closed-loop feedback. Pinch the wheel
+again and watch the power climb to hold the speed.</p>
+<div class="admonition mascot-encourage">
+<p class="admonition-title">Tuning takes a few tries</p>
+<p><img alt="Sparky cheering you on" class="mascot-admonition-img" src="../../img/mascot/encouraging.png" />
+If the speed wobbles up and down, make <code>CONTROL_GAIN</code> in <code>config.py</code> smaller. If it creeps toward the target too slowly, make it bigger. Every real engineer tunes this by trying, watching, and trying again.</p>
+</div>
+<h2 id="step-8-test-the-round-display">Step 8: Test the Round Display</h2>
+<p>Our display is a 1.28-inch round color screen, 240 pixels wide and 240
+pixels tall. It talks to the Pico over SPI, a fast way to send data one bit
+at a time on a clock signal. Run <code>08-display-test.py</code> to check its wiring.</p>
+<p>The display never sends data back, but the Pico's SPI hardware still saves a
+pin for incoming data, called MISO. If we don't pick one, MicroPython picks
+GP16, which is our motor pin, and the motor stops responding. So <code>config.py</code>
+sets <code>DISPLAY_MISO_PIN = 20</code>, a pin nothing else uses.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">display</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">init_display</span><span class="p">()</span>
+<span class="n">display</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="n">config</span><span class="o">.</span><span class="n">BLACK</span><span class="p">)</span>
+<span class="n">display</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">BIG_FONT</span><span class="p">,</span> <span class="s2">"RPM LAB"</span><span class="p">,</span> <span class="n">CENTER</span> <span class="o">-</span> <span class="mi">56</span><span class="p">,</span> <span class="n">CENTER</span> <span class="o">-</span> <span class="mi">32</span><span class="p">,</span>
+             <span class="n">config</span><span class="o">.</span><span class="n">GREEN</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">BLACK</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>This code starts the display, paints it black, and writes "RPM LAB" in big
+green letters. Each big letter is 16 pixels wide, so seven letters take 112
+pixels. Starting 56 pixels left of center puts the word in the middle.</p>
+<h2 id="step-9-build-a-speedometer">Step 9: Build a Speedometer</h2>
+<p>Run <code>09-rpm-gauge.py</code>. It uses the same feedback loop as Step 7, and it also
+draws the speed on the screen. A green arc grows around the edge as the
+wheel speeds up, and big numbers show the RPM.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">target_steps</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">clamp</span><span class="p">(</span><span class="n">rpm</span> <span class="o">/</span> <span class="n">full_scale</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">TOTAL_STEPS</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">target_steps</span> <span class="o">&gt;</span> <span class="n">lit_steps</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">h</span> <span class="ow">in</span> <span class="n">SEGMENTS</span><span class="p">[</span><span class="n">lit_steps</span><span class="p">:</span><span class="n">target_steps</span><span class="p">]:</span>
+        <span class="n">display</span><span class="o">.</span><span class="n">fill_rect</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">config</span><span class="o">.</span><span class="n">GREEN</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+<p>The arc has 180 small segments. This code works out how many should be green
+and only paints the new ones. Redrawing just the changes keeps the screen fast
+enough to update four times a second. Pinch the wheel and watch the arc dip,
+then grow back as the program adds power.</p>
+<div class="admonition mascot-tip">
+<p class="admonition-title">Only redraw what changed</p>
+<p><img alt="Sparky with a tip" class="mascot-admonition-img" src="../../img/mascot/tip.png" />
+Clearing the whole screen every time makes it flicker. We draw the gray track once at the start, then paint only the segments that change.</p>
+</div>
+<h2 id="step-10-power-and-speed-on-the-display">Step 10: Power and Speed on the Display</h2>
+<p>Run <code>10-pot-speed-display.py</code>. This time the pot sets the motor's power
+directly, just like Step 5, with no feedback loop. The display shows both
+numbers at once: a yellow arc for power, and big digits for the RPM.</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">duty</span> <span class="o">=</span> <span class="n">pot_to_duty</span><span class="p">(</span><span class="n">pot</span><span class="o">.</span><span class="n">read_u16</span><span class="p">())</span>
+<span class="n">motor</span><span class="o">.</span><span class="n">duty_u16</span><span class="p">(</span><span class="n">duty</span><span class="p">)</span>
+<span class="n">percent</span> <span class="o">=</span> <span class="n">duty</span> <span class="o">*</span> <span class="mi">100</span> <span class="o">//</span> <span class="n">config</span><span class="o">.</span><span class="n">MAX_POWER_LEVEL</span>   <span class="c1"># 0-100% of the top setting</span>
+</code></pre></div></td></tr></table></div>
+<p>This code reads the pot, sends that much power to the motor, and turns the
+power into a percent for the screen. Turn the dial slowly and watch the RPM
+follow the arc. Now pinch the wheel. The power stays the same, so the RPM
+just drops. Compare that with Step 9, where the program fought back.</p>
+<h2 id="key-takeaways">Key Takeaways</h2>
+<ul>
+<li>An IR sensor turns a spinning wheel into on/off pulses we can count.</li>
+<li>An interrupt counts pulses instantly, and debouncing stops double counts.</li>
+<li>RPM = pulses ÷ pulses per revolution × 60, for a one-second sample.</li>
+<li>Setting power is open-loop control; the speed changes when the load changes.</li>
+<li>Measuring speed and fixing the power is closed-loop feedback, which holds a target.</li>
+<li>Redrawing only what changed keeps a display fast and flicker-free.</li>
+</ul>
+<div class="admonition mascot-celebration">
+<p class="admonition-title">You built a speed controller!</p>
+<p><img alt="Sparky celebrating" class="mascot-admonition-img" src="../../img/mascot/celebration.png" />
+You measured real motor speed, wrote a feedback loop that holds it steady, and built your own speedometer to watch it work. That's the same idea robots use to drive straight lines. Awesome work, engineers!</p>
+</div>
+<h2 id="references">References</h2>
+<ul>
+<li><a href="https://docs.micropython.org/en/latest/library/machine.Pin.html">MicroPython <code>machine.Pin</code> documentation</a> — <code>Pin.irq()</code> and interrupt triggers</li>
+<li><a href="https://docs.micropython.org/en/latest/reference/isr_rules.html">MicroPython: Writing interrupt handlers</a> — rules for safe interrupt code</li>
+<li><a href="https://www.ti.com/product/L293D">Texas Instruments L293D datasheet</a> — pinout and power limits</li>
+</ul>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../9-dof-imu/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 9-DOF IMU Kit">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                9-DOF IMU Kit
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="instructor-guide/" class="md-footer__link md-footer__link--next" aria-label="Next: Instructor Guide">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Instructor Guide
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2025 Dan McCreary. Licensed under <a href="license/">CC BY-NC-SA 4.0</a> for non-commercial use.
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.expand", "navigation.path", "navigation.prune", "navigation.indexes", "toc.follow", "navigation.top", "navigation.footer"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../js/extra.js"></script>
+      
+    
+  </body>
+</html>
