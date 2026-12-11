@@ -1,12 +1,15 @@
 # Fade both NeoPixels smoothly around the color wheel.
 
+from machine import Pin
 from utime import sleep
-from neopixel import Neopixel
+from neopixel import NeoPixel   # built into MicroPython
 import config
 
-strip = Neopixel(config.NUMBER_NEOPIXELS, config.NEOPIXEL_STATE_MACHINE,
-                 config.NEOPIXEL_PIN, config.NEOPIXEL_COLOR_ORDER)
-strip.brightness(100)
+NEOPIXEL_BRIGHTNESS = 100   # 1 to 255
+
+# the built-in driver sends the colors in the GRB order these LEDs expect,
+# so we always give it (red, green, blue)
+strip = NeoPixel(Pin(config.NEOPIXEL_PIN), config.NUMBER_NEOPIXELS)
 
 def wheel(position):
     # Turn a number from 0 to 255 into a color.
@@ -19,11 +22,21 @@ def wheel(position):
     position -= 170
     return (position * 3, 0, 255 - position * 3)
 
+def set_color(color):
+    # Show one color on every NeoPixel. The built-in driver has no
+    # brightness setting, so we dim each part of the color ourselves.
+    red, green, blue = color
+    dimmed = (red * NEOPIXEL_BRIGHTNESS // 255,
+              green * NEOPIXEL_BRIGHTNESS // 255,
+              blue * NEOPIXEL_BRIGHTNESS // 255)
+    for i in range(config.NUMBER_NEOPIXELS):
+        strip[i] = dimmed
+    strip.write()   # nothing changes on the LEDs until we call write()
+
 def main():
     position = 0
     while True:
-        strip.fill(wheel(position))
-        strip.show()
+        set_color(wheel(position))
         position = (position + 1) % 256
         sleep(0.01)
 
@@ -32,5 +45,4 @@ try:
 except KeyboardInterrupt:
     print('Got ctrl-c')
 finally:
-    strip.fill((0, 0, 0))
-    strip.show()
+    set_color((0, 0, 0))   # all off

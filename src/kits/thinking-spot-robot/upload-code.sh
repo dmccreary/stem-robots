@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Upload the whole Thinking Spot Robot kit onto the Maker Pi RP2040's flash
-# filesystem: the VL53L0X, NeoPixel and SSD1306 drivers in lib/, config.py,
+# filesystem: the VL53L0X and SSD1306 drivers in lib/, config.py,
 # every program in this folder, and main.py.
 #
 # main.py runs at power-up: the robot waits in standby showing the logo and

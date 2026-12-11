@@ -28,11 +28,11 @@ MOTOR_PWM_FREQUENCY = 1907
 # ---------------------------------------------------------------------------
 # NeoPixel LEDs
 # ---------------------------------------------------------------------------
+# Programs drive these with MicroPython's built-in neopixel.NeoPixel. The
+# LEDs on the Maker Pi RP2040 want their colors in GRB order; the built-in
+# driver already sends them that way, so programs always use (red, green, blue).
 NEOPIXEL_PIN = 18
 NUMBER_NEOPIXELS = 2
-NEOPIXEL_STATE_MACHINE = 0      # which RP2040 PIO state machine drives them
-# The NeoPixels on the Maker Pi RP2040 are the GRB variety, not RGB.
-NEOPIXEL_COLOR_ORDER = "GRB"
 
 # ---------------------------------------------------------------------------
 # Piezo speaker
@@ -63,11 +63,10 @@ SDA_PIN = 3   # SPI data out, MOSI (labeled SDA on the display)
 CS_PIN = 0
 DC_PIN = 1
 RES_PIN = 5
-# The display never sends data back, but SPI0 still claims a MISO pin. If we
-# don't name one, newer MicroPython picks GP16 -- the distance sensor's SDA
-# line -- and the sensor stops answering. GP4 is the pin SPI0 already uses
-# on this robot's firmware, so naming it here changes nothing today and keeps
-# the sensor safe if the Pico is ever updated.
+# The display never sends data back, but SPI0 still claims a MISO pin. If
+# that pin ever lands on GP16 -- the distance sensor's SDA line -- every
+# sensor read times out (tested on this robot). Naming the free pin GP4 makes
+# sure it can't. Don't remove this line.
 SPI_MISO_PIN = 4
 
 # ---------------------------------------------------------------------------

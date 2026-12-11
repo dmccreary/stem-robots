@@ -16,7 +16,7 @@ from utime import sleep
 import random
 import sys
 import VL53L0X
-from neopixel import Neopixel
+from neopixel import NeoPixel   # built into MicroPython
 import config
 
 # key parameters (all distances are in centimeters)
@@ -53,9 +53,9 @@ for motor in (right_forward, right_reverse, left_forward, left_reverse):
 buzzer = PWM(Pin(config.SPEAKER_PIN))
 buzzer.duty_u16(0)
 
-strip = Neopixel(config.NUMBER_NEOPIXELS, config.NEOPIXEL_STATE_MACHINE,
-                 config.NEOPIXEL_PIN, config.NEOPIXEL_COLOR_ORDER)
-strip.brightness(NEOPIXEL_BRIGHTNESS)
+# the built-in driver sends the colors in the GRB order these LEDs expect,
+# so we always give it (red, green, blue)
+strip = NeoPixel(Pin(config.NEOPIXEL_PIN), config.NUMBER_NEOPIXELS)
 
 blue_leds = [Pin(pin, Pin.OUT) for pin in config.BLUE_LED_PINS]
 
@@ -117,8 +117,15 @@ def play_error():
     play_note(150, 0.3)
 
 def set_color(color):
-    strip.fill(color)
-    strip.show()
+    # Show one color on every NeoPixel. The built-in driver has no
+    # brightness setting, so we dim each part of the color ourselves.
+    red, green, blue = color
+    dimmed = (red * NEOPIXEL_BRIGHTNESS // 255,
+              green * NEOPIXEL_BRIGHTNESS // 255,
+              blue * NEOPIXEL_BRIGHTNESS // 255)
+    for i in range(config.NUMBER_NEOPIXELS):
+        strip[i] = dimmed
+    strip.write()   # nothing changes on the LEDs until we call write()
 
 def startup_lights():
     # sweep a light up the blue LEDs and back while the NeoPixels change

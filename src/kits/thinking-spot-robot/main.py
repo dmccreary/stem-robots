@@ -29,7 +29,7 @@ from utime import sleep
 import random
 import sys
 import VL53L0X
-from neopixel import Neopixel
+from neopixel import NeoPixel   # built into MicroPython
 import config
 import logo
 
@@ -67,9 +67,9 @@ for motor in (right_forward, right_reverse, left_forward, left_reverse):
 buzzer = PWM(Pin(config.SPEAKER_PIN))
 buzzer.duty_u16(0)
 
-strip = Neopixel(config.NUMBER_NEOPIXELS, config.NEOPIXEL_STATE_MACHINE,
-                 config.NEOPIXEL_PIN, config.NEOPIXEL_COLOR_ORDER)
-strip.brightness(NEOPIXEL_BRIGHTNESS)
+# the built-in driver sends the colors in the GRB order these LEDs expect,
+# so we always give it (red, green, blue)
+strip = NeoPixel(Pin(config.NEOPIXEL_PIN), config.NUMBER_NEOPIXELS)
 
 i2c = I2C(config.I2C_BUS, sda=Pin(config.I2C_SDA_PIN),
           scl=Pin(config.I2C_SCL_PIN), freq=config.I2C_FREQUENCY)
@@ -142,8 +142,15 @@ def play_error():
 # NeoPixels
 # ---------------------------------------------------------------------------
 def set_color(color):
-    strip.fill(color)
-    strip.show()
+    # Show one color on every NeoPixel. The built-in driver has no
+    # brightness setting, so we dim each part of the color ourselves.
+    red, green, blue = color
+    dimmed = (red * NEOPIXEL_BRIGHTNESS // 255,
+              green * NEOPIXEL_BRIGHTNESS // 255,
+              blue * NEOPIXEL_BRIGHTNESS // 255)
+    for i in range(config.NUMBER_NEOPIXELS):
+        strip[i] = dimmed
+    strip.write()   # nothing changes on the LEDs until we call write()
 
 def wheel(position):
     # Turn a number from 0 to 255 into a color.

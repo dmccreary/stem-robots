@@ -31,7 +31,7 @@ with the robot held up to see which wheel each pin drives.
 
 | Part                   | Pin(s)                | Notes |
 |------------------------|-----------------------|-------|
-| 2 NeoPixels            | GP18                  | GRB color order, not RGB |
+| 2 NeoPixels            | GP18                  | Driven by MicroPython's built-in `neopixel` module |
 | Piezo speaker          | GP22                  | |
 | Blue GPIO status LEDs  | GP6, GP7, GP26, GP27, GP28 | Only these five are free; see the note below |
 
@@ -57,10 +57,10 @@ The sensor answers at I2C address `0x29` (41).
 | VCC, GND    | {{TODO: which header and voltage}} | |
 
 **Why GP4 shows up in `config.py`:** the display never sends data back, but
-SPI0 still claims a MISO (data-in) pin. On the robot's MicroPython (v1.17)
-that pin is GP4. Newer MicroPython picks GP16 instead, which is the distance
-sensor's SDA line, and the sensor stops answering. `config.py` names GP4 on
-purpose so the sensor keeps working if the Pico is ever updated.
+SPI0 still claims a MISO (data-in) pin. If that pin lands on GP16, the
+distance sensor's SDA line, every sensor read times out. We tested this on
+the robot. `config.py` names the free pin GP4 so that can't happen, so
+leave that setting in place.
 
 **Why only five blue LEDs are free:** the Maker Pi RP2040 has a blue LED on 13
 of its GPIO pins, but the display uses GP0-GP5 and the sensor uses GP16-GP17.
@@ -92,10 +92,33 @@ time, then put it all together.
 | `main.py` | The full program, which runs at every power-up: standby with the logo and the distance, wave-to-start, collision avoidance, and status on the display, NeoPixels, and speaker. |
 | `logo.py` | The 64x64 Thinking Spot logo and a `draw()` helper, shared by `main.py` and the logo program. Converted from `docs/kits/thinking-spot/thinking-spot-logo-white-01.avif`. |
 | `lib/VL53L0X.py` | Driver for the distance sensor. |
-| `lib/neopixel.py` | The `Neopixel` class that drives the NeoPixels with the RP2040's PIO. It is not MicroPython's built-in `neopixel.NeoPixel`. |
 | `lib/ssd1306.py` | Driver for the OLED display. |
 | `board.py` | One line, `name="pico"`, copied off the robot. No program in this kit uses it. |
 | `upload-code.sh` | Copies the whole kit onto the robot in one step. |
+
+## Lighting the NeoPixels
+
+Every program uses the `NeoPixel` class built into MicroPython, so there is
+no NeoPixel driver in `lib/`. You give each LED a color as
+(red, green, blue), each part from 0 to 255, then call `write()` to send all
+the colors at once:
+
+```python
+from machine import Pin
+from neopixel import NeoPixel
+import config
+
+strip = NeoPixel(Pin(config.NEOPIXEL_PIN), config.NUMBER_NEOPIXELS)
+strip[0] = (0, 40, 0)    # first LED: dim green
+strip[1] = (40, 0, 40)   # second LED: dim purple
+strip.write()            # nothing lights up until we call write()
+```
+
+These LEDs expect their colors in GRB order, but the built-in driver
+reorders them for you, so always write (red, green, blue). The driver has no
+brightness setting, and 255 is very bright. That's why each program's
+`set_color()` scales every color down by `NEOPIXEL_BRIGHTNESS`
+(100 out of 255).
 
 ## What the robot shows
 
@@ -147,10 +170,12 @@ mpremote connect auto run tof-display-test.py
   charge or replace the batteries, and power each robot up once to hear the
   "ready" chime and see the logo. Put robots on the floor before powering
   them up: a hand near the sensor starts them driving.
-- **Tested on:** MicroPython v1.17 (2021-10-20) on the Maker Pi RP2040. If
-  you flash a newer MicroPython and get an `ImportError` for `Neopixel`, the
-  firmware's built-in `neopixel` module is probably loading instead of
-  `lib/neopixel.py`.
+- **Tested on:** MicroPython v1.29.0 (2026-08-24) on the Maker Pi RP2040.
+  The code needs firmware with the built-in `neopixel` module; the v1.17
+  firmware this robot first shipped with didn't have it. If an old robot
+  stops at boot with `ImportError: no module named 'neopixel'` (or
+  `can't import name Neopixel`), its firmware and its code don't match:
+  flash current MicroPython, then run `upload-code.sh`.
 - **Common failure: "Sensor error" on the screen, red NeoPixels, and a low
   buzz.** The distance sensor stopped answering. Check its cable on GP16/GP17,
   then run `tof-display-test.py`. If this happens at power-up, `main.py` shows

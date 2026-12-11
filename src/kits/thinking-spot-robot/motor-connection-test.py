@@ -10,10 +10,11 @@
 
 from machine import Pin, PWM
 from utime import sleep
-from neopixel import Neopixel
+from neopixel import NeoPixel   # built into MicroPython
 import config
 
 POWER_LEVEL = config.MAX_POWER_LEVEL
+NEOPIXEL_BRIGHTNESS = 100   # 1 to 255
 
 right_forward = PWM(Pin(config.RIGHT_FORWARD_PIN))
 right_reverse = PWM(Pin(config.RIGHT_REVERSE_PIN))
@@ -27,9 +28,9 @@ for motor in motors:
 buzzer = PWM(Pin(config.SPEAKER_PIN))
 buzzer.duty_u16(0)
 
-strip = Neopixel(config.NUMBER_NEOPIXELS, config.NEOPIXEL_STATE_MACHINE,
-                 config.NEOPIXEL_PIN, config.NEOPIXEL_COLOR_ORDER)
-strip.brightness(100)
+# the built-in driver sends the colors in the GRB order these LEDs expect,
+# so we always give it (red, green, blue)
+strip = NeoPixel(Pin(config.NEOPIXEL_PIN), config.NUMBER_NEOPIXELS)
 
 GREEN = (0, 255, 0)
 RED = (255, 0, 0)
@@ -44,8 +45,15 @@ STEPS = (
 )
 
 def set_color(color):
-    strip.fill(color)
-    strip.show()
+    # Show one color on every NeoPixel. The built-in driver has no
+    # brightness setting, so we dim each part of the color ourselves.
+    red, green, blue = color
+    dimmed = (red * NEOPIXEL_BRIGHTNESS // 255,
+              green * NEOPIXEL_BRIGHTNESS // 255,
+              blue * NEOPIXEL_BRIGHTNESS // 255)
+    for i in range(config.NUMBER_NEOPIXELS):
+        strip[i] = dimmed
+    strip.write()   # nothing changes on the LEDs until we call write()
 
 def beep():
     buzzer.freq(600)
