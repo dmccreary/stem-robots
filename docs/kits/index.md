@@ -29,6 +29,16 @@ other STEM robot kits such as the Lego Mindstorms robot kit.
 
 [Display Robot](./display-bot/index.md)
 
+## Thinking Spot Bot
+
+A display robot that shows The Thinking Spot logo and waits on a standby
+screen until you wave a hand in front of its distance sensor. Its eight
+step-by-step labs test each part on its own (blue LEDs, motors,
+NeoPixels, sounds, the distance sensor, and the screen) before putting
+them together into a collision-avoidance robot.
+
+[Thinking Spot Bot](./thinking-spot-bot/index.md)
+
 ## Adjusta Bot
 
 This robot starts with the Display robot and adds three potentiometers so

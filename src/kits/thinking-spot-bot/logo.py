@@ -1,7 +1,7 @@
 # The Thinking Spot logo for the robot's 128x64 OLED display.
 #
 # A 64x64 picture of a tree growing out of an open book, converted from
-# docs/kits/thinking-spot/thinking-spot-logo-white-01.avif. Every program
+# docs/kits/thinking-spot-bot/thinking-spot-logo-white-01.avif. Every program
 # that shows the logo imports this file, so the picture is stored once.
 #
 # draw() puts the logo on the right half of the screen and "The Thinking

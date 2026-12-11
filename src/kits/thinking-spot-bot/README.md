@@ -90,7 +90,7 @@ time, then put it all together.
 | `tof-display-test.py` | Prints each distance reading in millimeters and shows it on the OLED, along with the smallest reading so far. Move your hand in front of the sensor to watch it change, or touch the sensor to find its zero point. |
 | `collision-avoidance-tof.py` | Collision avoidance without a standby screen: the robot drives as soon as the program starts. The blue LEDs show a distance bar (more lit LEDs means more room ahead), and the NeoPixels and speaker show what it is doing. |
 | `main.py` | The full program, which runs at every power-up: standby with the logo and the distance, wave-to-start, collision avoidance, and status on the display, NeoPixels, and speaker. |
-| `logo.py` | The 64x64 Thinking Spot logo and a `draw()` helper, shared by `main.py` and the logo program. Converted from `docs/kits/thinking-spot/thinking-spot-logo-white-01.avif`. |
+| `logo.py` | The 64x64 Thinking Spot logo and a `draw()` helper, shared by `main.py` and the logo program. Converted from `docs/kits/thinking-spot-bot/thinking-spot-logo-white-01.avif`. |
 | `lib/VL53L0X.py` | Driver for the distance sensor. |
 | `lib/ssd1306.py` | Driver for the OLED display. |
 | `board.py` | One line, `name="pico"`, copied off the robot. No program in this kit uses it. |

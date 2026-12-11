@@ -199,6 +199,17 @@ nav:
       - Display Distance Chart: kits/display-bot/display-distance.md
       - Display Face: kits/display-bot/display-face.md
 
+    - Thinking Spot Bot:
+      - Introduction: kits/thinking-spot-bot/index.md
+      - "Lab 1: Blink the Blue Lights": kits/thinking-spot-bot/01-blue-leds.md
+      - "Lab 2: Test the Motors": kits/thinking-spot-bot/02-motors.md
+      - "Lab 3: Light Up the NeoPixels": kits/thinking-spot-bot/03-neopixels.md
+      - "Lab 4: Make Some Sounds": kits/thinking-spot-bot/04-sounds.md
+      - "Lab 5: Measure Distance": kits/thinking-spot-bot/05-distance-sensor.md
+      - "Lab 6: Draw on the Screen": kits/thinking-spot-bot/06-display.md
+      - "Lab 7: Avoid Collisions": kits/thinking-spot-bot/07-collision-avoidance.md
+      - "Lab 8: Wave to Start": kits/thinking-spot-bot/08-wave-to-start.md
+
     - Rainbow Bot: kits/rainbow-bot/index.md
 
     - Bump Switch Bot: kits/bump-switch-bot/index.md
