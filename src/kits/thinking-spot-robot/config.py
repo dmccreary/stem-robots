@@ -47,6 +47,15 @@ I2C_SDA_PIN = 16
 I2C_SCL_PIN = 17
 I2C_FREQUENCY = 400000
 TIME_OF_FLIGHT_I2C_ADDRESS = 41     # 0x29
+# Time-of-flight calibration (the sensor reads in millimeters).
+# Even with a finger touching it, this robot's sensor reads 70 mm, so the
+# programs subtract this to get the real distance. Every sensor is a little
+# different: run tof-display-test.py, touch the sensor with a finger, and put
+# the "Smallest" number here.
+TOF_ZERO_DISTANCE = 70
+# Readings above this mean nothing is in range, so the programs look out to
+# (350 - 70) / 10 = 28 cm.
+TOF_MAX_DISTANCE = 350
 
 # ---------------------------------------------------------------------------
 # SSD1306 SPI OLED display (128x64)

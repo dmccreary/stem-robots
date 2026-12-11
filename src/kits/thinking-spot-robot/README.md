@@ -87,7 +87,7 @@ time, then put it all together.
 | `color-wheel.py` | Fades both NeoPixels smoothly around the color wheel. |
 | `display-test.py` | Writes a message on the OLED and scrolls it across the screen. |
 | `display-thinking-spot-logo-64x64.py` | Shows The Thinking Spot logo and name on the OLED. |
-| `tof-display-test.py` | Prints each distance reading in millimeters and shows it on the OLED. Move your hand in front of the sensor to watch it change. |
+| `tof-display-test.py` | Prints each distance reading in millimeters and shows it on the OLED, along with the smallest reading so far. Move your hand in front of the sensor to watch it change, or touch the sensor to find its zero point. |
 | `collision-avoidance-tof.py` | Collision avoidance without a standby screen: the robot drives as soon as the program starts. The blue LEDs show a distance bar (more lit LEDs means more room ahead), and the NeoPixels and speaker show what it is doing. |
 | `main.py` | The full program, which runs at every power-up: standby with the logo and the distance, wave-to-start, collision avoidance, and status on the display, NeoPixels, and speaker. |
 | `logo.py` | The 64x64 Thinking Spot logo and a `draw()` helper, shared by `main.py` and the logo program. Converted from `docs/kits/thinking-spot/thinking-spot-logo-white-01.avif`. |
@@ -192,8 +192,19 @@ mpremote connect auto run tof-display-test.py
 - **Common failure: `upload-code.sh` says Thonny is holding the port, or
   mpremote says "no device found".** Quit Thonny completely (Cmd+Q on a Mac).
   Closing its window leaves it running and holding the robot's port.
+- **Common failure: no sounds, but the NeoPixels still change color.**
+  Check the buzzer's mute switch on the Maker Pi RP2040. It silences the
+  speaker without any change to the code, and it's easy to flip by accident.
+  With the switch on, you should hear the "ready" chime at every power-up.
 - **Common failure: the robot keeps driving after a crash.** Run
   `stop-all-motors.py`.
+- **Calibrate the distance sensor once per robot.** This robot's VL53L0X
+  reads 70 mm, not 0, with a finger touching it, and other sensors read a
+  little differently. The programs subtract `TOF_ZERO_DISTANCE` in
+  `config.py` to get the real distance. Run `tof-display-test.py`, touch the sensor with a finger, and
+  copy the "Smallest" number into `TOF_ZERO_DISTANCE`. If it's set too low,
+  the robot thinks things are farther away than they are, and it waits too
+  long to turn.
 - **Worth checking once per robot:** `turn_right()` runs the right motor
   forward and the left motor backward. If those really are the right and
   left wheels, that spins the robot to the *left*, so the red/blue colors and

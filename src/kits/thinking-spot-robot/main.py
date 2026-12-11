@@ -197,8 +197,8 @@ def update_display(status, distance=None):
 # Distance sensor
 # ---------------------------------------------------------------------------
 # time-of-flight calibration (the sensor reads in millimeters)
-zero_dist = 65   # the reading when an object is about 1/2 cm away
-max_dist = 350   # readings above this mean nothing is in range
+zero_dist = config.TOF_ZERO_DISTANCE   # the reading when something touches the sensor
+max_dist = config.TOF_MAX_DISTANCE     # readings above this mean nothing is in range
 
 def start_sensor():
     # Return the sensor, already measuring, or None if it doesn't answer.
