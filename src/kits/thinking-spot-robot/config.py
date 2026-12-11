@@ -55,7 +55,8 @@ DISPLAY_WIDTH = 128
 DISPLAY_HEIGHT = 64
 SPI_BUS = 0
 # lib/ssd1306.py switches the bus to 10 MHz before every write, so that is
-# the speed the display really runs at. Drawing a full screen takes about 1 ms.
+# the speed the display really runs at. Redrawing the whole screen takes
+# about 2.5 ms (measured on this robot).
 SPI_BAUDRATE = 10000000
 SCL_PIN = 2   # SPI clock (labeled SCL on the display)
 SDA_PIN = 3   # SPI data out, MOSI (labeled SDA on the display)

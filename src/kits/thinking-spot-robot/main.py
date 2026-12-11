@@ -19,7 +19,7 @@
 #   backing up                       purple         (quiet)
 #   turning right                    red            short high beep
 #   turning left                     blue           short higher beep
-#   distance sensor not answering    red            low buzz, every 1/2 s
+#   distance sensor not answering    red            low buzz, repeating
 #   stopped (Stop or Ctrl+C)         yellow         (quiet)
 #
 # Press Stop (or Ctrl+C) in Thonny to stop the robot.
