@@ -19,6 +19,11 @@ RIGHT_REVERSE_PIN = 9
 LEFT_FORWARD_PIN = 11
 LEFT_REVERSE_PIN = 10
 MAX_POWER_LEVEL = 65025
+# This robot has always run its motors at the RP2040's default PWM frequency
+# (125 MHz / 65536 = 1907 Hz). The programs set it explicitly so the motors
+# behave the same even if a newer MicroPython picks a different default.
+# (The other robot kits use 50 Hz.)
+MOTOR_PWM_FREQUENCY = 1907
 
 # ---------------------------------------------------------------------------
 # NeoPixel LEDs
@@ -49,7 +54,9 @@ TIME_OF_FLIGHT_I2C_ADDRESS = 41     # 0x29
 DISPLAY_WIDTH = 128
 DISPLAY_HEIGHT = 64
 SPI_BUS = 0
-SPI_BAUDRATE = 100000
+# lib/ssd1306.py switches the bus to 10 MHz before every write, so that is
+# the speed the display really runs at. Drawing a full screen takes about 1 ms.
+SPI_BAUDRATE = 10000000
 SCL_PIN = 2   # SPI clock (labeled SCL on the display)
 SDA_PIN = 3   # SPI data out, MOSI (labeled SDA on the display)
 CS_PIN = 0

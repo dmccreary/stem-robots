@@ -1,13 +1,14 @@
+# Stop both motors and silence the speaker.
+#
+# Run this if the robot keeps driving or beeping after a program crashes or
+# is stopped at the wrong moment.
+
 from machine import Pin, PWM
-from time import sleep
 import config
 
-right_forward = PWM(Pin(config.RIGHT_FORWARD_PIN))
-right_reverse = PWM(Pin(config.RIGHT_REVERSE_PIN))
-left_forward = PWM(Pin(config.LEFT_FORWARD_PIN))
-left_reverse = PWM(Pin(config.LEFT_REVERSE_PIN))
+for pin in (config.RIGHT_FORWARD_PIN, config.RIGHT_REVERSE_PIN,
+            config.LEFT_FORWARD_PIN, config.LEFT_REVERSE_PIN,
+            config.SPEAKER_PIN):
+    PWM(Pin(pin)).duty_u16(0)
 
-right_forward.duty_u16(0)
-right_reverse.duty_u16(0)
-left_forward.duty_u16(0)
-left_reverse.duty_u16(0)
+print('motors stopped and speaker off')

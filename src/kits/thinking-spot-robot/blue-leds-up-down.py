@@ -1,26 +1,34 @@
+# Bounce a light up and down the blue GPIO status LEDs.
+#
+# The Maker Pi RP2040 has a blue LED on 13 of its GPIO pins. Most of those
+# pins are busy on this robot, so this uses only the free ones in config.py.
+
 from machine import Pin
-import time
+from utime import sleep
 import config
 
-# The blue LEDs on the GPIO pins this robot doesn't use (see config.py)
-blue_led_pins = config.BLUE_LED_PINS
-number_leds = len(blue_led_pins)
-led_ports = []
-delay = .05
+DELAY = 0.05   # seconds each LED stays on
 
-# create a list of the ports
-for i in range(number_leds):
-   led_ports.append(Pin(blue_led_pins[i], Pin.OUT))
+leds = [Pin(pin, Pin.OUT) for pin in config.BLUE_LED_PINS]
 
-# loop forever
-while True:
-    # blue up
-    for i in range(0, number_leds):
-        led_ports[i].high()
-        time.sleep(delay)
-        led_ports[i].low()
-    # blue down
-    for i in range(number_leds - 1, 0, -1):
-        led_ports[i].high()
-        time.sleep(delay)
-        led_ports[i].low()
+def flash(led):
+    led.on()
+    sleep(DELAY)
+    led.off()
+
+def main():
+    while True:
+        # up the row
+        for i in range(len(leds)):
+            flash(leds[i])
+        # and back down, skipping both end LEDs so they don't flash twice
+        for i in range(len(leds) - 2, 0, -1):
+            flash(leds[i])
+
+try:
+    main()
+except KeyboardInterrupt:
+    print('Got ctrl-c')
+finally:
+    for led in leds:
+        led.off()
