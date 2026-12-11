@@ -1,5 +1,9 @@
 # Collision Avoidance Demo for Cytron Maker Pi RP2040 board
 # Version 3.0 with startup sounds and NeoPixel feedback
+#
+# At power-on the robot waits in standby, showing the logo and the distance
+# to the nearest object. Hold your hand closer than START_DISTANCE (10 cm)
+# to the sensor and it starts driving right away.
 
 from machine import Pin, PWM, I2C
 from utime import sleep
@@ -9,12 +13,13 @@ from neopixel import Neopixel
 import framebuf
 import config
 
-# key parameters
+# key parameters (all distances are in centimeters)
 POWER_LEVEL = 30000 # min is 20000 max is 65025
-TURN_DISTANCE = 25 # distnce we decide to turn - try 20
+START_DISTANCE = 10 # wave a hand closer than this to start driving
+TURN_DISTANCE = 12 # back up and turn when something is closer than this
 REVERSE_TIME = .4 # how long we backup
 TURN_TIME = .4 # how long we turn
-MAX_DIST = 200
+NO_SIGNAL = 999 # get_distance() returns this when nothing is in range
 
 # Every pin number comes from config.py
 buzzer = PWM(Pin(config.SPEAKER_PIN))
@@ -181,10 +186,9 @@ def play_turn_left():
 # time for each LED to display
 delay = .05
 
-# time of flight calibration parameters
-zero_dist = 65 # distance measure when an object is about 1/2 cm away
-max_dist = 350 # max distance we are able to read
-scale_factor = .2
+# time of flight calibration parameters (the sensor reads in millimeters)
+zero_dist = 65 # the reading when an object is about 1/2 cm away
+max_dist = 350 # readings above this mean nothing is in range
 
 # create a list of the ports
 #for i in range(number_leds):
@@ -193,16 +197,17 @@ scale_factor = .2
 # Create a VL53L0X object
 tof = VL53L0X.VL53L0X(i2c, config.TIME_OF_FLIGHT_I2C_ADDRESS)
 
-# get the normalized time-of-flight distance
+# get the distance to the nearest object in centimeters,
+# or NO_SIGNAL if nothing is in range
 def get_distance():
-    global zero_dist, scale_factor
+    global zero_dist
     tof_distance = tof.read()
     if tof_distance > max_dist:
-        return tof_distance
+        return NO_SIGNAL
     # if our current time-of-flight distance is lower than our zero distance then reset the zero distance
     if tof_distance < zero_dist:
         zero_dist = tof_distance
-    return  int((tof_distance - zero_dist) * scale_factor)
+    return (tof_distance - zero_dist) // 10  # millimeters to centimeters
 
 def led_show_dist(in_distance):
     global number_leds, distance_per_led 
@@ -232,31 +237,19 @@ def run_lights():
         led_ports[i].low()
 # start our time-of-flight sensor
 
-def update_display(distance):
+# Draw the logo and name, what the robot is doing, and the distance.
+# The text column is 8 characters wide; the logo fills the right half.
+def update_display(status, distance):
     oled.fill(0)
     oled.blit(fbi, 64, 0)
     oled.text("The", 0, 0)
     oled.text("Thinking", 0, 10)
     oled.text("Spot", 0, 20)
-    if distance < MAX_DIST:
-        oled.text("Dist:", 0, 54)
-        oled.text(str(distance), 40, 54)
+    oled.text(status, 0, 44)
+    if distance == NO_SIGNAL:
+        oled.text("Too far", 0, 54)
     else:
-        oled.text("No Signal", 0, 54)
-    oled.show()
-
-def update_splash(distance):
-    oled.fill(0)
-    oled.blit(fbi, 64, 0)
-    oled.text("The", 0, 0)
-    oled.text("Thinking", 0, 10)
-    oled.text("Spot", 0, 20)
-    oled.text("Standby", 0, 44)
-    if distance < MAX_DIST:
-        oled.text("Dist:", 0, 54)
-        oled.text(str(distance), 40, 54)
-    else:
-        oled.text("No Signal", 0, 54)
+        oled.text(str(distance) + " cm", 0, 54)
     oled.show()
 
 def wheel(pos):
@@ -282,21 +275,25 @@ def cycle_neopixels():
     color_cycle += 5
     color_cycle = color_cycle % 255
 
+# 0 = standby (logo and distance), 1 = collision avoidance
 mode = 0
 # loop forever
 def main():
     global valid_distance, mode
     while True:
         distance = get_distance()
-        # standby splash until distance is under 3
         if mode == 0:
-            update_splash(distance)
-            cycle_neopixels()
             # wave your hand in front of the sensor to start driving
-            if distance < 3: mode = 1
-        elif mode == 1:
-            update_display(distance)
-            if distance > MAX_DIST:
+            if distance < START_DISTANCE:
+                print('hand detected at', distance, 'cm - starting collision avoidance')
+                mode = 1
+            else:
+                update_display("Standby", distance)
+                cycle_neopixels()
+        # not "elif": a hand wave starts driving in this same pass, with no delay
+        if mode == 1:
+            update_display("Driving", distance)
+            if distance == NO_SIGNAL:
                 # only print if we used to have a valid distance
                 if valid_distance == 1:
                     print('no signal')
@@ -333,6 +330,7 @@ valid_distance = 1
 
 # This allows us to stop the sound by doing a Stop or Control-C which is a keyboard intrrupt
 print('Running Collision Avoidence with Time-of-Flight Sensor Version 3.0')
+print('Standby: wave a hand closer than', START_DISTANCE, 'cm to start driving')
 
 try:
     main()
