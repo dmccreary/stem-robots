@@ -1,0 +1,85 @@
+# Hardware configuration for the Thinking Spot Robot
+#
+# A Cytron Maker Pi RP2040 robot with two drive motors, two NeoPixels, a
+# piezo speaker, an SSD1306 SPI OLED display, and a VL53L0X time-of-flight
+# distance sensor.
+#
+# Every program in this folder imports this file instead of repeating pin
+# numbers, so the robot's wiring is described in exactly one place. If you
+# rewire the robot, change the numbers here and every program follows along.
+
+# ---------------------------------------------------------------------------
+# Motor driver (H-bridge on GP8-GP11)
+# ---------------------------------------------------------------------------
+# The right motor is on the M1 connector (GP8/GP9) and the left motor is on
+# M2 (GP10/GP11). If a wheel spins backwards when it should go forward, swap
+# that motor's FORWARD and REVERSE pin numbers here.
+RIGHT_FORWARD_PIN = 8
+RIGHT_REVERSE_PIN = 9
+LEFT_FORWARD_PIN = 11
+LEFT_REVERSE_PIN = 10
+MAX_POWER_LEVEL = 65025
+
+# ---------------------------------------------------------------------------
+# NeoPixel LEDs
+# ---------------------------------------------------------------------------
+NEOPIXEL_PIN = 18
+NUMBER_NEOPIXELS = 2
+NEOPIXEL_STATE_MACHINE = 0      # which RP2040 PIO state machine drives them
+# The NeoPixels on the Maker Pi RP2040 are the GRB variety, not RGB.
+NEOPIXEL_COLOR_ORDER = "GRB"
+
+# ---------------------------------------------------------------------------
+# Piezo speaker
+# ---------------------------------------------------------------------------
+SPEAKER_PIN = 22
+
+# ---------------------------------------------------------------------------
+# I2C bus 0 - VL53L0X time-of-flight distance sensor
+# ---------------------------------------------------------------------------
+I2C_BUS = 0
+I2C_SDA_PIN = 16
+I2C_SCL_PIN = 17
+I2C_FREQUENCY = 400000
+TIME_OF_FLIGHT_I2C_ADDRESS = 41     # 0x29
+
+# ---------------------------------------------------------------------------
+# SSD1306 SPI OLED display (128x64)
+# ---------------------------------------------------------------------------
+DISPLAY_WIDTH = 128
+DISPLAY_HEIGHT = 64
+SPI_BUS = 0
+SPI_BAUDRATE = 100000
+SCL_PIN = 2   # SPI clock (labeled SCL on the display)
+SDA_PIN = 3   # SPI data out, MOSI (labeled SDA on the display)
+CS_PIN = 0
+DC_PIN = 1
+RES_PIN = 5
+# The display never sends data back, but SPI0 still claims a MISO pin. If we
+# don't name one, newer MicroPython picks GP16 -- the distance sensor's SDA
+# line -- and the sensor stops answering. GP4 is the pin SPI0 already uses
+# on this robot's firmware, so naming it here changes nothing today and keeps
+# the sensor safe if the Pico is ever updated.
+SPI_MISO_PIN = 4
+
+# ---------------------------------------------------------------------------
+# Blue GPIO status LEDs
+# ---------------------------------------------------------------------------
+# The Maker Pi RP2040 has a blue LED on 13 of its GPIO pins. Most of those
+# pins are busy (display GP0-GP5, I2C GP16-GP17), so only these five are free
+# for programs to blink. Turning a busy pin into an LED output would cut it
+# off from its device.
+BLUE_LED_PINS = (6, 7, 26, 27, 28)
+
+
+def init_display():
+    """Start the SPI bus and the SSD1306 and return the display object.
+
+    The driver is imported here, not at the top of this file, so programs
+    that don't use the display (like the motor tests) don't need it."""
+    from machine import Pin, SPI
+    import ssd1306
+    spi = SPI(SPI_BUS, baudrate=SPI_BAUDRATE, sck=Pin(SCL_PIN),
+              mosi=Pin(SDA_PIN), miso=Pin(SPI_MISO_PIN))
+    return ssd1306.SSD1306_SPI(DISPLAY_WIDTH, DISPLAY_HEIGHT, spi,
+                               Pin(DC_PIN), Pin(RES_PIN), Pin(CS_PIN))

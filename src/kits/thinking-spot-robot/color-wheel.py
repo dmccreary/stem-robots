@@ -1,11 +1,9 @@
 from utime import sleep
 from neopixel import Neopixel
+import config
 
-NUMBER_PIXELS = 2
-STATE_MACHINE = 0
-NEOPIXEL_PIN = 18
-
-strip = Neopixel(NUMBER_PIXELS, STATE_MACHINE, NEOPIXEL_PIN, "GRB")
+strip = Neopixel(config.NUMBER_NEOPIXELS, config.NEOPIXEL_STATE_MACHINE,
+                 config.NEOPIXEL_PIN, config.NEOPIXEL_COLOR_ORDER)
 strip.brightness(100)
 
 def wheel(pos):
@@ -30,7 +28,7 @@ def rainbow_cycle(wait):
         
 counter = 0
 while True:
-    for i in range(0, NUMBER_PIXELS):
+    for i in range(0, config.NUMBER_NEOPIXELS):
         # print(wheel(counter))
         strip.set_pixel(i, wheel(counter))
     strip.show()

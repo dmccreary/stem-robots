@@ -1,15 +1,16 @@
-import machine
+from machine import Pin
 import time
+import config
 
-# The Maker Pi RP2040 has 13 fantastic blue GPIO status LEDs
-blue_led_pins = [2,3,4,6,7,26,27,28]
+# The blue LEDs on the GPIO pins this robot doesn't use (see config.py)
+blue_led_pins = config.BLUE_LED_PINS
 number_leds = len(blue_led_pins)
 led_ports = []
 delay = .05
 
 # create a list of the ports
 for i in range(number_leds):
-   led_ports.append(machine.Pin(blue_led_pins[i], machine.Pin.OUT))
+   led_ports.append(Pin(blue_led_pins[i], Pin.OUT))
 
 # loop forever
 while True:

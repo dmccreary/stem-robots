@@ -1,13 +1,13 @@
 # Collision Avoidance Demo for Cytron Maker Pi RP2040 board
 # Version 3.0 with startup sounds and NeoPixel feedback
 
-from machine import Pin,PWM
+from machine import Pin, PWM, I2C
 from utime import sleep
-import ssd1306
 import random
 import VL53L0X
 from neopixel import Neopixel
 import framebuf
+import config
 
 # 0 = standby splash screen, 1 = collision avoidance
 mode = 0
@@ -18,44 +18,26 @@ REVERSE_TIME = .4 # how long we backup
 TURN_TIME = .4 # how long we turn
 MAX_DIST = 200
 
-# The Piezo Buzzer is on GP22
-buzzer=PWM(Pin(22))
+# Every pin number comes from config.py
+buzzer = PWM(Pin(config.SPEAKER_PIN))
 
-# Motor Pins are A: 8,9 and B: 10,11
-RIGHT_FORWARD_PIN = 8
-RIGHT_REVERSE_PIN = 9
-LEFT_FORWARD_PIN = 11
-LEFT_REVERSE_PIN = 10
 # our PWM objects
-right_forward = PWM(Pin(RIGHT_FORWARD_PIN))
-right_reverse = PWM(Pin(RIGHT_REVERSE_PIN))
-left_forward = PWM(Pin(LEFT_FORWARD_PIN))
-left_reverse = PWM(Pin(LEFT_REVERSE_PIN))
+right_forward = PWM(Pin(config.RIGHT_FORWARD_PIN))
+right_reverse = PWM(Pin(config.RIGHT_REVERSE_PIN))
+left_forward = PWM(Pin(config.LEFT_FORWARD_PIN))
+left_reverse = PWM(Pin(config.LEFT_REVERSE_PIN))
 
-NUMBER_PIXELS = 2
-STATE_MACHINE = 0
-NEOPIXEL_PIN = 18
-
-# The Neopixels on the Maker Pi RP2040 are the GRB variety, not RGB
-strip = Neopixel(NUMBER_PIXELS, STATE_MACHINE, NEOPIXEL_PIN, "GRB")
+strip = Neopixel(config.NUMBER_NEOPIXELS, config.NEOPIXEL_STATE_MACHINE,
+                 config.NEOPIXEL_PIN, config.NEOPIXEL_COLOR_ORDER)
 strip.brightness(100)
 
-sda=machine.Pin(16)
-scl=machine.Pin(17)
-i2c=machine.I2C(0,sda=sda, scl=scl, freq=400000)
+i2c = I2C(config.I2C_BUS, sda=Pin(config.I2C_SDA_PIN),
+          scl=Pin(config.I2C_SCL_PIN), freq=config.I2C_FREQUENCY)
 
-WIDTH = 128
-HEIGHT = 64
-SCK=machine.Pin(2)
-SDL=machine.Pin(3)
-spi=machine.SPI(0,baudrate=100000,sck=SCK, mosi=SDL)
-CS = machine.Pin(0)
-DC = machine.Pin(1)
-RES = machine.Pin(5)
-oled = ssd1306.SSD1306_SPI(WIDTH, HEIGHT, spi, DC, RES, CS)
+oled = config.init_display()
 
 # Create a VL53L0X object
-tof = VL53L0X.VL53L0X(i2c)
+tof = VL53L0X.VL53L0X(i2c, config.TIME_OF_FLIGHT_I2C_ADDRESS)
 
 red = (255, 0, 0)
 orange = (255, 60, 0) # Gamma corrected from G=128 to be less like yellow
@@ -73,8 +55,8 @@ color_names = ('red', 'orange', 'yellow', 'green', 'blue', 'indigo', 'violet', '
 num_colors = len(color_names)
 colors = (red, orange, yellow, green, blue, indigo, violet, cyan, lightgreen, white, pink)
 
-# The Maker Pi RP2040 has 13 fantastic blue GPIO status LEDs
-unused_blue_led_pins = [2,3,4,6,7,26,27,28]
+# The blue LEDs on the GPIO pins this robot doesn't use (see config.py)
+unused_blue_led_pins = config.BLUE_LED_PINS
 number_leds = len(unused_blue_led_pins)
 led_ports = []
 delay = .05
@@ -102,7 +84,7 @@ fbi = framebuf.FrameBuffer(thinking_spot_logo_byte_array, 64, 64, framebuf.MONO_
 
 # create a list of the ports
 for i in range(number_leds):
-   led_ports.append(machine.Pin(unused_blue_led_pins[i], machine.Pin.OUT))
+   led_ports.append(Pin(unused_blue_led_pins[i], Pin.OUT))
 
 blue_led_counter = 0
 def blue_leds_up_down():
@@ -216,8 +198,7 @@ def play_turn_left():
     playnote(700, 0.1)
 
 # The Maker Pi RP2040 has 13 fantastic blue GPIO status LEDs
-# remove 0, 1, 2 and 3 for the I2C busees and remove 26,27 and 28 for the pots
-#blue_led_pins = [4,  5,  6,  7, 16, 17]
+#blue_led_pins = config.BLUE_LED_PINS
 # dist_scale =    [2, 4, 6, 8, 10, 13, 16, 20, 25, 35, 50, 75, 100]
 #dist_scale =    [4, 8, 16, 24, 50]
 
@@ -234,10 +215,10 @@ scale_factor = .2
 
 # create a list of the ports
 #for i in range(number_leds):
-#   led_ports.append(machine.Pin(blue_led_pins[i], machine.Pin.OUT))
+#   led_ports.append(Pin(blue_led_pins[i], Pin.OUT))
 
 # Create a VL53L0X object
-tof = VL53L0X.VL53L0X(i2c)
+tof = VL53L0X.VL53L0X(i2c, config.TIME_OF_FLIGHT_I2C_ADDRESS)
 
 # get the normalized time-of-flight distance
 def get_distance():
@@ -315,7 +296,7 @@ def wheel(pos):
 color_cycle = 0
 def cycle_neopixels():
     global color_cycle
-    for i in range(0, NUMBER_PIXELS):
+    for i in range(0, config.NUMBER_NEOPIXELS):
         # print(wheel(counter))
         strip.set_pixel(i, wheel(color_cycle))
     strip.show()
