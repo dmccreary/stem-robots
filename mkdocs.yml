@@ -268,6 +268,21 @@ nav:
       - "Lab 5: Add the Button": kits/synth-sounds/05-add-the-button.md
       - "Lab 6: The Sound Jukebox": kits/synth-sounds/06-the-sound-jukebox.md
 
+    - Time-of-Flight NeoPixel Kit:
+      - Introduction: kits/tof-8-neopixels/index.md
+      - "Lab 1: Blink the Onboard LED": kits/tof-8-neopixels/01-blink-on-board-led.md
+      - "Lab 2: Find the Sensor": kits/tof-8-neopixels/02-probe.md
+      - "Lab 3: Press the Buttons": kits/tof-8-neopixels/03-buttons-test.md
+      - "Lab 4: Blink a NeoPixel": kits/tof-8-neopixels/04-blink-neopixel-test.md
+      - "Lab 5: Test Every Pixel": kits/tof-8-neopixels/05-color-test.md
+      - "Lab 6: Read the Distance": kits/tof-8-neopixels/06-tof-test.md
+      - "Lab 7: Calibrate the Sensor": kits/tof-8-neopixels/07-calibrate-tof-sensor.md
+      - "Lab 8: Show Distance with Light": kits/tof-8-neopixels/08-display-dist-test.md
+      - "Lab 9: Eight Display Modes": kits/tof-8-neopixels/09-mode.md
+      - "Lab 10: The Hands-Free Demo": kits/tof-8-neopixels/10-demo.md
+      - "Lab 11: The Table Display": kits/tof-8-neopixels/11-table-display.md
+      - Instructor Guide: kits/tof-8-neopixels/instructor-guide.md
+
     - Swarm Bot:
       - Build Plan: kits/swarm-bot/plan.md
 

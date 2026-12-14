@@ -122,6 +122,16 @@ future swarm of robots.
 
 [9-DOF IMU Kit](./9-dof-imu/index.md)
 
+## Time-of-Flight NeoPixel Kit
+
+Wave a hand over a VL53L0X distance sensor and a strip of 8 NeoPixels
+answers with light. This bench kit wires the sensor, the strip and two
+mode buttons to a bare Pico. Eleven labs go from blinking one LED, through
+calibrating the sensor, to eight different hand-controlled light shows.
+It's not a complete robot, which makes it a good first sensor kit.
+
+[Time-of-Flight NeoPixel Kit](./tof-8-neopixels/index.md)
+
 ## RPM Lab
 
 This bench lab drives one geared hobby motor from a bare Pico through an
