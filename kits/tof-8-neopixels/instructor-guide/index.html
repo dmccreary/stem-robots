@@ -1,0 +1,3402 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Resources for teaching computational thinking using low-cost robots. Content licensed Creative Commons ShareAlike Attribution Noncommercial">
+      
+      
+        <meta name="author" content="Dan McCreary">
+      
+      
+        <link rel="canonical" href="https://dmccreary.github.io/stem-robots/kits/tof-8-neopixels/instructor-guide/">
+      
+      
+        <link rel="prev" href="../11-table-display/">
+      
+      
+        <link rel="next" href="../../swarm-bot/plan/">
+      
+      
+      <link rel="icon" href="../../../img/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.43">
+    
+    
+      
+        <title>Instructor Guide - STEM Robots</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.0253249f.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../../css/extra.css">
+    
+      <link rel="stylesheet" href="../../../css/mascot.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-6SSB9XBXM9"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-6SSB9XBXM9",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-6SSB9XBXM9",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+    
+  
+  
+
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="blue" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#time-of-flight-neopixel-kit-instructor-guide" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="STEM Robots" class="md-header__button md-logo" aria-label="STEM Robots" data-md-component="logo">
+      
+  <img src="../../../img/mascot/neutral.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            STEM Robots
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Instructor Guide
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+      </label>
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/dmccreary/stem-robots" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub Repo
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="STEM Robots" class="md-nav__button md-logo" aria-label="STEM Robots" data-md-component="logo">
+      
+  <img src="../../../img/mascot/neutral.png" alt="logo">
+
+    </a>
+    STEM Robots
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/dmccreary/stem-robots" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub Repo
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Home
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    About This Website
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../course-description/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Course Description
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../journey-map/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Journey Map
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../../chapters/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    Chapters
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../../setup/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    Getting Started
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../../lessons/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    Lessons
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../../sims/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    MicroSims
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../../posters/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    Posters
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" checked>
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Robot Kits
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_10" id="__nav_10_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            Robot Kits
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../base-bot/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    Base Robot
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../display-bot/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    Display Robot
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../thinking-spot-bot/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    Thinking Spot Bot
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rainbow-bot/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Rainbow Bot
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bump-switch-bot/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Bump Switch Bot
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../line-follower-bot/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    Line Follower Bot
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../adjusta-bot/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Adjusta Bot
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ultrasonic-bot/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Ultrasonic Bot
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../wifi-bot/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    WiFi Bot
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../wifi-display-bot/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    WiFi Display Bot
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../compass-hmc5883l/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Compass Kit
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../imu-mpu6050/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    IMU/MPU6050 Kit
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../9-dof-imu/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    9-DOF IMU Kit
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../rpm-lab/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    RPM Lab
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../smartwatch-compass-hmc5883l/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    Smartwatch Compass Kit
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../max98357a-amp/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    MAX98357A Amp Kit
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../synth-sounds/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    Synth Sounds Kit
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_19" checked>
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Time-of-Flight NeoPixel Kit
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_10_19" id="__nav_10_19_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_19_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_10_19">
+            <span class="md-nav__icon md-icon"></span>
+            Time-of-Flight NeoPixel Kit
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-blink-on-board-led/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Lab 1: Blink the Onboard LED
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-probe/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Lab 2: Find the Sensor
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-buttons-test/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Lab 3: Press the Buttons
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-blink-neopixel-test/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Lab 4: Blink a NeoPixel
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-color-test/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Lab 5: Test Every Pixel
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-tof-test/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Lab 6: Read the Distance
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-calibrate-tof-sensor/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Lab 7: Calibrate the Sensor
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-display-dist-test/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Lab 8: Show Distance with Light
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09-mode/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Lab 9: Eight Display Modes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10-demo/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Lab 10: The Hands-Free Demo
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11-table-display/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Lab 11: The Table Display
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Instructor Guide
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Instructor Guide
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#learning-objectives" class="md-nav__link">
+    <span class="md-ellipsis">
+      Learning Objectives
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#background-and-rationale" class="md-nav__link">
+    <span class="md-ellipsis">
+      Background and Rationale
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-and-materials" class="md-nav__link">
+    <span class="md-ellipsis">
+      Time and Materials
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Time and Materials">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#suggested-schedule" class="md-nav__link">
+    <span class="md-ellipsis">
+      Suggested schedule
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#materials-for-a-class-of-20-to-24-pairs" class="md-nav__link">
+    <span class="md-ellipsis">
+      Materials for a class of 20 to 24 (pairs)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#preparation-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      Preparation Steps
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#delivery-guide" class="md-nav__link">
+    <span class="md-ellipsis">
+      Delivery Guide
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Delivery Guide">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#session-1-bring-up-labs-1-to-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      Session 1: Bring-up (Labs 1 to 5)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#session-2-measurement-labs-6-to-8" class="md-nav__link">
+    <span class="md-ellipsis">
+      Session 2: Measurement (Labs 6 to 8)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#session-3-design-labs-9-10-and-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      Session 3: Design (Labs 9, 10 and 11)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#common-student-questions-and-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      Common student questions and issues
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#running-the-kit-as-a-table-display" class="md-nav__link">
+    <span class="md-ellipsis">
+      Running the Kit as a Table Display
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#differentiation-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Differentiation Notes
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#assessment" class="md-nav__link">
+    <span class="md-ellipsis">
+      Assessment
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Assessment">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#formative" class="md-nav__link">
+    <span class="md-ellipsis">
+      Formative
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#summative-design-a-new-display-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      Summative: design a new display mode
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#accessibility-and-inclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      Accessibility and Inclusion
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../swarm-bot/plan/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    Swarm Bot
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../../teachers-guide/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    Teacher's Guide
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../../learning-graph/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    Learning Graph
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+    <a href="../../../appendices/swarm-robots/" class="md-nav__link">
+      
+  
+  <span class="md-ellipsis">
+    Appendices
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../faq/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    FAQ
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../glossary/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Glossary
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../references/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    References
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../gallery/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Photo Gallery
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../license/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    License
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../contact/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Contact
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#learning-objectives" class="md-nav__link">
+    <span class="md-ellipsis">
+      Learning Objectives
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#background-and-rationale" class="md-nav__link">
+    <span class="md-ellipsis">
+      Background and Rationale
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#time-and-materials" class="md-nav__link">
+    <span class="md-ellipsis">
+      Time and Materials
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Time and Materials">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#suggested-schedule" class="md-nav__link">
+    <span class="md-ellipsis">
+      Suggested schedule
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#materials-for-a-class-of-20-to-24-pairs" class="md-nav__link">
+    <span class="md-ellipsis">
+      Materials for a class of 20 to 24 (pairs)
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#preparation-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      Preparation Steps
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#delivery-guide" class="md-nav__link">
+    <span class="md-ellipsis">
+      Delivery Guide
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Delivery Guide">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#session-1-bring-up-labs-1-to-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      Session 1: Bring-up (Labs 1 to 5)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#session-2-measurement-labs-6-to-8" class="md-nav__link">
+    <span class="md-ellipsis">
+      Session 2: Measurement (Labs 6 to 8)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#session-3-design-labs-9-10-and-11" class="md-nav__link">
+    <span class="md-ellipsis">
+      Session 3: Design (Labs 9, 10 and 11)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#common-student-questions-and-issues" class="md-nav__link">
+    <span class="md-ellipsis">
+      Common student questions and issues
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#running-the-kit-as-a-table-display" class="md-nav__link">
+    <span class="md-ellipsis">
+      Running the Kit as a Table Display
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#differentiation-notes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Differentiation Notes
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#assessment" class="md-nav__link">
+    <span class="md-ellipsis">
+      Assessment
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Assessment">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#formative" class="md-nav__link">
+    <span class="md-ellipsis">
+      Formative
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#summative-design-a-new-display-mode" class="md-nav__link">
+    <span class="md-ellipsis">
+      Summative: design a new display mode
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#accessibility-and-inclusion" class="md-nav__link">
+    <span class="md-ellipsis">
+      Accessibility and Inclusion
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  
+  
+
+
+<h1 id="time-of-flight-neopixel-kit-instructor-guide">Time-of-Flight NeoPixel Kit Instructor Guide</h1>
+<p>This guide supports teachers, mentors, and volunteers running the
+<a href="../">Time-of-Flight NeoPixel Kit</a>. It assumes familiarity with
+running MicroPython programs on a Raspberry Pi Pico from Thonny, and with
+the sensor and NeoPixel material in
+<a href="../../../chapters/08-sensors-data-input/">Chapter 8</a> and
+<a href="../../../chapters/09-display-systems-output/">Chapter 9</a>.</p>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>By the end of the kit, students will be able to:</p>
+<ol>
+<li><strong>Verify</strong> a sensor's wiring by interpreting an I2C scan and a
+   chip-ID register read, and <strong>diagnose</strong> the common faults the probe
+   reports (swapped lines, a missing device, the wrong device).</li>
+<li><strong>Explain</strong> why a pin with an internal pull-up reads 0 while a button
+   is pressed, and <strong>implement</strong> edge detection so that one press is
+   counted once.</li>
+<li><strong>Measure</strong> a sensor's zero-point offset, <strong>justify</strong> averaging over
+   single readings, and <strong>persist</strong> the result to flash for later
+   programs.</li>
+<li><strong>Apply</strong> a square-root mapping to convert distance into a pixel
+   index, and <strong>compare</strong> it with a linear mapping in terms of
+   resolution near the sensor.</li>
+<li><strong>Design</strong> a new display mode as a function of a normalized
+   "closeness" value and <strong>integrate</strong> it into a table of mode functions.</li>
+</ol>
+<h2 id="background-and-rationale">Background and Rationale</h2>
+<p>The kit is deliberately small: one sensor, one output device, and two
+inputs on a bare Pico. That keeps the wiring to about a dozen jumpers and
+leaves the class time for the ideas that transfer to every later kit:
+bring-up before integration, calibration, mapping a measurement onto an
+output, and organizing behavior into modes.</p>
+<p>The lesson order follows a <strong>test each part alone, then combine</strong>
+progression. Labs 1 to 6 each exercise one subsystem in isolation, so a
+fault is always local to the newest part. Lab 7 produces an artifact,
+<code>calibration.json</code>, that Labs 8 to 10 consume. Students see a real data
+dependency between programs, not twelve independent demos. Labs 9 and 10
+share eight mode functions with an identical signature, so Lab 10 changes
+only the mode-selection policy (a timer instead of buttons). That is a
+concrete example of separating <em>what to draw</em> from <em>when to draw it</em>.</p>
+<p>Two quirks of the hardware are built into the lessons rather than hidden.
+The first is the zero-point offset: a VL53L0X reports roughly 26 to 30 mm
+with a finger on its window. The second is a raw reading of 0 that
+appeared occasionally, with no target present, during this kit's
+bring-up. Both turn sensor error into something students observe,
+measure, and handle in code.</p>
+<h2 id="time-and-materials">Time and Materials</h2>
+<h3 id="suggested-schedule">Suggested schedule</h3>
+<table>
+<thead>
+<tr>
+<th>Session</th>
+<th>Labs</th>
+<th>Time</th>
+<th>Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1 to 5</td>
+<td>60 to 75 min</td>
+<td>Wiring, probe, buttons, NeoPixel tests</td>
+</tr>
+<tr>
+<td>2</td>
+<td>6 to 8</td>
+<td>50 to 60 min</td>
+<td>Raw readings, calibration, distance display</td>
+</tr>
+<tr>
+<td>3</td>
+<td>9 to 10</td>
+<td>45 to 60 min</td>
+<td>Display modes, mode design, demo</td>
+</tr>
+</tbody>
+</table>
+<h3 id="materials-for-a-class-of-20-to-24-pairs">Materials for a class of 20 to 24 (pairs)</h3>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Quantity</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raspberry Pi Pico with headers</td>
+<td>12</td>
+<td>Plus 1 or 2 spares</td>
+</tr>
+<tr>
+<td>VL53L0X breakout</td>
+<td>12</td>
+<td>Plus 2 spares; label them (see below)</td>
+</tr>
+<tr>
+<td>8-pixel NeoPixel strip</td>
+<td>12</td>
+<td></td>
+</tr>
+<tr>
+<td>Momentary push buttons</td>
+<td>24</td>
+<td>Two per kit</td>
+</tr>
+<tr>
+<td>Half-size breadboard</td>
+<td>12</td>
+<td></td>
+</tr>
+<tr>
+<td>Male-to-male jumper wires</td>
+<td>about 150</td>
+<td>About 12 per kit plus spares</td>
+</tr>
+<tr>
+<td>USB cable (data, not charge-only)</td>
+<td>12</td>
+<td></td>
+</tr>
+<tr>
+<td>Computer with Thonny</td>
+<td>12</td>
+<td>One per pair</td>
+</tr>
+</tbody>
+</table>
+<h2 id="preparation-steps">Preparation Steps</h2>
+<ol>
+<li><strong>Flash MicroPython</strong> onto every Pico (the kit was tested on
+   MicroPython 1.29).</li>
+<li><strong>Clear reused boards.</strong> A Pico from another kit may still hold a
+   <code>main.py</code> that starts at power-up and drives pins this kit uses. Run
+   <code>mpremote fs ls</code> and delete leftover files first.</li>
+<li><strong>Upload the kit</strong> to each board with <code>./upload-code.sh</code>. It finds the
+   Pico's port by itself. Quit Thonny first, since the script refuses to
+   run while Thonny holds the port.</li>
+<li><strong>Separate look-alike sensors.</strong> Many I2C breakouts are small purple
+   boards with four pins. Keep VL53L0X boards in their own labeled bin.</li>
+<li><strong>Decide on calibration.</strong> Either run Lab 7 on each board ahead of
+   time, or let students do it as a lesson. Programs fall back to a
+   default zero point of 30 mm until <code>calibration.json</code> exists.</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Classroom Management Tip</p>
+<p>Have each pair run Lab 2 before anything else after wiring. The probe
+reports faults in plain language, and it reduces "it doesn't work"
+questions to a specific message you can respond to.</p>
+</div>
+<h2 id="delivery-guide">Delivery Guide</h2>
+<h3 id="session-1-bring-up-labs-1-to-5">Session 1: Bring-up (Labs 1 to 5)</h3>
+<ul>
+<li><strong>Lab 1 (10 min).</strong> Confirms the toolchain with no wiring. Pairs that
+  cannot connect here have a cable or Thonny interpreter problem, not a
+  code problem.</li>
+<li><strong>Lab 2 (15 min).</strong> Students wire the sensor and run the probe.
+  Discuss I2C addresses and why a scan alone is not proof of identity.</li>
+<li><strong>Lab 3 (15 min).</strong> Students wire the buttons. Expect the question
+  "why is pressed 0?" Use it to introduce pull-up resistors.</li>
+<li><strong>Labs 4 and 5 (20 min).</strong> Students wire the strip. Lab 5 doubles as a
+  hardware inspection: the first dark pixel locates a fault in the chain.</li>
+</ul>
+<h3 id="session-2-measurement-labs-6-to-8">Session 2: Measurement (Labs 6 to 8)</h3>
+<ul>
+<li><strong>Lab 6 (15 min).</strong> Have students touch the sensor and read the lowest
+  value. The non-zero result motivates the next lab.</li>
+<li><strong>Lab 7 (15 min).</strong> Calibration takes 10 seconds. Ask pairs to
+  calibrate twice and compare; differences of a millimeter or two are
+  normal.</li>
+<li><strong>Lab 8 (20 min).</strong> Have students work one row of the printed pixel
+  table by hand to connect the formula to the output.</li>
+</ul>
+<h3 id="session-3-design-labs-9-10-and-11">Session 3: Design (Labs 9, 10 and 11)</h3>
+<ul>
+<li><strong>Lab 9 (30+ min).</strong> After exploring the eight modes, students write
+  their own mode. This is the most open-ended part of the kit and works
+  well as a short design challenge.</li>
+<li><strong>Lab 10 (15 min).</strong> Students compare the demo's loop with Lab 9's loop
+  and identify what changed.</li>
+<li><strong>Lab 11 (optional, 20 min).</strong> The table display introduces state
+  machines and long presses. It suits students who finish early, or a
+  class preparing the kit for an open house.</li>
+</ul>
+<h3 id="common-student-questions-and-issues">Common student questions and issues</h3>
+<table>
+<thead>
+<tr>
+<th>Symptom or question</th>
+<th>Cause</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Probe finds <code>0x44</code> (or another address) instead of <code>0x29</code></td>
+<td>A different sensor is on the bus</td>
+<td>The probe names likely chips; check the board's label</td>
+</tr>
+<tr>
+<td>"Touching reads 27, not 0"</td>
+<td>The sensor's zero-point offset</td>
+<td>This is what Lab 7 measures</td>
+</tr>
+<tr>
+<td>Readings of about 8190</td>
+<td>No target in range</td>
+<td>Not a distance; the programs treat it as "nothing there"</td>
+</tr>
+<tr>
+<td>An isolated 0 among 8190s</td>
+<td>A sensor glitch</td>
+<td>Not a distance; the programs skip it</td>
+</tr>
+<tr>
+<td>NEXT goes backwards</td>
+<td>Buttons reversed relative to <code>config.py</code></td>
+<td>Swap <code>NEXT_BUTTON_PIN</code> and <code>PREVIOUS_BUTTON_PIN</code></td>
+</tr>
+<tr>
+<td>Strip doesn't change</td>
+<td>Missing <code>strip.write()</code></td>
+<td>Colors are buffered until <code>write()</code></td>
+</tr>
+<tr>
+<td>Pixels after a certain point stay dark</td>
+<td>Broken pixel or data joint</td>
+<td>Inspect the first dark pixel and the wire before it</td>
+</tr>
+<tr>
+<td><code>upload-code.sh</code> says the port is in use</td>
+<td>Thonny is connected</td>
+<td>Quit Thonny and run the script again</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Common Student Misconception</p>
+<p>Students often read the square-root scale as "the sensor is less
+accurate far away." The sensor's resolution is unchanged; the
+<em>display</em> deliberately allocates more pixels to near distances, where
+hand movements are small. Lab 8's "Try It Yourself" linear comparison
+makes the distinction concrete.</p>
+</div>
+<h2 id="running-the-kit-as-a-table-display">Running the Kit as a Table Display</h2>
+<p><code>upload-code.sh</code> installs a <code>main.py</code> that runs the Lab 10 demo at
+power-up, which cycles through all eight modes continuously. For a kit
+that sits unattended beside volunteers all day, <code>11-table-display.py</code> is
+calmer: it waits with a dim animation and plays only when a visitor
+waves. Install it as the power-up program with
+<code>mpremote cp 11-table-display.py :main.py</code>; running <code>upload-code.sh</code>
+again restores the demo. Students can read how it works in
+<a href="../11-table-display/">Lab 11: The Table Display</a>. The table below
+describes <code>11-table-display.py</code>.</p>
+<table>
+<thead>
+<tr>
+<th>What volunteers see</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A dim rainbow breathing every 6 seconds, with a white sweep every 20 seconds</td>
+<td>Waiting for a visitor</td>
+</tr>
+<tr>
+<td>One of the eight modes at normal brightness</td>
+<td>A hand is within 50 cm, or someone pressed a button</td>
+</tr>
+<tr>
+<td>A one-second fade back to the rainbow</td>
+<td>No hand for 10 seconds</td>
+</tr>
+<tr>
+<td>One dim blue pixel</td>
+<td>Quiet mode is on</td>
+</tr>
+<tr>
+<td>One steady red pixel</td>
+<td>The distance sensor was not found at power-up</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Placement.</strong> Lay the kit with the sensor facing up. Anything farther
+  than 50 cm, such as the ceiling, counts as no visitor.</li>
+<li><strong>Quiet mode.</strong> Holding either button for 2 seconds toggles quiet mode,
+  which turns off the waiting animation but still plays for visitors.
+  It resets to off when the Pico restarts, so a fresh power-up always
+  starts in the attract display.</li>
+<li><strong>Recovery.</strong> A steady red pixel indicates a sensor fault at power-up.
+  Reseat the sensor's four wires and unplug and replug the USB cable; if
+  it persists, run <code>02-probe.py</code> from a laptop.</li>
+</ul>
+<h2 id="differentiation-notes">Differentiation Notes</h2>
+<p><strong>Supporting students who are struggling:</strong></p>
+<ul>
+<li>Assign roles within each pair (wirer, typist, tester) and rotate them
+  every lab.</li>
+<li>Provide one pre-wired reference board per table so a pair can isolate
+  whether a fault is in their wiring or their code.</li>
+<li>In Labs 9 and 10, focus on changing constants (<code>BRIGHTNESS</code>,
+  <code>MODE_SECONDS</code>, the heartbeat rate) before writing new functions.</li>
+</ul>
+<p><strong>Extending advanced students:</strong></p>
+<ul>
+<li>Replace the polled buttons with <code>Pin.irq()</code> interrupt handlers and
+  time-based debouncing.</li>
+<li>Add a moving-average filter to <code>read_closeness()</code> and compare jitter
+  with and without it.</li>
+<li>Redesign the waiting animation in <code>11-table-display.py</code>, keeping it noticeable from
+  across a room but low-distraction for someone seated beside it.</li>
+<li>Measure the sensor's real maximum range for a hand and justify a new
+  <code>TOF_MAX_DISTANCE</code>.</li>
+</ul>
+<h2 id="assessment">Assessment</h2>
+<h3 id="formative">Formative</h3>
+<ul>
+<li>Each lab ends with <strong>Check Your Understanding</strong> questions suited to an
+  exit ticket.</li>
+<li>Use the probe's output as a checkpoint: each pair shows you
+  <code>OK: this is a VL53L0X</code> before starting Lab 3.</li>
+<li>During Lab 8, ask each pair to predict which pixel lights for a given
+  distance, then test the prediction.</li>
+</ul>
+<h3 id="summative-design-a-new-display-mode">Summative: design a new display mode</h3>
+<p>Students write a new mode function for <code>09-mode.py</code>, add it to <code>MODES</code>,
+and explain it to another pair.</p>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Exemplary (4)</th>
+<th>Proficient (3)</th>
+<th>Developing (2)</th>
+<th>Beginning (1)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Function</strong></td>
+<td>Mode runs without errors, responds smoothly across the whole range, and handles "nothing in range" sensibly</td>
+<td>Mode runs and responds across most of the range</td>
+<td>Mode runs but responds only partly or erratically</td>
+<td>Mode does not run or does not respond to the hand</td>
+</tr>
+<tr>
+<td><strong>Use of closeness</strong></td>
+<td>Maps closeness to a clearly chosen visual property and can explain the mapping</td>
+<td>Maps closeness to a visual property</td>
+<td>Uses closeness, but the effect is hard to see</td>
+<td>Does not use closeness</td>
+</tr>
+<tr>
+<td><strong>Code quality</strong></td>
+<td>Uses existing helpers (<code>dim</code>, <code>color_wheel</code>), clear names, and comments on non-obvious lines</td>
+<td>Readable, with some comments</td>
+<td>Works, but is hard to follow</td>
+<td>Largely copied without changes</td>
+</tr>
+<tr>
+<td><strong>Debugging process</strong></td>
+<td>Tested in small steps and can describe a bug found and fixed</td>
+<td>Tested and fixed problems with some help</td>
+<td>Needed significant help to find problems</td>
+<td>Did not test or debug</td>
+</tr>
+<tr>
+<td><strong>Explanation</strong></td>
+<td>Explains the mode's design and the reason for its mapping to peers</td>
+<td>Explains what the mode does</td>
+<td>Describes the mode with prompting</td>
+<td>Cannot describe the mode</td>
+</tr>
+</tbody>
+</table>
+<p><em>Sample work at the Proficient level:</em> a "fill from both ends" mode in
+which the number of lit pixels grows with closeness. It works across the
+range and is commented, but the student chose the color arbitrarily and
+did not consider how the mode looks with no hand present.</p>
+<h2 id="accessibility-and-inclusion">Accessibility and Inclusion</h2>
+<ul>
+<li><strong>Physical accessibility.</strong> The main interaction is a hand wave, which
+  does not need fine motor control. The two push buttons can be replaced
+  by larger arcade-style buttons on the same pins with no code change.</li>
+<li><strong>Color vision.</strong> Lab 8 uses green and red, and Lab 9's Heat Map mode
+  runs green to red. Both are hard to tell apart for students with a
+  common form of color vision deficiency. The colors are constants in
+  each program and can be changed, for example to blue and orange.</li>
+<li><strong>Flashing light.</strong> Lab 7 flashes the strip three times, and Lab 9's
+  Sparkle mode flickers rapidly. Ask about photosensitivity before
+  class; Sparkle can be removed from <code>MODES</code> in one line.</li>
+<li><strong>Participation equity.</strong> Rotate wiring, typing, and testing roles each
+  lab so that the most confident student in a pair does not do all of the
+  hands-on work.</li>
+<li><strong>Language access.</strong> The wiring schematic, the wiring tables, and the
+  mode table in Lab 9 carry most of the content visually. The probe's
+  messages are short and consistent, which helps students who are still
+  building English vocabulary.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../11-table-display/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Lab 11: The Table Display">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Lab 11: The Table Display
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../swarm-bot/plan/" class="md-footer__link md-footer__link--next" aria-label="Next: Build Plan">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Build Plan
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2025 Dan McCreary. Licensed under <a href="license/">CC BY-NC-SA 4.0</a> for non-commercial use.
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../../..", "features": ["content.code.copy", "navigation.expand", "navigation.path", "navigation.prune", "navigation.indexes", "toc.follow", "navigation.top", "navigation.footer"], "search": "../../../assets/javascripts/workers/search.6ce7567c.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.83f73b43.min.js"></script>
+      
+        <script src="../../../js/extra.js"></script>
+      
+    
+  </body>
+</html>
