@@ -91,40 +91,79 @@ All the programs are in
 [`src/kits/wifi-10dof-bot`](https://github.com/dmccreary/stem-robots/tree/main/src/kits/wifi-10dof-bot).
 Run `./upload-code.sh` in that folder to copy them to your Pico W.
 
-## Step 1: Find the Sensor
+## Step 1: Blink the Light
 
-Run `01-probe.py`. It asks each chip for its ID and should end with `TEST PASS`.
+Run `01-blink-onboard-led.py`. A tiny light on the Pico W should blink.
 
 ```python
-import config
+led = Pin("LED", Pin.OUT)
+led.on()
+```
 
+This code turns the light on. If it blinks, your computer can talk to the robot.
+
+## Step 2: Find the Sensors
+
+Run `02-probe.py`. It checks the whole robot without moving it, and should end
+with `TEST PASS`. It also reports memory, storage, and files. If you need help,
+copy everything it prints and send it to your mentor.
+
+```python
 i2c = config.init_i2c()   # set up the two sensor wires
 print([hex(address) for address in i2c.scan()])
 ```
 
-This code lists the address of every chip that answers. You should see four.
+This code lists the address of every chip that answers on those wires.
 
-## Step 2: Test the Display
+## Step 3: Say Hello
 
-Run `02-display-test.py`.
+Run `03-display-test.py`.
 
 ```python
-import config
-
 oled = config.init_display()
-oled.text("Hello, robot!", 0, 0)
+oled.text("Hello World!", 16, 28)
 oled.show()               # send the drawing to the screen
 ```
 
 Nothing appears until you call `show()`.
 
-## Step 3: Read the Sensor
+## Step 4: Button and Sound
 
-Run `03-sensor-stream.py`, then tip and spin the robot.
+Run `04-button-and-sound.py` and press the **GP20** button. The robot beeps and
+counts each press.
 
 ```python
-from robot import Sensors
+if button.value() == 0:   # 0 means pressed
+    count += 1
+```
 
+## Step 5: Colored Lights
+
+Run `05-neopixel-colors.py`. A **NeoPixel** is a light that can show any color.
+
+```python
+pixels[0] = (40, 0, 0)    # red, green, blue
+pixels.write()
+```
+
+## Step 6: Measure Distance
+
+Run `06-distance.py` and move your hand in front of the sensor.
+
+```python
+sensor = config.init_distance()
+print(sensor.read())      # distance in millimeters
+```
+
+A **time-of-flight** sensor times how long light takes to bounce back. A longer
+trip means a farther object. Our sensor reads 6 cm with a finger touching it,
+so the program subtracts `TOF_ZERO_MM` from `config.py`.
+
+## Step 7: Read the Motion Sensor
+
+Run `07-sensor-stream.py`, then tip and spin the robot.
+
+```python
 sensors = Sensors()
 reading = sensors.read()
 print(reading["pitch"], reading["roll"])   # tip angles in degrees
@@ -138,13 +177,13 @@ leans to one side.
     Hold the robot still and watch the turn rate. That leftover number is the
     gyroscope's **bias**, or built-in error. How could we remove it?
 
-## Step 4: Show Readings on the Screen
+## Step 8: Show Readings on the Screen
 
-Run `04-display-sensors.py`. Then try `main.py`, which draws a bubble level and
-a compass needle. The needle shows which way the robot faces, with north at the top of the screen.
-The compass is only a rough guide until you finish Step 9.
+Run `08-display-sensors.py`. Then try `main.py`, which draws a bubble level and
+a compass needle. The needle shows which way the robot faces, with north at the
+top of the screen.
 
-## Step 5: Test the Motors
+## Step 9: Test the Motors
 
 Lift the wheels off the table.
 
@@ -164,18 +203,31 @@ Forward means toward the screen.
 If a button spins the wrong wheel or the wrong way, swap the motor wires to match
 the table.
 
-**Then, test your code.** Run `05-motor-test.py` and press the **GP20**
-button. The robot should go forward, turn right, then turn left.
+**Then, test your code.** Run `09-motor-test.py` and press **GP20**. The robot
+should go forward, turn right, then turn left.
 
 !!! mascot-warning "Switch On the Battery"
     ![Sparky warning](../../img/mascot/warning.png){ class="mascot-admonition-img" }
-    A USB cable alone will not run the motors, makers. Check your battery
+    A USB cable alone may not run the motors, makers. Check your battery
     switch before you change any code.
 
-## Step 6: Turn Exactly 90 Degrees
+## Step 10: Calibrate the Compass
 
-Run `06-turn-90-degrees.py` on the floor. The robot keeps adding up how far it
-has turned, then stops at 90.
+Magnets in the motors pull on the compass. Run `10-calibrate-compass.py`. When
+the screen says to turn, spin the robot slowly in a full circle on a flat table.
+Keep it away from laptops and metal.
+
+```python
+x_offset = (max(xs) + min(xs)) / 2   # center of the circle of readings
+x = x - x_offset                     # remove the motors' pull
+```
+
+The program saves its results in `calibration.json`. Calibrate again if you move
+the sensor or the motors.
+
+## Step 11: Turn Exactly 90 Degrees
+
+Run `11-turn-90-degrees.py` on the floor and press **GP20**.
 
 ```python
 rate = sensors.gyro.read_dps()[2] - bias      # degrees per second
@@ -185,43 +237,25 @@ angle += rate * seconds_since_last_reading    # add this small turn
 This is **feedback control**: the robot measures what it is doing and uses that
 to decide when to stop.
 
-## Step 7: Make a Web Dashboard
+## Step 12: Avoid Obstacles
+
+Run `12-collision-avoidance.py` on the floor. Press **GP20** to start, and press
+it again to stop.
+
+```python
+if distance < TOO_CLOSE_MM:
+    motors.turn_right()
+else:
+    motors.forward()
+```
+
+The robot drives until something is close, then turns away.
+
+## Step 13: Make a Web Dashboard
 
 Copy `secrets_template.py` to `secrets.py` and add your Wi-Fi name and password.
-Upload again and run `07-web-dashboard.py`. Type the address on the screen into
+Upload again and run `13-web-dashboard.py`. Type the address on the screen into
 a browser on the same network.
-
-## Step 8: Measure Distance
-
-Run `08-distance.py` and move your hand in front of the sensor.
-
-```python
-import config
-
-sensor = config.init_distance()
-print(sensor.read())      # distance in millimeters
-```
-
-A **time-of-flight** sensor times how long light takes to bounce back. The
-light is invisible, and a longer trip means a farther object.
-
-Sensors are rarely perfect. Ours reads 6 cm with a finger touching it, so the
-program subtracts `TOF_ZERO_MM` from `config.py`. The `print` line above shows
-the reading before that correction.
-
-## Step 9: Calibrate the Compass
-
-Magnets in the motors pull on the compass. Run `09-calibrate-compass.py`. When
-the screen says to turn, spin the robot slowly in a full circle on a flat table.
-Keep it away from laptops and metal.
-
-```python
-x_offset = (max(xs) + min(xs)) / 2   # center of the circle of readings
-x = x - x_offset                     # remove the motors' pull
-```
-
-The program saves its results in `calibration.json`, and the other programs
-use them. Calibrate again if you move the sensor or the motors.
 
 ## Key Takeaways
 

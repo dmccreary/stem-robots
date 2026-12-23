@@ -10,7 +10,7 @@ from bmp180 import BMP180
 
 
 def load_compass_calibration():
-    """Return the numbers saved by lesson 9, or ones that change nothing."""
+    """Return the numbers saved by lesson 10, or ones that change nothing."""
     try:
         with open("calibration.json") as f:
             return json.load(f)
@@ -43,7 +43,7 @@ class Sensors:
             "pitch": math.degrees(math.atan2(-ax, math.sqrt(ay * ay + az * az))),
             "roll": math.degrees(math.atan2(ay, az)),
             # heading: compass direction. Only correct when the robot is level,
-            # and best after calibrating with lesson 9.
+            # and best after calibrating with lesson 10.
             "heading": math.degrees(math.atan2(my, mx)) % 360,
             "turn_rate": self.gyro.read_dps()[2],
             "temperature": temperature,

@@ -1,4 +1,8 @@
-# Lesson 3: print live sensor readings. Press Ctrl-C to stop.
+# Lesson 7: print live sensor readings. Press Ctrl-C to stop.
+NAME = "07-sensor-stream.py"
+VERSION = "1.0"
+print("{} v{}".format(NAME, VERSION))
+
 import time
 from robot import Sensors
 

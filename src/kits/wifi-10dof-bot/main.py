@@ -1,4 +1,8 @@
 # Runs at power-up: a level, compass, and distance screen. It never moves the motors.
+NAME = "main.py"
+VERSION = "1.0"
+print("{} v{}".format(NAME, VERSION))
+
 import math
 import time
 import config

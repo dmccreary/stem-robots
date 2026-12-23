@@ -1,7 +1,11 @@
-# Lesson 9: calibrate the compass.
+# Lesson 10: calibrate the compass.
 # Magnets in the motors add a fixed push to every magnetometer reading. When
 # the robot turns in a circle, the readings should circle around zero. They
 # circle around the push instead, so we find the center and subtract it.
+NAME = "10-calibrate-compass.py"
+VERSION = "1.0"
+print("{} v{}".format(NAME, VERSION))
+
 import json
 import math
 import time

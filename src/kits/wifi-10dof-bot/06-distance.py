@@ -1,4 +1,8 @@
-# Lesson 8: measure distance with the time-of-flight sensor.
+# Lesson 6: measure distance with the time-of-flight sensor.
+NAME = "06-distance.py"
+VERSION = "1.0"
+print("{} v{}".format(NAME, VERSION))
+
 import time
 import config
 

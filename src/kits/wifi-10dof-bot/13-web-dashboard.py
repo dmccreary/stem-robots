@@ -1,5 +1,9 @@
-# Lesson 7: show the sensor readings on a web page served by the Pico W.
+# Lesson 13: show the sensor readings on a web page served by the Pico W.
 # First copy secrets_template.py to secrets.py and add your Wi-Fi details.
+NAME = "13-web-dashboard.py"
+VERSION = "1.0"
+print("{} v{}".format(NAME, VERSION))
+
 import network
 import socket
 import time

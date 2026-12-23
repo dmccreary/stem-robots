@@ -1,4 +1,8 @@
-# Lesson 4: show live sensor readings on the OLED display.
+# Lesson 8: show live sensor readings on the OLED display.
+NAME = "08-display-sensors.py"
+VERSION = "1.0"
+print("{} v{}".format(NAME, VERSION))
+
 import time
 import config
 from robot import Sensors

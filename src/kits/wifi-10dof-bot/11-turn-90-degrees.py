@@ -1,6 +1,10 @@
-# Lesson 6: use the gyroscope to turn exactly 90 degrees.
+# Lesson 11: use the gyroscope to turn exactly 90 degrees.
 # Put the robot on the floor and press button GP20. Keep it still for the
 # first second while it measures the gyro's error.
+NAME = "11-turn-90-degrees.py"
+VERSION = "1.0"
+print("{} v{}".format(NAME, VERSION))
+
 import time
 from robot import Sensors, Motors, wait_for_button
 
