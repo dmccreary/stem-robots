@@ -18,6 +18,14 @@ def load_compass_calibration():
         return {"x_offset": 0, "y_offset": 0, "x_radius": 1, "y_radius": 1}
 
 
+def temperature_text(celsius, width=16):
+    """Degrees F first, then degrees C if it fits in width characters."""
+    fahrenheit = celsius * 9 / 5 + 32
+    text = "{:.1f}F".format(fahrenheit)
+    both = "{} {:.1f}C".format(text, celsius)
+    return both if len(both) <= width else text
+
+
 class Sensors:
     def __init__(self):
         i2c = config.init_i2c()

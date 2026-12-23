@@ -1,7 +1,7 @@
 # Lesson 13: show the sensor readings on a web page served by the Pico W.
 # First copy secrets_template.py to secrets.py and add your Wi-Fi details.
 NAME = "13-web-dashboard.py"
-VERSION = "1.0"
+VERSION = "1.1"
 print("{} v{}".format(NAME, VERSION))
 
 import network
@@ -9,7 +9,7 @@ import socket
 import time
 import config
 import secrets
-from robot import Sensors
+from robot import Sensors, temperature_text
 
 sensors = Sensors()
 oled = config.init_display()
@@ -55,7 +55,9 @@ try:
         try:
             client.settimeout(2)
             client.recv(1024)
-            rows = "".join("<tr><td>{}</td><td>{:.1f}</td></tr>".format(k, v)
+            rows = "".join("<tr><td>{}</td><td>{}</td></tr>".format(
+                               k, temperature_text(v) if k == "temperature"
+                               else "{:.1f}".format(v))
                            for k, v in sensors.read().items())
             client.send("HTTP/1.0 200 OK\r\nContent-Type: text/html\r\n\r\n")
             client.sendall(PAGE.format(rows))

@@ -2,7 +2,7 @@
 # Run it, then copy everything it prints when you ask for help.
 # It never moves the motors and never prints your Wi-Fi name or password.
 NAME = "02-probe.py"
-VERSION = "2.0"
+VERSION = "2.1"
 print("{} v{}".format(NAME, VERSION))
 
 import gc
@@ -149,10 +149,10 @@ def distance_sensor():
 
 def readings():
     title("Live readings")
-    from robot import Sensors
+    from robot import Sensors, temperature_text
     sensors = Sensors()
     for key, value in sorted(sensors.read().items()):
-        info(key, "{:.1f}".format(value))
+        info(key, temperature_text(value) if key == "temperature" else "{:.1f}".format(value))
     ax, ay, az = sensors.accel_mag.read_accel_g()
     gravity = (ax * ax + ay * ay + az * az) ** 0.5
     check("Gravity", 0.8 < gravity < 1.2, "{:.2f} g (keep the robot still)".format(gravity))
