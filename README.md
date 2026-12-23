@@ -246,6 +246,7 @@ We aim to democratize robotics education and inspire the next generation of make
 - [MicroPython for Kids](https://dmccreary.github.io/micropython/) - Broader MicroPython educational resources
 - [CircuitPython](https://circuitpython.org/) - Alternative Python for microcontrollers
 - [MicroPython Libraries](https://github.com/micropython/micropython-lib) - Additional libraries and drivers
+- [Awesome Embodied AI](https://github.com/fendouai/awesome-embodied-ai) - Robotics hardware, components, and learning resources in English and Chinese
 
 ## 📞 Contact
 
