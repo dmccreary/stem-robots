@@ -85,6 +85,13 @@ one without a display.  My advise?  Go with the display!
 [WiFi Bot](./wifi-bot/index.md)
 [WiFi Display Bot](./wifi-display-bot/index.md)
 
+## WiFi 10-DOF Bot
+
+A Pico W on a Cytron Robo Pico board with an OLED display and a 10-DOF motion
+sensor. The robot turns using its gyroscope and serves its readings as a web page.
+
+[WiFi 10-DOF Bot](./wifi-10dof-bot/index.md)
+
 ## Digital Compass Kit
 
 This kit includes a low-cost digital compass to show how these fun
