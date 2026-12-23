@@ -32,4 +32,11 @@ else:
 print("Accelerometer (LSM303DLHC)", "- OK" if ok else "- FAILED")
 results.append(ok)
 
+# The distance sensor is on its own pair of wires.
+from machine import Pin, I2C
+tof_bus = I2C(config.TOF_I2C_BUS, sda=Pin(config.TOF_SDA_PIN), scl=Pin(config.TOF_SCL_PIN))
+ok = config.TOF_I2C_ADDRESS in tof_bus.scan()
+print("Distance sensor (VL53L0X)", "- OK" if ok else "- MISSING")
+results.append(ok)
+
 print("TEST PASS" if all(results) else "TEST FAIL")

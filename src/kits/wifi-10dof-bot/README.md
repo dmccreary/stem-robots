@@ -10,6 +10,7 @@ and a 10-DOF sensor. Student guide: `docs/kits/wifi-10dof-bot/index.md`.
 | Display | SCL / SDA / RES / DC / CS | GP2 / GP3 / GP4 / GP5 / GP6 |
 | Display | GND | GND |
 | 10-DOF sensor | SDA / SCL | GP16 / GP17 (Grove 4) |
+| Distance sensor (VL53L0X) | SDA / SCL | GP26 / GP27 (Grove 6) |
 
 ## Files
 
@@ -22,7 +23,9 @@ and a 10-DOF sensor. Student guide: `docs/kits/wifi-10dof-bot/index.md`.
 | `05-motor-test.py` | Driving the motors (press GP20 to start) |
 | `06-turn-90-degrees.py` | Feedback control with the gyroscope (press GP20) |
 | `07-web-dashboard.py` | A web page served over Wi-Fi |
-| `main.py` | Level and compass screen that runs at power-up |
+| `08-distance.py` | Measuring distance with time of flight |
+| `09-calibrate-compass.py` | Removing the motors' magnetic pull from the compass |
+| `main.py` | Level, compass, and distance screen that runs at power-up |
 | `robot.py`, `config.py` | Shared code and pin settings |
 
 Upload everything with `./upload-code.sh`. For Wi-Fi, copy
@@ -30,6 +33,8 @@ Upload everything with `./upload-code.sh`. For Wi-Fi, copy
 
 ## For Instructors and Mentors
 
+- **Distance is not zero when touching:** set `TOF_ZERO_MM` in `config.py` to
+  the reading you get, in millimeters, with a finger on the sensor.
 - **Screen stays blank:** unplug USB and switch off the battery for 10 seconds,
   then power up again. If it is still blank, reseat the display wires,
   including the power wire.
@@ -40,8 +45,8 @@ Upload everything with `./upload-code.sh`. For Wi-Fi, copy
   password in `secrets.py`. School networks with a sign-in page will not work.
 - **Turn rate is not zero when still:** this is normal gyroscope bias.
   Lesson 6 measures and subtracts it.
-- **Heading looks wrong:** it is not calibrated or tilt-corrected. Motors and
-  steel nearby bend the reading.
+- **Heading looks wrong:** run `09-calibrate-compass.py`. Keep the robot level,
+  away from laptops and steel. The heading is not tilt-corrected.
 - **Level dot or turns go the wrong way:** the results depend on how the sensor
   is mounted. Mount it flat, component side up.
 - **Motors do not move:** USB power is not enough. Switch on the motor battery.

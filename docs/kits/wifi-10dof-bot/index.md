@@ -12,7 +12,7 @@
 
 ## Summary
 
-In this kit you connect a small screen and a 10-DOF sensor to a Raspberry Pi
+In this kit you connect a small screen, a 10-DOF sensor, and a distance sensor to a Raspberry Pi
 Pico W. The Pico W is a tiny computer with built-in Wi-Fi. It plugs into the
 Cytron Robo Pico board, which drives the motors. You will read the sensor, show
 the results, turn the robot an exact amount, and view the readings on a web page.
@@ -25,6 +25,8 @@ the results, turn the robot an exact amount, and view the readings on a web page
 4. Gyroscope bias
 5. Feedback control
 6. Web servers
+7. Time-of-flight distance measuring
+8. Compass calibration
 
 ## Prerequisites
 
@@ -39,6 +41,7 @@ You should know how to run a MicroPython program and how the
 | Cytron Robo Pico board | Motor driver, button, and connectors |
 | 128x64 SPI OLED display (SSD1306) | The screen |
 | 10-DOF sensor module | Senses motion, direction, and pressure |
+| VL53L0X time-of-flight sensor | Measures distance to objects |
 | Robot chassis with two motors and a battery pack | The body |
 
 "10-DOF" means ten degrees of freedom, or ten measurements. The gyroscope,
@@ -77,6 +80,9 @@ the tenth.
 Connect the display power wire the same way as on your other kits. Plug the
 sensor into the **Grove 4** port, so SDA goes to GP16 and SCL goes to GP17.
 Grove is a style of four-wire plug.
+
+Plug the distance sensor into the **Grove 6** port. Its data wire (SDA) goes to
+GP26 and its clock wire (SCL) goes to GP27.
 
 Power the sensor through its **VIN** pin, and connect **GND** to ground. The
 pin next to VIN, marked **3Vo**, is a power *output*. Do not connect power to it.
@@ -135,7 +141,8 @@ leans to one side.
 ## Step 4: Show Readings on the Screen
 
 Run `04-display-sensors.py`. Then try `main.py`, which draws a bubble level and
-a compass needle. The compass is not calibrated, so treat it as a rough guide.
+a compass needle. The needle shows which way the robot faces, with north at the top of the screen.
+The compass is only a rough guide until you finish Step 9.
 
 ## Step 5: Test the Motors
 
@@ -165,6 +172,38 @@ to decide when to stop.
 Copy `secrets_template.py` to `secrets.py` and add your Wi-Fi name and password.
 Upload again and run `07-web-dashboard.py`. Type the address on the screen into
 a browser on the same network.
+
+## Step 8: Measure Distance
+
+Run `08-distance.py` and move your hand in front of the sensor.
+
+```python
+import config
+
+sensor = config.init_distance()
+print(sensor.read())      # distance in millimeters
+```
+
+A **time-of-flight** sensor times how long light takes to bounce back. The
+light is invisible, and a longer trip means a farther object.
+
+Sensors are rarely perfect. Ours reads 6 cm with a finger touching it, so the
+program subtracts `TOF_ZERO_MM` from `config.py`. The `print` line above shows
+the reading before that correction.
+
+## Step 9: Calibrate the Compass
+
+Magnets in the motors pull on the compass. Run `09-calibrate-compass.py`. When
+the screen says to turn, spin the robot slowly in a full circle on a flat table.
+Keep it away from laptops and metal.
+
+```python
+x_offset = (max(xs) + min(xs)) / 2   # center of the circle of readings
+x = x - x_offset                     # remove the motors' pull
+```
+
+The program saves its results in `calibration.json`, and the other programs
+use them. Calibrate again if you move the sensor or the motors.
 
 ## Key Takeaways
 

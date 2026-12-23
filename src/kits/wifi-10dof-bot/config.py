@@ -5,7 +5,7 @@
 #
 # Wi-Fi name and password live in secrets.py, not here.
 
-from machine import Pin, SPI, SoftI2C
+from machine import Pin, SPI, I2C, SoftI2C
 
 # ---------------------------------------------------------------------------
 # Motors (Robo Pico: M1 = GP8/GP9, M2 = GP10/GP11)
@@ -41,6 +41,18 @@ MAG_I2C_ADDRESS = 0x1E
 BMP180_I2C_ADDRESS = 0x77
 
 # ---------------------------------------------------------------------------
+# VL53L0X time-of-flight distance sensor (Robo Pico Grove 6 port)
+# ---------------------------------------------------------------------------
+TOF_I2C_BUS = 1
+TOF_SDA_PIN = 26         # data
+TOF_SCL_PIN = 27         # clock
+TOF_I2C_ADDRESS = 0x29
+TOF_MAX_MM = 2000        # readings past this mean nothing is in range
+# What the sensor reads with a finger touching it. We subtract it so that
+# touching reads 0. Each sensor differs, so measure yours.
+TOF_ZERO_MM = 60
+
+# ---------------------------------------------------------------------------
 # 128x64 SSD1306 OLED display (SPI bus 0, standard kit wire harness)
 # ---------------------------------------------------------------------------
 DISPLAY_WIDTH = 128
@@ -60,6 +72,15 @@ MISO_PIN = 0
 def init_i2c():
     """Return the I2C bus that the 10-DOF sensor is on."""
     return SoftI2C(sda=Pin(I2C_SDA_PIN), scl=Pin(I2C_SCL_PIN), freq=I2C_FREQUENCY)
+
+
+def init_distance():
+    """Start the distance sensor. Its read() method returns millimeters."""
+    import VL53L0X
+    i2c = I2C(TOF_I2C_BUS, sda=Pin(TOF_SDA_PIN), scl=Pin(TOF_SCL_PIN))
+    sensor = VL53L0X.VL53L0X(i2c, TOF_I2C_ADDRESS)
+    sensor.start()
+    return sensor
 
 
 def init_display():

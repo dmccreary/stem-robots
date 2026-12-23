@@ -1,4 +1,5 @@
 # Shared helper code for the WiFi 10-DOF Bot: sensors and motors.
+import json
 import math
 import time
 from machine import Pin, PWM
@@ -8,29 +9,47 @@ from lsm303dlhc import LSM303DLHC
 from bmp180 import BMP180
 
 
+def load_compass_calibration():
+    """Return the numbers saved by lesson 9, or ones that change nothing."""
+    try:
+        with open("calibration.json") as f:
+            return json.load(f)
+    except OSError:
+        return {"x_offset": 0, "y_offset": 0, "x_radius": 1, "y_radius": 1}
+
+
 class Sensors:
     def __init__(self):
         i2c = config.init_i2c()
         self.gyro = L3GD20(i2c, config.GYRO_I2C_ADDRESS)
         self.accel_mag = LSM303DLHC(i2c, config.ACCEL_I2C_ADDRESS, config.MAG_I2C_ADDRESS)
         self.barometer = BMP180(i2c, config.BMP180_I2C_ADDRESS)
+        self.distance = config.init_distance()
+        self.calibration = load_compass_calibration()
         time.sleep_ms(200)  # give the sensors time to take a first reading
 
     def read(self):
         """Return one set of readings as a dictionary."""
         ax, ay, az = self.accel_mag.read_accel_g()
         mx, my, mz = self.accel_mag.read_mag_gauss()
+        # Remove the motors' push, then make both directions the same size.
+        c = self.calibration
+        mx = (mx - c["x_offset"]) / c["x_radius"]
+        my = (my - c["y_offset"]) / c["y_radius"]
         temperature, pressure = self.barometer.read()
+        millimeters = self.distance.read()
         return {
             # pitch and roll: how far the robot is tipped, in degrees
             "pitch": math.degrees(math.atan2(-ax, math.sqrt(ay * ay + az * az))),
             "roll": math.degrees(math.atan2(ay, az)),
             # heading: compass direction. Only correct when the robot is level,
-            # and not yet calibrated for the magnets in the motors.
+            # and best after calibrating with lesson 9.
             "heading": math.degrees(math.atan2(my, mx)) % 360,
             "turn_rate": self.gyro.read_dps()[2],
             "temperature": temperature,
             "pressure": pressure,
+            # centimeters to the thing in front, or -1 if nothing is in range
+            "distance": max(0, millimeters - config.TOF_ZERO_MM) / 10 if millimeters <= config.TOF_MAX_MM else -1,
         }
 
 

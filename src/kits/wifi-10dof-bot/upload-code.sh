@@ -14,7 +14,7 @@ LIB_DIR="$SCRIPT_DIR/../../lib"
 
 echo "Uploading to $PORT ..."
 mpremote connect "$PORT" fs mkdir :lib >/dev/null 2>&1 || true
-for name in ssd1306.py l3gd20.py lsm303dlhc.py bmp180.py; do
+for name in ssd1306.py l3gd20.py lsm303dlhc.py bmp180.py VL53L0X.py; do
     mpremote connect "$PORT" fs cp "$LIB_DIR/$name" ":lib/$name"
 done
 for name in config.py robot.py secrets_template.py main.py; do
