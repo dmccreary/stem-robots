@@ -23,10 +23,12 @@ and a 10-DOF sensor. Student guide: `docs/kits/wifi-10dof-bot/index.md`.
 | `05-neopixel-colors.py` | Mixing colors |
 | `06-distance.py` | Measuring distance with time of flight |
 | `07-sensor-stream.py` | Reading the motion sensor |
+| `07b-accelerometer-plot.py` | Graphing the accelerometer in the Thonny Plotter |
+| `07c-turn-plot.py` | Graphing the angle turned, using the compass |
 | `08-display-sensors.py` | Showing readings on the display |
 | `09-motor-test.py` | Driving the motors (press GP20 to start) |
 | `10-calibrate-compass.py` | Removing the motors' magnetic pull from the compass |
-| `11-turn-90-degrees.py` | Feedback control with the gyroscope (press GP20) |
+| `11-turn-90-degrees.py` | Feedback control with the compass (press GP20) |
 | `12-collision-avoidance.py` | Driving and avoiding obstacles (press GP20) |
 | `13-web-dashboard.py` | A web page served over Wi-Fi |
 | `main.py` | Level, compass, and distance screen that runs at power-up |
@@ -40,6 +42,8 @@ Upload everything with `./upload-code.sh`. For Wi-Fi, copy
 
 ## For Instructors and Mentors
 
+- **Program stops when a button is pressed:** the student probably pressed **RS**
+  (reset) instead of **GP20**. Put a sticker or paint dot on GP20 before class.
 - **Check motors before code:** hold the Robo Pico's M1A, M1B, M2A and M2B test
   buttons. A wheel that does not spin points to wiring or battery, not code.
 - **Distance is not zero when touching:** set `TOF_ZERO_MM` in `config.py` to
@@ -52,10 +56,12 @@ Upload everything with `./upload-code.sh`. For Wi-Fi, copy
   sensor data line.
 - **Wi-Fi fails:** the Pico W only joins 2.4 GHz networks. Check the name and
   password in `secrets.py`. School networks with a sign-in page will not work.
-- **Turn rate is not zero when still:** this is normal gyroscope bias.
-  Lesson 11 measures and subtracts it.
+- **Turn rate barely changes when the robot spins:** some sensor boards have a
+  gyroscope that does not work, even though the probe finds it. The labs use the
+  compass for turning, so they still work.
 - **Heading looks wrong:** run `10-calibrate-compass.py`. Keep the robot level,
-  away from laptops and steel. The heading is not tilt-corrected.
+  away from laptops, monitors and steel. A nearby monitor or laptop can make
+  readings wrong even after a good calibration. The heading is not tilt-corrected.
 - **Level dot or turns go the wrong way:** the results depend on how the sensor
   is mounted. Mount it flat, component side up.
 - **Motors do not move:** USB power is not enough. Switch on the motor battery.

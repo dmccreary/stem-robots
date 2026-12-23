@@ -26,6 +26,11 @@ def temperature_text(celsius, width=16):
     return both if len(both) <= width else text
 
 
+def angle_change(old, new):
+    """Degrees from one heading to another: right is +, left is -."""
+    return (new - old + 180) % 360 - 180
+
+
 class Sensors:
     def __init__(self):
         i2c = config.init_i2c()
@@ -36,14 +41,18 @@ class Sensors:
         self.calibration = load_compass_calibration()
         time.sleep_ms(200)  # give the sensors time to take a first reading
 
-    def read(self):
-        """Return one set of readings as a dictionary."""
-        ax, ay, az = self.accel_mag.read_accel_g()
+    def heading(self):
+        """Compass direction in degrees: 0 north, 90 east. Keep the robot level."""
         mx, my, mz = self.accel_mag.read_mag_gauss()
         # Remove the motors' push, then make both directions the same size.
         c = self.calibration
         mx = (mx - c["x_offset"]) / c["x_radius"]
         my = (my - c["y_offset"]) / c["y_radius"]
+        return math.degrees(math.atan2(my, mx)) % 360
+
+    def read(self):
+        """Return one set of readings as a dictionary."""
+        ax, ay, az = self.accel_mag.read_accel_g()
         temperature, pressure = self.barometer.read()
         millimeters = self.distance.read()
         return {
@@ -52,7 +61,7 @@ class Sensors:
             "roll": math.degrees(math.atan2(ay, az)),
             # heading: compass direction. Only correct when the robot is level,
             # and best after calibrating with lesson 10.
-            "heading": math.degrees(math.atan2(my, mx)) % 360,
+            "heading": self.heading(),
             "turn_rate": self.gyro.read_dps()[2],
             "temperature": temperature,
             "pressure": pressure,

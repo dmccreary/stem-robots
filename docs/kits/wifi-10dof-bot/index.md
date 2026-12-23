@@ -129,6 +129,10 @@ Nothing appears until you call `show()`.
 
 ## Step 4: Button and Sound
 
+The Robo Pico's buttons look alike and have tiny labels. **GP20** is the one your
+programs read. The button marked **RS** is reset, which stops your program and
+restarts the robot. A small sticker or paint dot on GP20 helps you find it.
+
 Run `04-button-and-sound.py` and press the **GP20** button. The robot beeps and
 counts each press.
 
@@ -177,6 +181,16 @@ leans to one side.
     Hold the robot still and watch the turn rate. That leftover number is the
     gyroscope's **bias**, or built-in error. How could we remove it?
 
+### Graph the Motion
+
+In Thonny, choose **View > Plotter** and run `07b-accelerometer-plot.py`. Three
+lines show the X, Y, and Z directions. Tip the robot and watch them change. A
+value near 1000 means 1 g, the pull of gravity.
+
+Then run `07c-turn-plot.py`. It uses the compass to graph how many degrees the
+robot has turned. Turn it right and the line goes up. Turn it left and the line
+goes down. Press **GP20** to start again at zero.
+
 ## Step 8: Show Readings on the Screen
 
 Run `08-display-sensors.py`. Then try `main.py`, which draws a bubble level and
@@ -213,9 +227,11 @@ should go forward, turn right, then turn left.
 
 ## Step 10: Calibrate the Compass
 
-Magnets in the motors pull on the compass. Run `10-calibrate-compass.py`. When
-the screen says to turn, spin the robot slowly in a full circle on a flat table.
-Keep it away from laptops and metal.
+Magnets in the motors pull on the compass. Run `10-calibrate-compass.py` and
+press **GP20**. Turn the robot slowly on one spot, two full circles. The screen
+counts how much of the circle it has seen, up to 12 out of 12. Keep the robot
+flat and away from laptops, monitors, and metal. These can bend the compass
+reading even after calibration.
 
 ```python
 x_offset = (max(xs) + min(xs)) / 2   # center of the circle of readings
@@ -225,17 +241,18 @@ x = x - x_offset                     # remove the motors' pull
 The program saves its results in `calibration.json`. Calibrate again if you move
 the sensor or the motors.
 
-## Step 11: Turn Exactly 90 Degrees
+## Step 11: Turn 90 Degrees
 
-Run `11-turn-90-degrees.py` on the floor and press **GP20**.
+Finish Step 10 first. Then run `11-turn-90-degrees.py` on the floor and press
+**GP20**.
 
 ```python
-rate = sensors.gyro.read_dps()[2] - bias      # degrees per second
-angle += rate * seconds_since_last_reading    # add this small turn
+turned += angle_change(last, heading)   # add up how far we have turned
 ```
 
-This is **feedback control**: the robot measures what it is doing and uses that
-to decide when to stop.
+The robot turns a little, stops, and checks the compass. It repeats until it has
+turned about 90 degrees. This is **feedback control**: the robot measures what
+it is doing and uses that to decide when to stop.
 
 ## Step 12: Avoid Obstacles
 

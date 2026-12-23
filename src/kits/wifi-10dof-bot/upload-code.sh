@@ -20,7 +20,7 @@ done
 for name in config.py robot.py secrets_template.py main.py; do
     mpremote connect "$PORT" fs cp "$SCRIPT_DIR/$name" ":$name"
 done
-for f in "$SCRIPT_DIR"/[0-9][0-9]-*.py; do
+for f in "$SCRIPT_DIR"/[0-9][0-9]*-*.py; do
     mpremote connect "$PORT" fs cp "$f" ":$(basename "$f")"
 done
 # Only send secrets.py if you made one here; otherwise the board keeps its own.
