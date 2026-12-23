@@ -10,10 +10,11 @@ from machine import Pin, SPI, I2C, SoftI2C
 # ---------------------------------------------------------------------------
 # Motors (Robo Pico: M1 = GP8/GP9, M2 = GP10/GP11)
 # ---------------------------------------------------------------------------
-RIGHT_FORWARD_PIN = 9
-RIGHT_REVERSE_PIN = 8
-LEFT_FORWARD_PIN = 10
-LEFT_REVERSE_PIN = 11
+# "Forward" means toward the display.
+RIGHT_FORWARD_PIN = 8
+RIGHT_REVERSE_PIN = 9
+LEFT_FORWARD_PIN = 11
+LEFT_REVERSE_PIN = 10
 MOTOR_PWM_FREQUENCY = 50
 DRIVE_POWER = 30000      # out of 65535
 TURN_POWER = 22000

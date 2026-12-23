@@ -33,6 +33,8 @@ Upload everything with `./upload-code.sh`. For Wi-Fi, copy
 
 ## For Instructors and Mentors
 
+- **Check motors before code:** hold the Robo Pico's M1A, M1B, M2A and M2B test
+  buttons. A wheel that does not spin points to wiring or battery, not code.
 - **Distance is not zero when touching:** set `TOF_ZERO_MM` in `config.py` to
   the reading you get, in millimeters, with a finger on the sensor.
 - **Screen stays blank:** unplug USB and switch off the battery for 10 seconds,

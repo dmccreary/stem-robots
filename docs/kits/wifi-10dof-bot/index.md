@@ -146,7 +146,25 @@ The compass is only a rough guide until you finish Step 9.
 
 ## Step 5: Test the Motors
 
-Lift the wheels off the table. Run `05-motor-test.py` and press the **GP20**
+Lift the wheels off the table.
+
+**First, test without any code.** The Robo Pico has a small test button for each
+motor output, next to the motor connections. Hold one down and a wheel should
+spin. This checks your motor wires and battery.
+
+| Button | Pin | The code uses it for |
+|--------|-----|----------------------|
+| M2B | GP11 | Left wheel forward |
+| M2A | GP10 | Left wheel backward |
+| M1A | GP8 | Right wheel forward |
+| M1B | GP9 | Right wheel backward |
+
+Forward means toward the screen.
+
+If a button spins the wrong wheel or the wrong way, swap the motor wires to match
+the table.
+
+**Then, test your code.** Run `05-motor-test.py` and press the **GP20**
 button. The robot should go forward, turn right, then turn left.
 
 !!! mascot-warning "Switch On the Battery"
